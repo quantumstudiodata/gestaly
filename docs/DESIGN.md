@@ -4,42 +4,43 @@ Dirección visual de Gestaly.
 
 ## Idea
 
-Gestaly es tecnología para negocios de oficio. El sitio se siente moderno, rápido e interactivo: oscuro, con un acento turquesa eléctrico que sale del logo y un toque lima para lo que se quiere resaltar. Nada de morado.
+Gestaly es tecnología para negocios de oficio. El sitio es blanco, limpio e interactivo, con el logo en negro y un acento morado eléctrico. Sin verde.
 
-Sin fotos de stock. El producto se muestra con piezas de la app hechas en código, y varias se pueden usar.
+Sin fotos de stock. El producto se muestra con piezas de la app hechas en código, y se pueden usar.
 
 ## Marca
 
-- Logotipo e isotipo en `public/brand/` y como componente en `src/components/brand.tsx`.
-- Originales en `docs/brand/`.
-- El isotipo va en turquesa sobre fondo oscuro; el logotipo en blanco.
+- Logotipo e isotipo en `public/brand/` y como componente en `src/components/brand.tsx`. Originales en `docs/brand/`.
+- Logo en negro sobre blanco.
 
 ## Color
 
-Solo modo oscuro. Variables en `src/app/globals.css`.
+Solo modo claro. Variables en `src/app/globals.css`.
 
 | Rol | Valor | Uso |
 |---|---|---|
-| `bg` | `#08090A` | Fondo |
-| `surface` | `#0F1113` | Tarjetas |
-| `surface-2` | `#15181B` | Tarjeta destacada, avisos |
-| `ink` | `#F2F4F5` | Texto principal |
-| `ink-soft` | `#9AA2AA` | Texto secundario |
-| `ink-faint` | `#5D656D` | Etiquetas, notas |
-| `line` | blanco al 8% | Bordes |
-| `accent` | `#2DE1C2` | Botones, marca, estados activos |
-| `lime` | `#C6F36B` | Resaltar (oferta, cifras, degradados) |
+| `bg` | `#FFFFFF` | Fondo |
+| `surface` | `#F6F7F7` | Bandas y tarjetas |
+| `ink` | `#0B0C0D` | Texto, botón principal, logo |
+| `ink-soft` | `#565E66` | Texto secundario |
+| `ink-faint` | `#8A9199` | Etiquetas |
+| `accent` | `#7C5CFF` | Acento morado: detalles, gráficas, brillos |
+| `accent-strong` | `#5B3BE6` | Texto morado sobre blanco |
+| `lime` | `#C6F36B` | Solo insignias (NUEVO, Fundadores) |
+| ámbar | Tailwind amber | Solo alertas de dinero (faltante de caja) |
 
-Degradado de marca: turquesa a lima, solo en palabras clave y gráficas.
+Degradado de marca: morado a fucsia (`#5B3BE6` a `#D946EF`), solo en palabras clave.
+
+Botón principal: negro. Botón secundario: blanco con borde.
 
 ## Tipografía
 
 - Texto y títulos: **Geist**. Títulos en 600 con tracking negativo.
-- Datos, etiquetas y precios técnicos: **Geist Mono**, en mayúsculas pequeñas para etiquetas.
+- Datos, etiquetas y precios técnicos: **Geist Mono**.
 
 ## Interacción
 
-- Hero con demo de reserva funcional: el visitante elige servicio, profesional y hora, y la cita aparece en la agenda con su aviso de recordatorio.
+- Recorrido del producto con 4 pestañas que se pueden usar: Reservas, Cobro, Corte de caja (repartir, contar, cerrar con ticket) y Analítica.
 - Tarjetas con brillo que sigue al cursor.
 - Calculadora de citas perdidas con datos que pone el visitante.
 - Precios con selector mensual, anual y de por vida, con números animados.

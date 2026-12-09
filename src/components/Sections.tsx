@@ -40,6 +40,7 @@ export function Header() {
           {[
             ["#producto", "Producto"],
             ["#modulos", "Módulos"],
+            ["#diferente", "Por qué Gestaly"],
             ["#precios", "Precios"],
             ["#preguntas", "Preguntas"],
           ].map(([h, l]) => (
@@ -95,8 +96,8 @@ export function Hero() {
         </Reveal>
         <Reveal delay={160}>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-ink-soft sm:text-xl">
-            Reservas en línea, agenda, cobro y analítica para barberías, salones y profesionales independientes. Deja de
-            perseguir clientes por WhatsApp y de cuadrar la caja en una libreta.
+            Agenda, cobro, corte de caja, comisiones y finanzas para barberías, salones y profesionales independientes.
+            Hecho y probado todos los días en una barbería real.
           </p>
         </Reveal>
         <Reveal delay={240}>
@@ -150,41 +151,12 @@ export function Marquee() {
   );
 }
 
-function ImportVisual() {
-  const { ref, inView } = useInView<HTMLDivElement>(0.4);
-  const rows = ["Ana López", "Carlos Ruiz", "Fer Díaz", "Pau Méndez"];
-  return (
-    <div ref={ref} className="mt-6 flex items-center gap-3">
-      <div className="rounded-xl border border-line bg-white px-3 py-4 text-center">
-        <p className="font-mono text-[11px] font-semibold text-lime-strong">.xlsx</p>
-        <p className="mt-1 text-xs text-ink-faint">clientes</p>
-      </div>
-      <div className="h-px flex-1 bg-gradient-to-r from-lime-strong/50 to-accent" />
-      <ul className="w-40 space-y-1.5">
-        {rows.map((r, i) => (
-          <li
-            key={r}
-            className="rounded-lg border border-line bg-white px-2.5 py-1.5 text-xs transition-all duration-500"
-            style={{
-              opacity: inView ? 1 : 0,
-              transform: inView ? "none" : "translateX(-12px)",
-              transitionDelay: `${i * 160}ms`,
-            }}
-          >
-            {r}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 function BarsVisual() {
   const { ref, inView } = useInView<HTMLDivElement>(0.4);
   const bars = [38, 52, 46, 64, 58, 92, 74];
   const days = ["L", "M", "M", "J", "V", "S", "D"];
   return (
-    <div ref={ref} className="mt-6 flex h-32 items-end gap-2">
+    <div ref={ref} className="mt-6 flex h-28 items-end gap-2">
       {bars.map((h, i) => (
         <div key={i} className="flex h-full flex-1 flex-col items-center gap-1.5">
           <div className="flex w-full flex-1 items-end">
@@ -202,50 +174,30 @@ function BarsVisual() {
   );
 }
 
-function CajaVisual() {
+function ComisionesVisual() {
   const rows = [
-    ["Efectivo", "$2,340"],
-    ["Tarjeta", "$4,180"],
-    ["Transferencia", "$1,250"],
+    ["Luis", "40% de comisión", "$1,560"],
+    ["Beto", "Renta de silla", "$0"],
+    ["Sam", "Sueldo más 10%", "$125"],
   ];
   return (
-    <div className="mt-6 rounded-2xl border border-line bg-white p-4">
-      <div className="flex items-baseline justify-between">
-        <p className="text-xs text-ink-soft">Corte de caja de hoy</p>
-        <p className="font-mono text-lg font-semibold">$7,770</p>
-      </div>
-      <ul className="mt-3 divide-y divide-line text-sm">
-        {rows.map(([m, v]) => (
-          <li key={m} className="flex justify-between py-2">
-            <span className="text-ink-soft">{m}</span>
-            <span className="font-mono">{v}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-function ReminderVisual() {
-  return (
-    <div className="mt-6 space-y-2">
-      <div className="max-w-[88%] rounded-2xl rounded-tl-sm border border-line bg-white p-3 text-sm">
-        Hola Diego, te esperamos mañana a las 10:00 para tu corte con Luis.
-        <div className="mt-2 flex gap-2">
-          <span className="rounded-md bg-ink px-2.5 py-1 text-xs font-semibold text-white">Confirmar</span>
-          <span className="rounded-md border border-line-strong px-2.5 py-1 text-xs">Cambiar hora</span>
-        </div>
-      </div>
-      <div className="ml-auto w-fit rounded-2xl rounded-tr-sm bg-accent-soft px-3 py-2 text-sm text-accent-strong">
-        Confirmo ✓
-      </div>
-    </div>
+    <ul className="mt-6 divide-y divide-line rounded-2xl border border-line bg-white px-4 text-sm">
+      {rows.map(([n, e, v]) => (
+        <li key={n} className="flex items-center justify-between py-2.5">
+          <span>
+            <span className="font-medium">{n}</span>
+            <span className="ml-2 text-xs text-ink-faint">{e}</span>
+          </span>
+          <span className="font-mono">{v}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
 function ModuleTag({ children }: { children: React.ReactNode }) {
   return (
-    <span className="rounded-full border border-line bg-white px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-ink-soft">
+    <span className="shrink-0 rounded-full border border-line bg-white px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-ink-soft">
       {children}
     </span>
   );
@@ -260,10 +212,20 @@ function CardHead({ eyebrow, tag }: { eyebrow: string; tag: string }) {
   );
 }
 
+function Bullets({ items }: { items: string[] }) {
+  return (
+    <ul className="mt-5 space-y-2 text-sm text-ink-soft">
+      {items.map((t) => (
+        <li key={t} className="flex gap-2.5">
+          <span className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+          {t}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function Modules() {
-  const reminderText = site.reminders
-    ? `Un aviso por ${site.reminders} antes de cada cita, con botón para confirmar o cambiar la hora.`
-    : "Un aviso antes de cada cita, con botón para confirmar o cambiar la hora.";
   return (
     <section id="modulos" className={`${wrap} py-28`}>
       <SectionHead
@@ -273,23 +235,54 @@ export function Modules() {
             Un sistema completo. <span className="text-ink-faint">Usa solo lo que necesitas.</span>
           </>
         }
-        lead="Empieza con la agenda y suma cobro y analítica cuando tu negocio lo pida. Todo vive en el mismo lugar y se conecta solo."
+        lead="Empieza con la agenda y suma la caja o el plan completo cuando tu negocio lo pida. Todo vive en el mismo lugar y se conecta solo."
       />
 
       <div className="mt-14 grid gap-4 md:grid-cols-6">
+        <Reveal className="md:col-span-3">
+          <SpotCard className="h-full p-7">
+            <CardHead eyebrow="Agenda y reservas" tag="Todos los planes" />
+            <h3 className="mt-3 text-2xl font-semibold">Tu enlace reserva por ti, a cualquier hora</h3>
+            <Bullets
+              items={[
+                "Agenda por día, semana y lista, con bloqueo de horarios.",
+                "Página de reservas: tus clientes no necesitan crear cuenta.",
+                "Cobra la cita en línea o recibe transferencia con comprobante.",
+                "Cada aviso y recordatorio queda listo para mandar por WhatsApp en un toque.",
+              ]}
+            />
+          </SpotCard>
+        </Reveal>
+
+        <Reveal className="md:col-span-3" delay={80}>
+          <SpotCard className="h-full p-7">
+            <CardHead eyebrow="Cobro" tag="Caja y Completo" />
+            <h3 className="mt-3 text-2xl font-semibold">Cobra en tres toques</h3>
+            <Bullets
+              items={[
+                "Qué se hizo, quién atendió y cómo pagó. Folio automático.",
+                "Efectivo, tarjeta, transferencia, QR o pago dividido.",
+                "Propina aparte y descuentos con motivo y límite.",
+                "Promociones por fecha, horario, paquete o código.",
+              ]}
+            />
+          </SpotCard>
+        </Reveal>
+
         <Reveal className="md:col-span-4">
           <SpotCard className="h-full p-7">
-            <CardHead eyebrow="Reservas en línea" tag="Todos los planes" />
-            <h3 className="mt-3 text-2xl font-semibold">Tu enlace reserva por ti, a cualquier hora</h3>
-            <p className="mt-2 max-w-md text-ink-soft">
-              Tus clientes eligen servicio, profesional y horario. No necesitan crear cuenta, aunque pueden hacerlo si
-              quieren.
+            <CardHead eyebrow="Caja y cortes" tag="Caja y Completo" />
+            <h3 className="mt-3 text-2xl font-semibold">El corte de caja que cuadra solo</h3>
+            <p className="mt-2 max-w-lg text-ink-soft">
+              Abres con fondo, registras gastos y depósitos, y al cerrar el sistema reparte, te pide contar y te dice si
+              cuadra. Si falta o sobra, pide una explicación. Cada corte sale con folio y ticket.
             </p>
-            <div className="mt-6 flex flex-wrap gap-2 font-mono text-xs">
-              {["Instagram", "Google Maps", "Estado de WhatsApp", "Código QR"].map((t) => (
-                <span key={t} className="rounded-full border border-line bg-white px-3 py-1.5 text-ink-soft">
-                  {t}
-                </span>
+            <div className="mt-6 grid grid-cols-3 gap-2 text-center">
+              {["Repartir", "Contar", "Cerrar"].map((x, i) => (
+                <div key={x} className="rounded-xl border border-line bg-white px-3 py-3">
+                  <p className="font-mono text-xs text-accent-strong">0{i + 1}</p>
+                  <p className="mt-1 text-sm font-medium">{x}</p>
+                </div>
               ))}
             </div>
           </SpotCard>
@@ -308,43 +301,77 @@ export function Modules() {
 
         <Reveal className="md:col-span-3">
           <SpotCard className="h-full p-7">
-            <CardHead eyebrow="Agenda" tag="Todos los planes" />
-            <h3 className="mt-3 text-2xl font-semibold">Menos sillas vacías</h3>
-            <p className="mt-2 text-ink-soft">{reminderText}</p>
-            <ReminderVisual />
+            <CardHead eyebrow="Equipo" tag="Completo" />
+            <h3 className="mt-3 text-2xl font-semibold">Comisiones que se calculan solas</h3>
+            <p className="mt-2 text-ink-soft">
+              Porcentaje, monto fijo por servicio, renta de silla, sueldo o sueldo más porcentaje. Lo pagado, lo
+              pendiente y los faltantes, por persona.
+            </p>
+            <ComisionesVisual />
           </SpotCard>
         </Reveal>
 
         <Reveal className="md:col-span-3" delay={80}>
           <SpotCard className="h-full p-7">
-            <CardHead eyebrow="Cobro" tag="Agenda y Cobro" />
-            <h3 className="mt-3 text-2xl font-semibold">Cobra servicios y productos</h3>
+            <CardHead eyebrow="Finanzas" tag="Completo" />
+            <h3 className="mt-3 text-2xl font-semibold">Lo que de verdad te queda</h3>
             <p className="mt-2 text-ink-soft">
-              En efectivo, tarjeta o transferencia. Al cerrar el día, tu corte de caja ya está hecho.
+              Ventas menos comisiones, sueldos y gastos. Tu meta del mes se vuelve meta diaria por persona.
             </p>
-            <CajaVisual />
-          </SpotCard>
-        </Reveal>
-
-        <Reveal className="md:col-span-3">
-          <SpotCard className="h-full p-7">
-            <CardHead eyebrow="Analítica" tag="Completo" />
-            <h3 className="mt-3 text-2xl font-semibold">Sabes qué funciona y cuándo contratar</h3>
-            <p className="mt-2 text-ink-soft">Ingresos, ocupación, ticket promedio y rendimiento por profesional.</p>
             <BarsVisual />
           </SpotCard>
         </Reveal>
+      </div>
+    </section>
+  );
+}
 
-        <Reveal className="md:col-span-3" delay={80}>
-          <SpotCard className="h-full p-7">
-            <CardHead eyebrow="Clientes" tag="Todos los planes" />
-            <h3 className="mt-3 text-2xl font-semibold">Trae tu lista desde Excel</h3>
-            <p className="mt-2 text-ink-soft">
-              Visitas, compras y notas de cada cliente en su ficha. Importas tu archivo y listo.
-            </p>
-            <ImportVisual />
-          </SpotCard>
-        </Reveal>
+const diferencias = [
+  {
+    t: "Nada se borra",
+    d: "Las ventas se cancelan con motivo y los cortes se corrigen con un ajuste. Todo queda en el historial.",
+  },
+  { t: "Cada quien ve lo suyo", d: "Titular, encargada, profesional, recepción o contador, con permisos por persona." },
+  {
+    t: "Tu contador entra sin tocar nada",
+    d: "Ve reportes y descarga a Excel ventas, gastos, cortes y pagos al equipo.",
+  },
+  {
+    t: "Ideas con tus propias ventas",
+    d: "Con 8 semanas de datos detecta tus horarios flojos y llenos, y te avisa de las fechas que vienen.",
+  },
+  {
+    t: "Un doble toque no cobra dos veces",
+    d: "Protección contra cobros y movimientos repetidos, en el celular y en el servidor.",
+  },
+  {
+    t: "Se instala como app",
+    d: "En celular, tableta o computadora. Pensado primero para el celular, sin sacrificar la computadora.",
+  },
+];
+
+export function Different() {
+  return (
+    <section id="diferente" className="border-y border-line bg-surface py-28">
+      <div className={`${wrap} grid gap-12 lg:grid-cols-[1fr_1.5fr]`}>
+        <SectionHead
+          eyebrow="Por qué Gestaly"
+          title="Hecho por quien cobra, corta caja y paga comisiones"
+          lead="Las apps de agenda se quedan en la cita. Gestaly sigue hasta que el dinero cuadra."
+        />
+        <ol className="divide-y divide-line border-y border-line">
+          {diferencias.map((x, i) => (
+            <li key={x.t}>
+              <Reveal delay={i * 40} className="flex gap-6 py-5">
+                <span className="font-mono text-sm text-accent-strong">0{i + 1}</span>
+                <div>
+                  <h3 className="text-lg font-semibold tracking-tight">{x.t}</h3>
+                  <p className="mt-1 text-ink-soft">{x.d}</p>
+                </div>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
@@ -450,12 +477,12 @@ export function Calculator() {
 const steps = [
   {
     title: "Crea tu cuenta",
-    text: "Agrega tus servicios, precios, horarios y a tu equipo. Si ya tienes clientes en Excel, los importas.",
+    text: "Agrega tus servicios, precios, horarios y a tu equipo, con el puesto y los permisos de cada quien.",
   },
   { title: "Comparte tu enlace", text: "Ponlo en tu Instagram, tu perfil de Google y tu estado de WhatsApp." },
   {
-    title: "Atiende, cobra y mide",
-    text: "Las citas llegan solas, cobras desde el mismo sistema y ves cómo va tu negocio.",
+    title: "Cobra y corta caja",
+    text: "Cobras desde el mismo sistema, cierras el día en 3 pasos y ves cómo va tu negocio.",
   },
 ];
 
@@ -558,7 +585,7 @@ export function Footer() {
         <div className="max-w-xs">
           <Brand />
           <p className="mt-4 text-sm text-ink-soft">
-            Reservas, agenda, cobro y analítica para barberías, salones y profesionales independientes.
+            Agenda, cobro, caja, comisiones y finanzas para barberías, salones y profesionales independientes.
           </p>
         </div>
         <div className="grid grid-cols-2 gap-10 text-sm sm:grid-cols-3">

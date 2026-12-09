@@ -57,3 +57,15 @@ Pago único, solo para los primeros 100 negocios. Precio de unos 2.5 años del p
 Condiciones para los términos: "de por vida" es mientras Gestaly exista; incluye el plan como está; funciones premium futuras o servicios con costo por uso (como mensajes de WhatsApp) pueden cobrarse aparte; no es transferible.
 
 Los precios viven en `src/lib/site.ts`, así que cambiarlos es editar un solo archivo.
+
+## Actualización: planes por módulo (vigente)
+
+Reemplaza las tablas de arriba. Detalle y justificación en `OFERTA.md`.
+
+| Plan | Incluye | Solo yo | Mi equipo (hasta 6) | Equipo grande (7+) |
+|---|---|---|---|---|
+| Agenda | Citas, reservas, pago en línea, avisos por WhatsApp | $199 | $449 | $790 |
+| Caja | Agenda + cobro, promociones, caja y cortes, libreta del contador | $299 | $649 | $990 |
+| Completo | Caja + comisiones, finanzas, metas, Ideas, puestos | $399 | $849 | $1,290 |
+
+De por vida: Agenda $4,990 / $10,990, Caja $7,490 / $15,990, Completo $9,990 / $20,990 (Solo yo / Mi equipo). Equipo grande no.

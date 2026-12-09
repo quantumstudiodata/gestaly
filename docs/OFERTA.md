@@ -61,7 +61,7 @@ Análisis del sistema de Crabs Barbería (repositorio `quantumstudiodata/crabsba
 | Plan | Para quién | Incluye |
 |---|---|---|
 | **Agenda** | Quien trabaja con cita: independientes, uñas, pestañas, spas | Citas y agenda, página de reservas, pago en línea o transferencia, avisos por WhatsApp, reseñas |
-| **Caja** | Negocios de llegada directa que quieren control del dinero | Cobro, promociones, caja y cortes, ventas, Libreta para el contador |
+| **Caja** | Negocios que agendan y cobran en el local | Todo lo de Agenda, más cobro, promociones, caja y cortes, ventas, Libreta para el contador |
 | **Completo** | Negocios con equipo que quieren todo | Agenda + Caja + Equipo y comisiones, Analítica y finanzas, metas, Ideas, puestos y permisos |
 
 Precios en MXN al mes, más IVA. Anual = 10 mensualidades.
@@ -69,7 +69,7 @@ Precios en MXN al mes, más IVA. Anual = 10 mensualidades.
 | Plan | Solo yo (1 persona) | Equipo (hasta 6) | Equipo grande (7 o más) |
 |---|---|---|---|
 | Agenda | $199 | $449 | $790 |
-| Caja | $249 | $549 | $890 |
+| Caja | $299 | $649 | $990 |
 | Completo | $399 | $849 | $1,290 |
 
 De por vida (fundadores, primeros 100, unos 2.5 años del plan anual):
@@ -77,7 +77,7 @@ De por vida (fundadores, primeros 100, unos 2.5 años del plan anual):
 | Plan | Solo yo | Equipo |
 |---|---|---|
 | Agenda | $4,990 | $10,990 |
-| Caja | $5,990 | $13,490 |
+| Caja | $7,490 | $15,990 |
 | Completo | $9,990 | $20,990 |
 
 Equipo grande no se ofrece de por vida.

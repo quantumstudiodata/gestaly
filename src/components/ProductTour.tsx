@@ -307,8 +307,8 @@ function Cobro() {
       </div>
 
       <div className="bg-surface/60 p-5 sm:p-6">
-        <p className={label}>Corte de caja</p>
-        <h3 className="mt-1 text-lg font-semibold">Hoy</h3>
+        <p className={label}>Ventas de hoy</p>
+        <h3 className="mt-1 text-lg font-semibold">Por forma de pago</h3>
         <p className="mt-4 text-4xl font-semibold tracking-tight">
           <AnimatedNumber value={day} format={mxn} />
         </p>
@@ -335,10 +335,247 @@ function Cobro() {
               <span className="grid size-5 place-items-center rounded-full bg-lime text-[11px] text-black">✓</span>
               Cobro registrado por {mxn(paid)}
             </p>
-            <p className="mt-1 text-xs text-ink-soft">Ya aparece en tu corte de caja y en la ficha del cliente.</p>
+            <p className="mt-1 text-xs text-ink-soft">
+              Con folio, en el turno de la caja y en la comisión de quien atendió.
+            </p>
           </div>
         )}
       </div>
+    </div>
+  );
+}
+
+/* ---------- Corte de caja ---------- */
+
+const ventasTurno = [
+  { m: "Efectivo", v: 2340 },
+  { m: "Tarjeta", v: 4180 },
+  { m: "Transferencia", v: 1250 },
+];
+const reparto = [
+  { quien: "Luis", esquema: "40% de comisión", vendio: 3900, toca: 1560 },
+  { quien: "Beto", esquema: "35%, por transferencia", vendio: 2620, toca: 917 },
+  { quien: "Sam", esquema: "Sueldo más 10%", vendio: 1250, toca: 125 },
+];
+const FONDO = 500;
+const GASTOS = 180;
+
+function Corte() {
+  const [paso, setPaso] = useState(0);
+  const [contado, setContado] = useState("");
+  const efectivoVentas = ventasTurno[0].v;
+  const pagosEfectivo = 1560 + 125; // comisiones que se pagan de la caja
+  const debia = FONDO + efectivoVentas - GASTOS - pagosEfectivo;
+  const n = Number(contado.replace(/[^0-9]/g, ""));
+  const dif = contado ? n - debia : null;
+  const negocio = ventasTurno.reduce((a, b) => a + b.v, 0) - reparto.reduce((a, b) => a + b.toca, 0) - GASTOS;
+  const pasos = ["Repartir", "Contar", "Cerrar"];
+
+  return (
+    <div className="p-5 sm:p-6">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className={label}>Corte de caja C-000013</p>
+          <h3 className="mt-1 text-lg font-semibold">Cierra el día en 3 pasos</h3>
+        </div>
+        <ol className="flex gap-1 rounded-full border border-line bg-surface p-1 text-xs">
+          {pasos.map((x, i) => (
+            <li key={x}>
+              <button
+                type="button"
+                onClick={() => i <= paso && setPaso(i)}
+                className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium transition-colors ${
+                  paso === i ? "bg-ink text-white" : i < paso ? "text-ink" : "text-ink-faint"
+                }`}
+              >
+                <span className="font-mono">{i + 1}</span> {x}
+              </button>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      {paso === 0 && (
+        <div key="p0" className="mt-5 grid animate-toast gap-3 md:grid-cols-2">
+          <div className="rounded-2xl border border-line bg-white p-4">
+            <p className="text-xs text-ink-soft">Lo que se vendió</p>
+            <ul className="mt-3 divide-y divide-line text-sm">
+              {ventasTurno.map((x) => (
+                <li key={x.m} className="flex justify-between py-2">
+                  <span className="text-ink-soft">{x.m}</span>
+                  <span className="font-mono tabular-nums">{mxn(x.v)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-2xl border border-line bg-white p-4">
+            <p className="text-xs text-ink-soft">A quién le toca</p>
+            <ul className="mt-3 divide-y divide-line text-sm">
+              {reparto.map((r) => (
+                <li key={r.quien} className="flex items-center justify-between py-2">
+                  <span>
+                    <span className="font-medium">{r.quien}</span>
+                    <span className="block text-xs text-ink-faint">{r.esquema}</span>
+                  </span>
+                  <span className="font-mono tabular-nums">{mxn(r.toca)}</span>
+                </li>
+              ))}
+              <li className="flex items-center justify-between py-2">
+                <span className="font-medium">Negocio</span>
+                <span className="font-mono font-semibold tabular-nums text-accent-strong">{mxn(negocio)}</span>
+              </li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            onClick={() => setPaso(1)}
+            className="rounded-xl bg-ink py-3 text-sm font-semibold text-white transition-colors hover:bg-black md:col-span-2"
+          >
+            Siguiente: contar el efectivo
+          </button>
+        </div>
+      )}
+
+      {paso === 1 && (
+        <div key="p1" className="mt-5 grid animate-toast gap-3 md:grid-cols-2">
+          <div className="rounded-2xl border border-line bg-white p-4 text-sm">
+            <p className="text-xs text-ink-soft">Cómo se llega a lo que debe haber</p>
+            <ul className="mt-3 space-y-2">
+              <li className="flex justify-between">
+                <span className="text-ink-soft">Fondo con el que abrió</span>
+                <span className="font-mono">{mxn(FONDO)}</span>
+              </li>
+              <li className="flex justify-between">
+                <span className="text-ink-soft">Más ventas en efectivo</span>
+                <span className="font-mono">{mxn(efectivoVentas)}</span>
+              </li>
+              <li className="flex justify-between">
+                <span className="text-ink-soft">Menos los gastos</span>
+                <span className="font-mono">{mxn(GASTOS)}</span>
+              </li>
+              <li className="flex justify-between">
+                <span className="text-ink-soft">Menos pagos al equipo</span>
+                <span className="font-mono">{mxn(pagosEfectivo)}</span>
+              </li>
+              <li className="flex justify-between border-t border-line pt-2 font-semibold">
+                <span>Debe haber</span>
+                <span className="font-mono">{mxn(debia)}</span>
+              </li>
+            </ul>
+          </div>
+          <div className="flex flex-col rounded-2xl border border-line bg-white p-4">
+            <label htmlFor="contado" className="text-xs text-ink-soft">
+              ¿Cuánto efectivo contaste?
+            </label>
+            <div className="mt-2 flex items-center rounded-xl border border-line-strong px-3 focus-within:border-accent">
+              <span className="text-ink-faint">$</span>
+              <input
+                id="contado"
+                inputMode="numeric"
+                value={contado}
+                onChange={(e) => setContado(e.target.value)}
+                placeholder="Escribe una cantidad, por ejemplo 875"
+                className="w-full bg-transparent px-2 py-2.5 font-mono text-lg outline-none focus-visible:outline-none placeholder:font-sans placeholder:text-sm placeholder:text-ink-faint"
+              />
+            </div>
+            <div className="mt-3 flex gap-2">
+              {[debia, debia - 50, debia + 20].map((v) => (
+                <button
+                  key={v}
+                  type="button"
+                  onClick={() => setContado(String(v))}
+                  className={`${chip(n === v && !!contado)} flex-1 font-mono text-xs`}
+                >
+                  {mxn(v)}
+                </button>
+              ))}
+            </div>
+            <div className="mt-auto pt-4">
+              {dif === null ? (
+                <p className="text-sm text-ink-faint">Escribe lo que contaste y te decimos si cuadra.</p>
+              ) : dif === 0 ? (
+                <p className="rounded-xl bg-accent-soft px-3 py-2 text-sm font-medium text-accent-strong">
+                  Cuadra exacto.
+                </p>
+              ) : (
+                <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm font-medium text-amber-800">
+                  {dif < 0 ? `Faltan ${mxn(-dif)}` : `Sobran ${mxn(dif)}`}. Se pide una explicación antes de cerrar.
+                </p>
+              )}
+            </div>
+          </div>
+          <button
+            type="button"
+            disabled={!contado}
+            onClick={() => setPaso(2)}
+            className="rounded-xl bg-ink py-3 text-sm font-semibold text-white transition-colors enabled:hover:bg-black disabled:bg-surface disabled:text-ink-faint md:col-span-2"
+          >
+            Cerrar el corte
+          </button>
+        </div>
+      )}
+
+      {paso === 2 && (
+        <div key="p2" className="mt-5 grid animate-toast items-start gap-3 md:grid-cols-[1fr_1.2fr]">
+          <div className="mx-auto w-full max-w-xs rounded-md border border-line bg-white px-5 py-6 font-mono text-xs shadow-[0_20px_40px_-24px_rgba(11,12,13,0.35)]">
+            <p className="text-center text-sm font-semibold">CORTE DE CAJA</p>
+            <p className="text-center text-ink-faint">C-000013</p>
+            <div className="my-3 border-t border-line" />
+            {ventasTurno.map((x) => (
+              <p key={x.m} className="flex justify-between">
+                <span>{x.m}</span>
+                <span>{mxn(x.v)}</span>
+              </p>
+            ))}
+            <div className="my-3 border-t border-line" />
+            {reparto.map((r) => (
+              <p key={r.quien} className="flex justify-between">
+                <span>{r.quien}</span>
+                <span>{mxn(r.toca)}</span>
+              </p>
+            ))}
+            <div className="my-3 border-t border-line" />
+            <p className="flex justify-between">
+              <span>Debía haber</span>
+              <span>{mxn(debia)}</span>
+            </p>
+            <p className="flex justify-between">
+              <span>Contado</span>
+              <span>{mxn(n)}</span>
+            </p>
+            <p className="flex justify-between font-semibold">
+              <span>Diferencia</span>
+              <span>{mxn(n - debia)}</span>
+            </p>
+          </div>
+          <div className="space-y-3">
+            <div className="rounded-2xl border border-line bg-white p-4">
+              <p className="flex items-center gap-2 font-medium">
+                <span className="grid size-5 place-items-center rounded-full bg-accent text-[11px] text-white">✓</span>
+                Corte cerrado
+              </p>
+              <p className="mt-1 text-sm text-ink-soft">
+                Los pagos al equipo quedaron registrados y el ticket se puede descargar en PDF.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-line bg-white p-4">
+              <p className="text-xs text-ink-soft">Le queda al negocio hoy</p>
+              <p className="mt-1 text-3xl font-semibold tracking-tight">{mxn(negocio)}</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setPaso(0);
+                setContado("");
+              }}
+              className="w-full rounded-xl border border-line-strong py-3 text-sm font-medium transition-colors hover:bg-surface"
+            >
+              Probar otra vez
+            </button>
+          </div>
+        </div>
+      )}
+      <p className="mt-3 text-right font-mono text-[10px] text-ink-faint">Datos de ejemplo</p>
     </div>
   );
 }
@@ -473,8 +710,9 @@ function Analitica() {
 /* ---------- Contenedor ---------- */
 
 const tabs = [
-  { id: "reservas", label: "Reservas y agenda", hint: "Reserva una cita de prueba" },
+  { id: "reservas", label: "Reservas", hint: "Reserva una cita de prueba" },
   { id: "cobro", label: "Cobro", hint: "Cobra un servicio y un producto" },
+  { id: "corte", label: "Corte de caja", hint: "Cuenta el efectivo y cierra el día" },
   { id: "analitica", label: "Analítica", hint: "Cambia el periodo" },
 ] as const;
 
@@ -487,7 +725,7 @@ export function ProductTour() {
         <div
           role="tablist"
           aria-label="Módulos"
-          className="inline-flex gap-1 rounded-full border border-line bg-surface p-1"
+          className="no-scrollbar inline-flex max-w-full gap-1 overflow-x-auto rounded-full border border-line bg-surface p-1"
         >
           {tabs.map((t) => (
             <button
@@ -497,7 +735,7 @@ export function ProductTour() {
               aria-selected={tab === t.id}
               aria-controls={`panel-${t.id}`}
               onClick={() => setTab(t.id)}
-              className={`rounded-full px-4 py-2 text-sm font-medium transition-all duration-200 ${
+              className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-all duration-200 ${
                 tab === t.id
                   ? "bg-white text-ink shadow-[0_2px_10px_-2px_rgba(11,12,13,0.18)]"
                   : "text-ink-soft hover:text-ink"
@@ -510,7 +748,7 @@ export function ProductTour() {
         <p className="font-mono text-xs text-ink-soft">{current.hint}. Es interactivo.</p>
       </div>
 
-      <div className="ring-gradient overflow-hidden rounded-[28px] bg-white shadow-[0_50px_100px_-40px_rgba(6,122,103,0.35),0_20px_40px_-30px_rgba(11,12,13,0.3)]">
+      <div className="ring-gradient overflow-hidden rounded-[28px] bg-white shadow-[0_50px_100px_-40px_rgba(91,59,230,0.35),0_20px_40px_-30px_rgba(11,12,13,0.3)]">
         <div className="flex items-center gap-2 border-b border-line px-4 py-3">
           <span className="size-2.5 rounded-full bg-ink/10" />
           <span className="size-2.5 rounded-full bg-ink/10" />
@@ -525,6 +763,7 @@ export function ProductTour() {
         <div id={`panel-${tab}`} role="tabpanel" key={tab} className="animate-toast">
           {tab === "reservas" && <Reservas />}
           {tab === "cobro" && <Cobro />}
+          {tab === "corte" && <Corte />}
           {tab === "analitica" && <Analitica />}
         </div>
       </div>

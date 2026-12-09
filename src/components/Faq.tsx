@@ -6,8 +6,16 @@ import { SectionHead } from "./ui";
 
 const faqs = [
   {
+    q: "¿Qué plan me conviene?",
+    a: "Si solo trabajas con citas, Agenda. Si además cobras en el local y quieres cerrar caja cada día, Caja. Si tienes equipo con comisiones o sueldos y quieres ver cuánto te queda de verdad, Completo.",
+  },
+  {
     q: "¿Mis clientes necesitan crear una cuenta para reservar?",
-    a: "No. Reservan con su nombre y teléfono desde tu enlace. Si quieren, pueden crear una cuenta para ver sus citas y reservar más rápido la próxima vez.",
+    a: "No. Reservan con su nombre y teléfono desde tu enlace. Pueden pagar la cita en línea o por transferencia, y cambiarla desde el enlace que reciben.",
+  },
+  {
+    q: "¿Los recordatorios se mandan solos?",
+    a: "Gestaly prepara cada aviso con la hora de la cita y el enlace para cambiarla. Tú lo mandas por WhatsApp con un toque, desde tu propio número.",
   },
   {
     q: "¿Cómo funciona la prueba gratis?",
@@ -15,31 +23,23 @@ const faqs = [
   },
   {
     q: "¿Qué es el plan de por vida?",
-    a: `Es una oferta para los primeros ${site.foundersSpots} negocios. Pagas una sola vez y usas tu plan mientras Gestaly exista, sin mensualidades. Aplica para negocios de una sucursal, con uno o varios profesionales. Si en el futuro agregamos funciones premium o servicios con costo por uso, podrían cobrarse aparte.`,
+    a: `Es una oferta para los primeros ${site.foundersSpots} negocios. Pagas una sola vez y usas tu plan mientras Gestaly exista, sin mensualidades. Aplica para Solo yo y Mi equipo. Si en el futuro agregamos funciones premium o servicios con costo por uso, podrían cobrarse aparte.`,
   },
   {
-    q: "¿Puedo empezar solo con la agenda y agregar cobro después?",
-    a: "Sí. Empiezas con el plan que necesitas hoy y subes a Agenda y Cobro o a Completo cuando quieras. Tus citas, clientes e historial se quedan igual.",
+    q: "¿Puedo empezar con Agenda y cambiar después?",
+    a: "Sí. Subes a Caja o a Completo cuando quieras. Tus citas, ventas e historial se quedan igual.",
+  },
+  {
+    q: "¿Mi contador puede entrar?",
+    a: "Sí, en los planes Caja y Completo. Tiene su propio acceso para ver reportes y descargar a Excel ventas, gastos, cortes y pagos al equipo, sin poder cobrar ni cambiar nada.",
   },
   {
     q: "¿Puedo cancelar cuando quiera?",
     a: "Sí. Cancelas desde tu cuenta en cualquier momento, sin llamadas ni penalizaciones. Tu plan sigue activo hasta el final del periodo que ya pagaste.",
   },
   {
-    q: "¿Puedo pasar los clientes que ya tengo?",
-    a: "Sí. Subes tu lista desde un archivo de Excel y Gestaly la acomoda con nombre, teléfono y notas.",
-  },
-  {
     q: "¿Cómo pago?",
-    a: "Con tarjeta de crédito o débito y los demás métodos de pago que Stripe ofrece en México. Los pagos se procesan de forma segura con Stripe.",
-  },
-  {
-    q: "¿Cobran comisión por cita o por cliente nuevo?",
-    a: "No. Pagas el precio de tu plan y nada más, sin importar cuántas citas recibas.",
-  },
-  {
-    q: "¿Puedo cambiar de plan después?",
-    a: "Sí. Subes o bajas de plan cuando lo necesites y el cobro se ajusta en tu siguiente pago.",
+    a: "Con tarjeta de crédito o débito y los demás métodos de pago que Stripe ofrece en México. No cobramos comisión por cita ni por cliente nuevo.",
   },
 ];
 

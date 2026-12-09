@@ -9,10 +9,10 @@
   --ink-faint: #8a9199;
   --line: rgba(11, 12, 13, 0.08);
   --line-strong: rgba(11, 12, 13, 0.14);
-  --accent: #12b89c;
-  --accent-strong: #067a67;
+  --accent: #7c5cff;
+  --accent-strong: #5b3be6;
   --accent-ink: #ffffff;
-  --accent-soft: rgba(18, 184, 156, 0.1);
+  --accent-soft: rgba(124, 92, 255, 0.1);
   --lime: #c6f36b;
   --lime-strong: #4d7c0f;
   color-scheme: light;
@@ -133,7 +133,7 @@ details summary::-webkit-details-marker {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 0%), rgba(18, 184, 156, 0.09), transparent 45%);
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 0%), rgba(124, 92, 255, 0.1), transparent 45%);
   opacity: 0;
   transition: opacity 0.3s;
   z-index: -1;
@@ -153,12 +153,7 @@ details summary::-webkit-details-marker {
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(
-    140deg,
-    rgba(45, 225, 194, 0.7),
-    rgba(255, 255, 255, 0.06) 40%,
-    rgba(198, 243, 107, 0.35)
-  );
+  background: linear-gradient(140deg, rgba(124, 92, 255, 0.8), rgba(11, 12, 13, 0.08) 40%, rgba(217, 70, 239, 0.45));
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
@@ -168,7 +163,7 @@ details summary::-webkit-details-marker {
 }
 
 .text-gradient {
-  background: linear-gradient(100deg, #067a67, #12b89c 55%, #65a30d);
+  background: linear-gradient(100deg, #5b3be6, #8b5cf6 50%, #d946ef);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -206,4 +201,11 @@ input[type="range"] {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

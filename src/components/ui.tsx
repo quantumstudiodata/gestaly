@@ -77,19 +77,21 @@ export function useInView<T extends Element>(threshold = 0.2) {
   const [inView, setInView] = useState(false);
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          setInView(true);
-          io.disconnect();
-        }
-      },
-      { threshold },
-    );
+    if (!el || inView) return;
+    // Se muestra al entrar en pantalla, o si ya se pasó de largo con un scroll rápido.
+    const check = () => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * (1 - threshold / 2)) setInView(true);
+    };
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setInView(true), { threshold });
     io.observe(el);
-    return () => io.disconnect();
-  }, [threshold]);
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", check);
+    };
+  }, [threshold, inView]);
   return { ref, inView };
 }
 

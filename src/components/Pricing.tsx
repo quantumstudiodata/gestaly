@@ -73,7 +73,7 @@ export function Pricing() {
           center
           eyebrow="Precios"
           title="Elige según lo que buscas"
-          lead="Paga solo por los módulos que usas y por el tamaño de tu negocio. Sin comisiones por cita."
+          lead="Paga por lo que usas y por el tamaño de tu equipo. Sin comisiones por cita."
         />
 
         <div className="mt-10 flex flex-col items-center gap-4">
@@ -98,7 +98,7 @@ export function Pricing() {
             <p className="font-semibold">Oferta de fundadores: un solo pago y es tuyo.</p>
             <p className="mt-1 text-ink-soft">
               Solo para los primeros {site.foundersSpots} negocios. Pagas una vez y usas tu plan mientras Gestaly
-              exista, sin mensualidades. Disponible para uno o varios profesionales en una sucursal.
+              exista, sin mensualidades. Disponible para Solo yo y Mi equipo.
             </p>
           </div>
         )}
@@ -124,7 +124,7 @@ export function Pricing() {
                 <SpotCard
                   className={`relative flex h-full flex-col p-8 transition-opacity duration-300 ${
                     p.highlight
-                      ? "ring-gradient border-transparent bg-white shadow-[0_40px_80px_-50px_rgba(6,122,103,0.6)]"
+                      ? "ring-gradient border-transparent bg-white shadow-[0_40px_80px_-50px_rgba(91,59,230,0.6)]"
                       : "bg-white"
                   } ${unavailable ? "opacity-60" : ""}`}
                 >
@@ -139,7 +139,7 @@ export function Pricing() {
                   {unavailable ? (
                     <div className="mt-6">
                       <p className="text-3xl font-semibold leading-[1.1]">No disponible</p>
-                      <p className="mt-2 text-sm text-ink-soft">Para varias sucursales, paga mensual o anual.</p>
+                      <p className="mt-2 text-sm text-ink-soft">Para equipos grandes, paga mensual o anual.</p>
                     </div>
                   ) : (
                     <div className="mt-6">
@@ -226,7 +226,8 @@ export function Pricing() {
         </Reveal>
 
         <p className="mt-10 text-center font-mono text-xs text-ink-faint">
-          Pagos seguros con Stripe. Cambia de plan o cancela cuando quieras.
+          Pagos seguros con Stripe. Cambia de plan o cancela cuando quieras. El cobro en línea de citas tiene la
+          comisión de Stripe.
         </p>
       </div>
     </section>
