@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { site } from "@/lib/site";
 import { SectionHead } from "./ui";
 
@@ -7,8 +10,12 @@ const faqs = [
     a: "No. Reservan con su nombre y teléfono desde tu enlace. Si quieren, pueden crear una cuenta para ver sus citas y reservar más rápido la próxima vez.",
   },
   {
-    q: `¿Cómo funciona la prueba gratis?`,
+    q: "¿Cómo funciona la prueba gratis?",
     a: `Tienes ${site.trialDays} días con todas las funciones del plan que elijas. No te pedimos tarjeta. Al terminar decides si te quedas.`,
+  },
+  {
+    q: "¿Qué es el plan de por vida?",
+    a: `Es una oferta para los primeros ${site.foundersSpots} negocios. Pagas una sola vez y usas tu plan mientras Gestaly exista, sin mensualidades. Está disponible para Independiente y Negocio. Si en el futuro agregamos funciones premium o servicios con costo por uso, podrían cobrarse aparte.`,
   },
   {
     q: "¿Puedo cancelar cuando quiera?",
@@ -19,7 +26,7 @@ const faqs = [
     a: "Sí. Subes tu lista desde un archivo de Excel y Gestaly la acomoda con nombre, teléfono y notas.",
   },
   {
-    q: "¿Cómo pago la suscripción?",
+    q: "¿Cómo pago?",
     a: "Con tarjeta de crédito o débito y los demás métodos de pago que Stripe ofrece en México. Los pagos se procesan de forma segura con Stripe.",
   },
   {
@@ -33,29 +40,62 @@ const faqs = [
 ];
 
 export function Faq() {
+  const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="preguntas" className="mx-auto w-full max-w-6xl px-5 py-24 sm:px-8">
-      <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
+    <section id="preguntas" className="border-t border-line">
+      <div className="mx-auto grid w-full max-w-6xl gap-12 px-5 py-28 sm:px-8 lg:grid-cols-[1fr_1.4fr]">
         <SectionHead
           eyebrow="Preguntas frecuentes"
           title="Lo que nos preguntan antes de empezar"
-          lead={`¿Te quedó alguna duda? Escríbenos a ${site.email}.`}
+          lead={
+            <>
+              ¿Te quedó alguna duda? Escríbenos a{" "}
+              <a href={`mailto:${site.email}`} className="text-accent hover:underline">
+                {site.email}
+              </a>
+            </>
+          }
         />
-        <div className="divide-y divide-line border-y border-line">
-          {faqs.map((f) => (
-            <details key={f.q} className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-medium">
-                {f.q}
-                <span
-                  aria-hidden="true"
-                  className="grid size-8 shrink-0 place-items-center rounded-full border border-line text-ink-soft transition-transform duration-200 group-open:rotate-45"
+        <div className="space-y-2">
+          {faqs.map((f, i) => {
+            const isOpen = open === i;
+            return (
+              <div
+                key={f.q}
+                className={`rounded-2xl border transition-colors duration-200 ${
+                  isOpen ? "border-line-strong bg-surface" : "border-line hover:bg-surface/60"
+                }`}
+              >
+                <h3>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-${i}`}
+                    onClick={() => setOpen(isOpen ? null : i)}
+                    className="flex w-full items-center justify-between gap-6 px-5 py-4 text-left text-base font-medium tracking-normal"
+                  >
+                    {f.q}
+                    <span
+                      aria-hidden="true"
+                      className={`grid size-7 shrink-0 place-items-center rounded-full border font-mono text-sm transition-all duration-300 ${
+                        isOpen ? "rotate-45 border-accent text-accent" : "border-line-strong text-ink-soft"
+                      }`}
+                    >
+                      +
+                    </span>
+                  </button>
+                </h3>
+                <div
+                  id={`faq-${i}`}
+                  className={`grid transition-[grid-template-rows] duration-300 ease-out ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
                 >
-                  +
-                </span>
-              </summary>
-              <p className="mt-3 max-w-[60ch] text-ink-soft">{f.a}</p>
-            </details>
-          ))}
+                  <div className="overflow-hidden">
+                    <p className="max-w-[60ch] px-5 pb-5 text-ink-soft">{f.a}</p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

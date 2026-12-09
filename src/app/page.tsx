@@ -1,6 +1,6 @@
 import { Faq } from "@/components/Faq";
 import { Pricing } from "@/components/Pricing";
-import { Audience, Features, FinalCta, Footer, Header, Hero, Steps, Story } from "@/components/Sections";
+import { Calculator, Features, FinalCta, Footer, Header, Hero, Marquee, Steps, Story } from "@/components/Sections";
 
 export default function Home() {
   return (
@@ -8,8 +8,9 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <Audience />
+        <Marquee />
         <Features />
+        <Calculator />
         <Steps />
         <Story />
         <Pricing />

@@ -2,6 +2,10 @@
 
 Diez secciones. El texto final vive en los componentes de `src/components`.
 
+Orden actual: encabezado, hero con demo interactivo, franja de giros, funciones en mosaico, calculadora de citas perdidas, cómo funciona, historia, precios (mensual, anual, de por vida), preguntas, llamado final y pie.
+
+Plan original:
+
 1. **Encabezado**: logo, enlaces (Funciones, Precios, Preguntas), botón "Prueba gratis".
 2. **Hero**: "Tu agenda llena, sin perseguir a nadie por WhatsApp." Subtítulo sobre reservas en línea, recordatorios y clientes en un solo lugar. Botones "Empieza gratis 14 días" y "Ver precios". Maqueta de la agenda del día.
 3. **Para quién es**: barberías, salones, estéticas y profesionales independientes.

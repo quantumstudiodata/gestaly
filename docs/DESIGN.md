@@ -4,48 +4,50 @@ Dirección visual de Gestaly.
 
 ## Idea
 
-Gestaly se debe sentir ordenado y confiable, como una barbería bien llevada. Nada del negro con morado típico de las apps de agenda. El fondo es cálido, color piedra; el color principal es verde petróleo; el ámbar aparece poco, como un detalle del oficio.
+Gestaly es tecnología para negocios de oficio. El sitio se siente moderno, rápido e interactivo: oscuro, con un acento turquesa eléctrico que sale del logo y un toque lima para lo que se quiere resaltar. Nada de morado.
 
-Sin fotos de stock. El producto se muestra con maquetas de la app hechas en código (agenda, recordatorio, ficha de cliente, reporte).
+Sin fotos de stock. El producto se muestra con piezas de la app hechas en código, y varias se pueden usar.
+
+## Marca
+
+- Logotipo e isotipo en `public/brand/` y como componente en `src/components/brand.tsx`.
+- Originales en `docs/brand/`.
+- El isotipo va en turquesa sobre fondo oscuro; el logotipo en blanco.
 
 ## Color
 
-Variables en `src/app/globals.css`. El modo oscuro se activa solo con `prefers-color-scheme`.
+Solo modo oscuro. Variables en `src/app/globals.css`.
 
-| Rol | Claro | Oscuro | Uso |
-|---|---|---|---|
-| `bg` | `#F4F0E8` | `#141312` | Fondo de página |
-| `surface` | `#FBF9F5` | `#1D1C1A` | Tarjetas, maquetas |
-| `muted` | `#EAE4D8` | `#26241F` | Bandas, fondos secundarios |
-| `ink` | `#1E1B17` | `#EDE8DF` | Texto principal |
-| `ink-soft` | `#5C554B` | `#A69E92` | Texto secundario |
-| `line` | `#DDD5C6` | `#34312C` | Bordes |
-| `primary` | `#0E5459` | `#5DB3B3` | Botones, enlaces, marca |
-| `primary-ink` | `#FFFFFF` | `#0B2526` | Texto sobre primario |
-| `primary-soft` | `#D7E6E3` | `#173536` | Fondos de acento |
-| `amber` | `#C9822B` | `#E2A458` | Solo para resaltar (una palabra, un punto, un dato) |
+| Rol | Valor | Uso |
+|---|---|---|
+| `bg` | `#08090A` | Fondo |
+| `surface` | `#0F1113` | Tarjetas |
+| `surface-2` | `#15181B` | Tarjeta destacada, avisos |
+| `ink` | `#F2F4F5` | Texto principal |
+| `ink-soft` | `#9AA2AA` | Texto secundario |
+| `ink-faint` | `#5D656D` | Etiquetas, notas |
+| `line` | blanco al 8% | Bordes |
+| `accent` | `#2DE1C2` | Botones, marca, estados activos |
+| `lime` | `#C6F36B` | Resaltar (oferta, cifras, degradados) |
 
-Regla 60 30 10: piedra domina, verde petróleo estructura, ámbar casi nunca.
+Degradado de marca: turquesa a lima, solo en palabras clave y gráficas.
 
 ## Tipografía
 
-- Títulos: **Bricolage Grotesque**, peso 600 a 700, interlineado apretado.
-- Texto: **Geist**, 400 y 500.
-- Escala: 14, 16, 18, 20, 24, 32, 44, 60 px.
-- Líneas de texto de máximo 65 caracteres.
+- Texto y títulos: **Geist**. Títulos en 600 con tracking negativo.
+- Datos, etiquetas y precios técnicos: **Geist Mono**, en mayúsculas pequeñas para etiquetas.
 
-## Forma
+## Interacción
 
-- Radio: 10 px en controles, 16 px en tarjetas, 24 px en maquetas.
-- Bordes de 1 px antes que sombras. Sombra suave solo en maquetas.
-- Espaciado en múltiplos de 4.
+- Hero con demo de reserva funcional: el visitante elige servicio, profesional y hora, y la cita aparece en la agenda con su aviso de recordatorio.
+- Tarjetas con brillo que sigue al cursor.
+- Calculadora de citas perdidas con datos que pone el visitante.
+- Precios con selector mensual, anual y de por vida, con números animados.
+- Apariciones al hacer scroll, línea de pasos que se llena, barras que crecen.
+- Todo respeta `prefers-reduced-motion`.
 
 ## Texto
 
 - Español de México, tuteo, frases cortas.
 - Sin separadores decorativos como el punto medio ni rayas largas.
 - No se inventan cifras, testimonios ni frases de clientes.
-
-## Movimiento
-
-Mínimo. Transiciones de 150 a 200 ms en hover y en el acordeón de preguntas. Se respeta `prefers-reduced-motion`.

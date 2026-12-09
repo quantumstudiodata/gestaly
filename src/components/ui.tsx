@@ -1,23 +1,7 @@
-import Link from "next/link";
+"use client";
 
-export function Logo({ className = "" }: { className?: string }) {
-  return (
-    <span className={`inline-flex items-center gap-2 ${className}`}>
-      <svg viewBox="0 0 32 32" className="size-7" aria-hidden="true">
-        <rect width="32" height="32" rx="8" fill="var(--primary)" />
-        <path
-          d="M21.5 11.2A7 7 0 1 0 23 16h-6.5"
-          fill="none"
-          stroke="var(--primary-ink)"
-          strokeWidth="3"
-          strokeLinecap="round"
-        />
-        <circle cx="23" cy="9" r="2" fill="var(--amber)" />
-      </svg>
-      <span className="font-display text-xl font-bold tracking-tight">Gestaly</span>
-    </span>
-  );
-}
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 
 type BtnProps = {
   href: string;
@@ -28,15 +12,43 @@ type BtnProps = {
 
 export function Button({ href, children, variant = "primary", className = "" }: BtnProps) {
   const base =
-    "inline-flex h-11 items-center justify-center rounded-[10px] px-5 text-[15px] font-medium transition-colors duration-150";
+    "group inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[15px] font-medium transition-all duration-200";
   const styles =
     variant === "primary"
-      ? "bg-primary text-primary-ink hover:bg-primary-hover"
-      : "border border-line bg-surface text-ink hover:border-ink-soft";
+      ? "bg-accent text-accent-ink shadow-[0_0_0_1px_rgba(45,225,194,0.4),0_8px_30px_-8px_rgba(45,225,194,0.6)] hover:shadow-[0_0_0_1px_rgba(45,225,194,0.6),0_10px_40px_-6px_rgba(45,225,194,0.8)] hover:-translate-y-px"
+      : "border border-line-strong bg-white/[0.03] text-ink hover:bg-white/[0.07]";
   return (
     <Link href={href} className={`${base} ${styles} ${className}`}>
       {children}
     </Link>
+  );
+}
+
+export function Arrow() {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+      aria-hidden="true"
+    >
+      <path
+        d="M3 8h10M9 4l4 4-4 4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function Eyebrow({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-accent">
+      <span className="h-px w-6 bg-accent/60" aria-hidden="true" />
+      {children}
+    </p>
   );
 }
 
@@ -48,21 +60,95 @@ export function SectionHead({
 }: {
   eyebrow: string;
   title: React.ReactNode;
-  lead?: string;
+  lead?: React.ReactNode;
   center?: boolean;
 }) {
   return (
-    <div className={`max-w-2xl ${center ? "mx-auto text-center" : ""}`}>
-      <p className="text-sm font-medium text-primary">{eyebrow}</p>
-      <h2 className="mt-3 text-3xl font-bold leading-[1.1] sm:text-[44px]">{title}</h2>
-      {lead && <p className="mt-4 text-lg text-ink-soft">{lead}</p>}
+    <Reveal className={`max-w-2xl ${center ? "mx-auto text-center" : ""}`}>
+      <Eyebrow>{eyebrow}</Eyebrow>
+      <h2 className="mt-4 text-[34px] font-semibold leading-[1.05] sm:text-5xl">{title}</h2>
+      {lead && <p className="mt-5 text-lg text-ink-soft">{lead}</p>}
+    </Reveal>
+  );
+}
+
+export function useInView<T extends Element>(threshold = 0.2) {
+  const ref = useRef<T>(null);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setInView(true);
+          io.disconnect();
+        }
+      },
+      { threshold },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [threshold]);
+  return { ref, inView };
+}
+
+export function Reveal({
+  children,
+  className = "",
+  delay = 0,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+}) {
+  const { ref, inView } = useInView<HTMLDivElement>(0.15);
+  return (
+    <div ref={ref} className={`reveal ${inView ? "is-in" : ""} ${className}`} style={{ transitionDelay: `${delay}ms` }}>
+      {children}
     </div>
   );
 }
 
-export function Check() {
+// Tarjeta con brillo que sigue al cursor
+export function SpotCard({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--x", `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty("--y", `${e.clientY - r.top}px`);
+  };
   return (
-    <svg viewBox="0 0 20 20" className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true">
+    <div onMouseMove={onMove} className={`spot rounded-3xl border border-line bg-surface ${className}`}>
+      {children}
+    </div>
+  );
+}
+
+// Número que se anima al cambiar
+export function AnimatedNumber({ value, format }: { value: number; format: (n: number) => string }) {
+  const [shown, setShown] = useState(value);
+  const from = useRef(value);
+  useEffect(() => {
+    const start = performance.now();
+    const a = from.current;
+    const dur = 450;
+    let raf = 0;
+    const tick = (t: number) => {
+      const p = Math.min(1, (t - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      setShown(a + (value - a) * eased);
+      if (p < 1) raf = requestAnimationFrame(tick);
+      else from.current = value;
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [value]);
+  return <span className="tabular-nums">{format(Math.round(shown))}</span>;
+}
+
+export function Check({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 20 20" className={`mt-0.5 size-5 shrink-0 text-accent ${className}`} aria-hidden="true">
       <path
         d="M5 10.5l3 3 7-7"
         fill="none"

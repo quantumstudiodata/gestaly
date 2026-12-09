@@ -10,7 +10,11 @@ export const site = {
   // [PENDIENTE] canal de recordatorios: "WhatsApp", "correo" o "WhatsApp y correo"
   reminders: null as string | null,
   signupUrl: "#empezar",
+  // Oferta de fundadores: pago único de por vida, cupo limitado
+  foundersSpots: 100,
 };
+
+export type Billing = "monthly" | "yearly" | "lifetime";
 
 export type Plan = {
   id: string;
@@ -18,6 +22,7 @@ export type Plan = {
   tagline: string;
   monthly: number;
   yearly: number;
+  lifetime: number | null; // null = no disponible de por vida
   highlight?: boolean;
   features: string[];
 };
@@ -29,6 +34,7 @@ export const plans: Plan[] = [
     tagline: "Para quien trabaja por su cuenta.",
     monthly: 249,
     yearly: 2490,
+    lifetime: 5990,
     features: [
       "1 profesional",
       "Página de reservas con tu enlace",
@@ -43,6 +49,7 @@ export const plans: Plan[] = [
     tagline: "Para el local con equipo.",
     monthly: 649,
     yearly: 6490,
+    lifetime: 14990,
     highlight: true,
     features: [
       "Hasta 6 profesionales",
@@ -58,6 +65,7 @@ export const plans: Plan[] = [
     tagline: "Para marcas con más de un local.",
     monthly: 1490,
     yearly: 14900,
+    lifetime: null,
     features: [
       "Hasta 3 sucursales",
       "Profesionales ilimitados",
@@ -72,5 +80,5 @@ export const mxn = (n: number) =>
   new Intl.NumberFormat("es-MX", {
     style: "currency",
     currency: "MXN",
-    maximumFractionDigits: n % 1 === 0 ? 0 : 2,
+    maximumFractionDigits: 0,
   }).format(n);

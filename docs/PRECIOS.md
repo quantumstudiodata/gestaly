@@ -44,4 +44,16 @@ Prueba gratis: **14 días, sin tarjeta**. Igual a Barbier y el doble que Fresha;
 
 Pago: todos los métodos que Stripe tenga disponibles en México para suscripciones (tarjeta de crédito y débito como base). OXXO y SPEI en Stripe funcionan por pago puntual, no como cobro recurrente automático; se pueden habilitar para el plan anual al integrar Stripe. Se puede cancelar cuando quieras.
 
+## Plan de por vida (fundadores)
+
+Pago único, solo para los primeros 100 negocios. Precio de unos 2.5 años del plan anual, que es lo que suele durar un cliente de este tipo de software.
+
+| Plan | Pago único |
+|---|---|
+| Independiente | $5,990 |
+| Negocio | $14,990 |
+| Sucursales | No disponible |
+
+Condiciones para los términos: "de por vida" es mientras Gestaly exista; incluye el plan como está; funciones premium futuras o servicios con costo por uso (como mensajes de WhatsApp) pueden cobrarse aparte; no es transferible.
+
 Los precios viven en `src/lib/site.ts`, así que cambiarlos es editar un solo archivo.
