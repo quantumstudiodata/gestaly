@@ -15,8 +15,8 @@ export function Button({ href, children, variant = "primary", className = "" }: 
     "group inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[15px] font-medium transition-all duration-200";
   const styles =
     variant === "primary"
-      ? "bg-accent text-accent-ink shadow-[0_0_0_1px_rgba(45,225,194,0.4),0_8px_30px_-8px_rgba(45,225,194,0.6)] hover:shadow-[0_0_0_1px_rgba(45,225,194,0.6),0_10px_40px_-6px_rgba(45,225,194,0.8)] hover:-translate-y-px"
-      : "border border-line-strong bg-white/[0.03] text-ink hover:bg-white/[0.07]";
+      ? "bg-ink text-white shadow-[0_1px_0_rgba(255,255,255,0.2)_inset,0_8px_24px_-10px_rgba(11,12,13,0.5)] hover:-translate-y-px hover:bg-black hover:shadow-[0_12px_30px_-10px_rgba(11,12,13,0.55)]"
+      : "border border-line-strong bg-white text-ink hover:bg-surface";
   return (
     <Link href={href} className={`${base} ${styles} ${className}`}>
       {children}
@@ -45,8 +45,8 @@ export function Arrow() {
 
 export function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-accent">
-      <span className="h-px w-6 bg-accent/60" aria-hidden="true" />
+    <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-accent-strong">
+      <span className="h-px w-6 bg-accent" aria-hidden="true" />
       {children}
     </p>
   );
@@ -118,7 +118,10 @@ export function SpotCard({ children, className = "" }: { children: React.ReactNo
     e.currentTarget.style.setProperty("--y", `${e.clientY - r.top}px`);
   };
   return (
-    <div onMouseMove={onMove} className={`spot rounded-3xl border border-line bg-surface ${className}`}>
+    <div
+      onMouseMove={onMove}
+      className={`spot rounded-3xl border border-line ${/\bbg-/.test(className) ? "" : "bg-surface"} ${className}`}
+    >
       {children}
     </div>
   );
@@ -148,7 +151,7 @@ export function AnimatedNumber({ value, format }: { value: number; format: (n: n
 
 export function Check({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 20 20" className={`mt-0.5 size-5 shrink-0 text-accent ${className}`} aria-hidden="true">
+    <svg viewBox="0 0 20 20" className={`mt-0.5 size-5 shrink-0 text-accent-strong ${className}`} aria-hidden="true">
       <path
         d="M5 10.5l3 3 7-7"
         fill="none"

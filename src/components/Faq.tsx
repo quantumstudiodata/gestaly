@@ -15,7 +15,11 @@ const faqs = [
   },
   {
     q: "¿Qué es el plan de por vida?",
-    a: `Es una oferta para los primeros ${site.foundersSpots} negocios. Pagas una sola vez y usas tu plan mientras Gestaly exista, sin mensualidades. Está disponible para Independiente y Negocio. Si en el futuro agregamos funciones premium o servicios con costo por uso, podrían cobrarse aparte.`,
+    a: `Es una oferta para los primeros ${site.foundersSpots} negocios. Pagas una sola vez y usas tu plan mientras Gestaly exista, sin mensualidades. Aplica para negocios de una sucursal, con uno o varios profesionales. Si en el futuro agregamos funciones premium o servicios con costo por uso, podrían cobrarse aparte.`,
+  },
+  {
+    q: "¿Puedo empezar solo con la agenda y agregar cobro después?",
+    a: "Sí. Empiezas con el plan que necesitas hoy y subes a Agenda y Cobro o a Completo cuando quieras. Tus citas, clientes e historial se quedan igual.",
   },
   {
     q: "¿Puedo cancelar cuando quiera?",
@@ -50,7 +54,10 @@ export function Faq() {
           lead={
             <>
               ¿Te quedó alguna duda? Escríbenos a{" "}
-              <a href={`mailto:${site.email}`} className="text-accent hover:underline">
+              <a
+                href={`mailto:${site.email}`}
+                className="font-medium text-accent-strong underline-offset-4 hover:underline"
+              >
                 {site.email}
               </a>
             </>
@@ -63,7 +70,9 @@ export function Faq() {
               <div
                 key={f.q}
                 className={`rounded-2xl border transition-colors duration-200 ${
-                  isOpen ? "border-line-strong bg-surface" : "border-line hover:bg-surface/60"
+                  isOpen
+                    ? "border-line-strong bg-white shadow-[0_12px_30px_-20px_rgba(11,12,13,0.35)]"
+                    : "border-line hover:bg-surface"
                 }`}
               >
                 <h3>
@@ -78,7 +87,7 @@ export function Faq() {
                     <span
                       aria-hidden="true"
                       className={`grid size-7 shrink-0 place-items-center rounded-full border font-mono text-sm transition-all duration-300 ${
-                        isOpen ? "rotate-45 border-accent text-accent" : "border-line-strong text-ink-soft"
+                        isOpen ? "rotate-45 border-ink bg-ink text-white" : "border-line-strong text-ink-soft"
                       }`}
                     >
                       +
