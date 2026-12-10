@@ -11,9 +11,8 @@ const wrap = "mx-auto w-full max-w-6xl px-5 sm:px-8";
 
 function Brand() {
   return (
-    <span className="flex items-center gap-2.5 text-ink">
-      <Isotipo className="h-7 w-auto" />
-      <Logotipo className="h-4 w-auto" />
+    <span className="flex items-center text-ink">
+      <Logotipo className="h-[18px] w-auto" />
     </span>
   );
 }
