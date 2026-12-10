@@ -70,14 +70,13 @@ export function HeroInicio() {
   return (
     <div className="e-wrap grid items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
       <div>
-        <span className="lab">Para barberías y salones</span>
+        <span className="lab">Gestaly para barberías y salones</span>
         <h1 className="mt-4 text-[2.6rem] font-semibold leading-[1.06] tracking-[-0.02em] sm:text-[3.6rem]">
-          <span style={{ color: "#6b7b8c" }}>Tu negocio,</span> al día y en
-          orden.
+          Agenda, cobra y cierra caja.{" "}
+          <span style={{ color: "#6b7b8c" }}>Sin libreta.</span>
         </h1>
         <p className="muted mt-5 max-w-md text-[17px]">
-          Agenda, cobro, corte de caja y reportes en una sola app. En la
-          computadora o en el celular.
+          Mira abajo la app real, pantalla por pantalla.
         </p>
         <Botones />
       </div>
@@ -160,66 +159,6 @@ export function HeroInicio() {
             <span className="faint block text-xs">Cuadró exacto</span>
           </span>
         </div>
-      </div>
-    </div>
-  );
-}
-
-/* 2. Directo: una línea de texto y la pantalla real es la protagonista. */
-export function HeroDirecto() {
-  return (
-    <div className="e-wrap">
-      <div className="glass flex flex-col gap-5 p-6 sm:p-8 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <span className="lab">Gestaly para barberías y salones</span>
-          <h1 className="mt-3 max-w-2xl text-[2.3rem] font-semibold leading-[1.08] tracking-[-0.02em] sm:text-5xl">
-            Agenda, cobra y cierra caja.{" "}
-            <span style={{ color: "#6b7b8c" }}>Sin libreta.</span>
-          </h1>
-        </div>
-        <div className="shrink-0">
-          <p className="muted max-w-xs text-sm lg:text-right">
-            Mira abajo la app real, pantalla por pantalla.
-          </p>
-          <div className="lg:flex lg:justify-end">
-            <Botones />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* 3. Cifras: los cuatro módulos como las tarjetas de dato de la app. */
-export function HeroModulos() {
-  const items = [
-    ["Agenda", "Citas por persona", "Tus clientes reservan sin crear cuenta"],
-    ["Cobro", "3 toques", "Quién atendió, qué se hizo y cómo pagó"],
-    [
-      "Corte de caja",
-      "Cuadra solo",
-      "Te dice si falta o sobra antes de cerrar",
-    ],
-    ["Reportes", "Mes contra mes", "Lo vendido y lo que de verdad quedó"],
-  ];
-  return (
-    <div className="e-wrap">
-      <div className="text-center">
-        <span className="lab">Para barberías y salones</span>
-        <h1 className="mx-auto mt-4 max-w-3xl text-[2.6rem] font-semibold leading-[1.06] tracking-[-0.02em] sm:text-[3.6rem]">
-          La app que lleva tu barbería{" "}
-          <span style={{ color: "#6b7b8c" }}>de la cita al corte.</span>
-        </h1>
-        <Botones centro />
-      </div>
-      <div className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {items.map(([a, b, c]) => (
-          <div key={a} className="glass p-5">
-            <span className="lab">{a}</span>
-            <p className="cifra mt-2 text-[34px] uppercase">{b}</p>
-            <p className="muted mt-2 text-[13.5px] leading-snug">{c}</p>
-          </div>
-        ))}
       </div>
     </div>
   );

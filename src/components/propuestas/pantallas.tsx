@@ -508,8 +508,8 @@ function Cobro() {
         </button>
         {listo && (
           <p className="mt-2 animate-[toast_.3s_ease] rounded-lg bg-lime/50 px-2 py-1.5 text-[11px] text-lime-strong">
-            Venta CRB-001202 de {PROS[pro]} con {met === "QR" ? "QR" : met.toLowerCase()}. Ya está en
-            Movimientos.
+            Venta CRB-001202 de {PROS[pro]} con{" "}
+            {met === "QR" ? "QR" : met.toLowerCase()}. Ya está en Movimientos.
           </p>
         )}
       </div>

@@ -43,9 +43,14 @@ const items = [
     "El inicio es la app: el visitante agenda, cobra, revisa movimientos y analítica sin registrarse.",
   ],
   [
-    "",
-    "Actual",
-    "La versión publicada en la rama: recorrido con 4 pestañas, módulos, calculadora y precios.",
+    "h",
+    "H. Pantallas reales (la principal)",
+    "Corta, con el estilo de la app y sus pantallas reales en computadora y celular.",
+  ],
+  [
+    "anterior",
+    "Anterior",
+    "La primera versión: recorrido con 4 pestañas, módulos, calculadora y precios.",
   ],
 ];
 
@@ -60,7 +65,7 @@ export default function Propuestas() {
         {items.map(([id, t, d]) => (
           <li key={t}>
             <Link
-              href={id ? `/propuestas/${id}` : "/"}
+              href={`/propuestas/${id}`}
               className="flex items-center justify-between gap-6 py-5 hover:bg-surface"
             >
               <span>

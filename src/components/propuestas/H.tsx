@@ -2,11 +2,10 @@
 
 // Propuesta H: corta y con las pantallas reales del sistema (capturas con datos de ejemplo).
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { mxn, plans, site, sizes, type Size } from "@/lib/site";
 import { Logotipo } from "../brand";
-import { Flecha, HeroDirecto, HeroInicio, HeroModulos } from "./HeroesH";
+import { Flecha, HeroInicio } from "./HeroesH";
 
 type Vista = "inicio" | "agenda" | "cobro" | "movimientos" | "analitica";
 
@@ -78,9 +77,7 @@ export default function PropuestaH() {
   const [v, setV] = useState<Vista>("inicio");
   const [cel, setCel] = useState(false);
   const [size, setSize] = useState<Size>("equipo");
-  const [hero, setHero] = useState("1");
   useEffect(() => {
-    setHero(new URLSearchParams(window.location.search).get("hero") ?? "1");
     if (window.matchMedia("(max-width: 767px)").matches) setCel(true);
   }, []);
   const info = VISTAS.find((x) => x.id === v)!;
@@ -107,13 +104,7 @@ export default function PropuestaH() {
       </header>
 
       <section id="sistema" className="scroll-mt-20 pt-14 sm:pt-20">
-        {hero === "2" ? (
-          <HeroDirecto />
-        ) : hero === "3" ? (
-          <HeroModulos />
-        ) : (
-          <HeroInicio />
-        )}
+        <HeroInicio />
 
         <div className="e-wrap mt-12">
           <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
@@ -287,14 +278,7 @@ export default function PropuestaH() {
           </div>
           <p className="faint mt-5 text-sm">
             Plan de por vida con pago único para los primeros{" "}
-            {site.foundersSpots} negocios.{" "}
-            <Link
-              href="/#precios"
-              className="font-semibold"
-              style={{ color: "#4b6274" }}
-            >
-              Ver comparación completa
-            </Link>
+            {site.foundersSpots} negocios.
           </p>
         </div>
       </section>

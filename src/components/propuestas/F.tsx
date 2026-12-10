@@ -129,7 +129,10 @@ export default function PropuestaF() {
                 </div>
                 <span className="text-xs text-ink-faint">{p.prueba}</span>
               </div>
-              <div key={p.id} className="relative max-h-[calc(100vh-150px)] animate-[slide-in_.45s_ease] overflow-hidden rounded-2xl [mask-image:linear-gradient(to_bottom,black_88%,transparent)]">
+              <div
+                key={p.id}
+                className="relative max-h-[calc(100vh-150px)] animate-[slide-in_.45s_ease] overflow-hidden rounded-2xl [mask-image:linear-gradient(to_bottom,black_88%,transparent)]"
+              >
                 <AppShell activa={p.id}>
                   <PantallaApp p={p.id} />
                 </AppShell>

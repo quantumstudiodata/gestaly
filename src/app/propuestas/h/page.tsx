@@ -4,7 +4,7 @@ import {
   Instrument_Sans,
 } from "next/font/google";
 import PropuestaH from "@/components/propuestas/H";
-import "./espejo.css";
+import "../../espejo.css";
 
 const display = Big_Shoulders({
   subsets: ["latin"],
