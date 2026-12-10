@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { mxn, plans, site, sizes, type Size } from "@/lib/site";
 import { Logotipo } from "../brand";
+import { Flecha, HeroDirecto, HeroInicio, HeroModulos } from "./HeroesH";
 
 type Vista = "inicio" | "agenda" | "cobro" | "movimientos" | "analitica";
 
@@ -73,28 +74,13 @@ const VISTAS: {
   },
 ];
 
-const Flecha = () => (
-  <span className="fl" aria-hidden="true">
-    <svg
-      viewBox="0 0 16 16"
-      width="15"
-      height="15"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M3 8h10M9 4l4 4-4 4" />
-    </svg>
-  </span>
-);
-
 export default function PropuestaH() {
   const [v, setV] = useState<Vista>("inicio");
   const [cel, setCel] = useState(false);
   const [size, setSize] = useState<Size>("equipo");
+  const [hero, setHero] = useState("1");
   useEffect(() => {
+    setHero(new URLSearchParams(window.location.search).get("hero") ?? "1");
     if (window.matchMedia("(max-width: 767px)").matches) setCel(true);
   }, []);
   const info = VISTAS.find((x) => x.id === v)!;
@@ -121,24 +107,13 @@ export default function PropuestaH() {
       </header>
 
       <section id="sistema" className="scroll-mt-20 pt-14 sm:pt-20">
-        <div className="e-wrap text-center">
-          <span className="lab">Agenda, cobro, movimientos y analítica</span>
-          <h1 className="display mx-auto mt-5 max-w-4xl text-[3.4rem] sm:text-[6rem]">
-            <span style={{ color: "#6b7b8c" }}>Todo tu negocio,</span> en un
-            solo sistema
-          </h1>
-          <p className="muted mx-auto mt-5 max-w-xl text-[17px]">
-            Para barberías y salones. Así se ve por dentro, tal cual.
-          </p>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <a href={site.signupUrl} className="bt">
-              Empezar {site.trialDays} días gratis <Flecha />
-            </a>
-            <a href="#precios" className="bt sec solo">
-              Ver precios
-            </a>
-          </div>
-        </div>
+        {hero === "2" ? (
+          <HeroDirecto />
+        ) : hero === "3" ? (
+          <HeroModulos />
+        ) : (
+          <HeroInicio />
+        )}
 
         <div className="e-wrap mt-12">
           <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
