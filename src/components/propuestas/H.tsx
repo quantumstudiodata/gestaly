@@ -7,8 +7,6 @@ import { useEffect, useState } from "react";
 import { mxn, plans, site, sizes, type Size } from "@/lib/site";
 import { Logotipo } from "../brand";
 
-const wrap = "mx-auto w-full max-w-6xl px-5 sm:px-8";
-
 type Vista = "inicio" | "agenda" | "cobro" | "movimientos" | "analitica";
 
 const VISTAS: {
@@ -75,6 +73,23 @@ const VISTAS: {
   },
 ];
 
+const Flecha = () => (
+  <span className="fl" aria-hidden="true">
+    <svg
+      viewBox="0 0 16 16"
+      width="15"
+      height="15"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M3 8h10M9 4l4 4-4 4" />
+    </svg>
+  </span>
+);
+
 export default function PropuestaH() {
   const [v, setV] = useState<Vista>("inicio");
   const [cel, setCel] = useState(false);
@@ -85,68 +100,61 @@ export default function PropuestaH() {
   const info = VISTAS.find((x) => x.id === v)!;
 
   return (
-    <main className="overflow-x-clip bg-white">
-      <header className="sticky top-0 z-40 border-b border-line bg-white/85 backdrop-blur">
-        <div className={`${wrap} flex h-14 items-center justify-between`}>
-          <Logotipo className="h-[17px] w-auto" />
-          <nav className="hidden gap-7 text-sm text-ink-soft sm:flex">
-            <a href="#sistema" className="hover:text-ink">
-              El sistema
+    <main className="espejo">
+      <header className="barra">
+        <div className="e-wrap barra-in">
+          <Logotipo className="h-[16px] w-auto" />
+          <div className="hidden justify-self-center sm:block">
+            <nav className="nav glass" aria-label="Secciones">
+              <a href="#sistema" aria-current="page">
+                El sistema
+              </a>
+              <a href="#precios">Precios</a>
+            </nav>
+          </div>
+          <div className="justify-self-end">
+            <a href={site.signupUrl} className="bt solo">
+              Prueba gratis
             </a>
-            <a href="#precios" className="hover:text-ink">
-              Precios
-            </a>
-          </nav>
-          <a
-            href={site.signupUrl}
-            className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-white"
-          >
-            Prueba gratis
-          </a>
+          </div>
         </div>
       </header>
 
-      <section id="sistema" className="relative scroll-mt-14 pt-14 sm:pt-20">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(55%_60%_at_50%_0%,rgba(124,92,255,0.13),transparent)]" />
-        <div className={`${wrap} relative text-center`}>
-          <h1 className="mx-auto max-w-3xl text-[2.6rem] font-semibold leading-[1.04] tracking-tight sm:text-6xl">
-            Agenda, cobro, movimientos y analítica.{" "}
-            <span className="text-gradient">En un solo sistema.</span>
+      <section id="sistema" className="scroll-mt-20 pt-14 sm:pt-20">
+        <div className="e-wrap text-center">
+          <span className="lab">Agenda, cobro, movimientos y analítica</span>
+          <h1 className="display mx-auto mt-5 max-w-4xl text-[3.4rem] sm:text-[6rem]">
+            <span style={{ color: "#6b7b8c" }}>Todo tu negocio,</span> en un
+            solo sistema
           </h1>
-          <p className="mx-auto mt-5 max-w-xl text-lg text-ink-soft">
+          <p className="muted mx-auto mt-5 max-w-xl text-[17px]">
             Para barberías y salones. Así se ve por dentro, tal cual.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <a
-              href={site.signupUrl}
-              className="rounded-full bg-ink px-6 py-3 text-sm font-medium text-white"
-            >
-              Empezar {site.trialDays} días gratis
+            <a href={site.signupUrl} className="bt">
+              Empezar {site.trialDays} días gratis <Flecha />
             </a>
-            <a
-              href="#precios"
-              className="rounded-full border border-line px-6 py-3 text-sm font-medium"
-            >
+            <a href="#precios" className="bt sec solo">
               Ver precios
             </a>
           </div>
         </div>
 
-        <div className={`${wrap} relative mt-12`}>
+        <div className="e-wrap mt-12">
           <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
-            <div className="no-scrollbar flex max-w-full gap-1 overflow-x-auto rounded-full border border-line bg-white p-1">
+            <div className="nav glass max-w-full">
               {VISTAS.map((x) => (
                 <button
                   key={x.id}
                   type="button"
+                  aria-pressed={v === x.id}
                   onClick={() => setV(x.id)}
-                  className={`shrink-0 rounded-full px-4 py-1.5 text-sm transition ${v === x.id ? "bg-ink text-white" : "text-ink-soft hover:text-ink"}`}
                 >
                   {x.nombre}
                 </button>
               ))}
             </div>
-            <div className="flex gap-1 rounded-full border border-line bg-white p-1 text-sm">
+            <div className="nav glass claro">
               {[
                 [false, "Computadora"],
                 [true, "Celular"],
@@ -154,8 +162,8 @@ export default function PropuestaH() {
                 <button
                   key={t as string}
                   type="button"
+                  aria-pressed={cel === c}
                   onClick={() => setCel(c as boolean)}
-                  className={`rounded-full px-3 py-1.5 ${cel === c ? "bg-surface font-medium text-ink" : "text-ink-soft"}`}
                 >
                   {t}
                 </button>
@@ -164,42 +172,29 @@ export default function PropuestaH() {
           </div>
 
           <div
-            className={`mt-6 grid items-start gap-8 ${cel ? "md:grid-cols-[minmax(0,380px)_auto] md:justify-center md:gap-20" : ""}`}
+            className={`mt-6 grid items-start gap-6 ${cel ? "md:grid-cols-[minmax(0,380px)_auto] md:justify-center md:gap-20" : ""}`}
           >
             <div
-              className={`order-2 ${cel ? "md:order-1 md:max-w-sm md:self-center" : "grid gap-x-10 gap-y-4 lg:order-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]"}`}
+              className={`order-2 ${cel ? "md:order-1 md:self-center" : "glass grid gap-x-10 gap-y-4 p-6 lg:order-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]"}`}
             >
-              <p className="text-2xl font-semibold leading-tight tracking-tight">
-                {info.titulo}
-              </p>
+              <div>
+                <span className="lab">{info.nombre}</span>
+                <p className="titulo mt-2">{info.titulo}</p>
+              </div>
               <ul
-                className={`space-y-3 ${cel ? "mt-5" : "lg:grid lg:grid-cols-3 lg:gap-6 lg:space-y-0"}`}
+                className={`grid gap-3 ${cel ? "mt-5" : "lg:grid-cols-3 lg:gap-5 lg:self-center"}`}
               >
                 {info.puntos.map((t) => (
-                  <li
-                    key={t}
-                    className="flex gap-2.5 text-[15px] text-ink-soft"
-                  >
-                    <svg
-                      viewBox="0 0 16 16"
-                      className="mt-1 size-4 shrink-0 text-accent-strong"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M3 8.5 6.5 12 13 4.5"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                      />
-                    </svg>
+                  <li key={t} className="muted flex gap-2.5 text-[14.5px]">
+                    <span
+                      className="mt-[7px] size-1.5 shrink-0 rounded-full"
+                      style={{ background: "#4b6274" }}
+                    />
                     {t}
                   </li>
                 ))}
               </ul>
-              <p
-                className={`text-xs text-ink-faint ${cel ? "mt-6" : "lg:col-span-2"}`}
-              >
+              <p className={`faint text-xs ${cel ? "mt-6" : "lg:col-span-2"}`}>
                 Pantalla real del sistema con datos de ejemplo.
                 {cel ? "" : " Desliza dentro de la pantalla para ver más."}
               </p>
@@ -207,9 +202,15 @@ export default function PropuestaH() {
 
             <div className={`order-1 ${cel ? "md:order-2" : "lg:order-2"}`}>
               {cel ? (
-                <div className="mx-auto w-[300px] rounded-[46px] border border-line-strong bg-white p-2.5 shadow-[0_50px_100px_-40px_rgba(30,20,80,0.4)]">
+                <div
+                  className="glass mx-auto w-[300px] rounded-[46px] p-2.5"
+                  style={{
+                    boxShadow: "var(--e-pop), var(--e-hi)",
+                    borderRadius: 46,
+                  }}
+                >
                   <div
-                    className="overflow-hidden rounded-[38px] bg-[#e4e8ee]"
+                    className="pantalla overflow-hidden rounded-[38px]"
                     key={`m-${v}`}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -223,17 +224,12 @@ export default function PropuestaH() {
                   </div>
                 </div>
               ) : (
-                <div className="overflow-hidden rounded-2xl border border-line bg-white shadow-[0_40px_80px_-40px_rgba(30,20,80,0.35)]">
-                  <div className="flex items-center gap-1.5 border-b border-line bg-surface/70 px-3 py-2.5">
-                    <span className="size-2.5 rounded-full bg-ink/10" />
-                    <span className="size-2.5 rounded-full bg-ink/10" />
-                    <span className="size-2.5 rounded-full bg-ink/10" />
-                    <span className="mx-auto rounded-md bg-white px-3 py-0.5 font-mono text-[11px] text-ink-faint">
-                      app.gestaly.com
-                    </span>
-                  </div>
+                <div
+                  className="glass overflow-hidden p-2"
+                  style={{ boxShadow: "var(--e-pop), var(--e-hi)" }}
+                >
                   <div
-                    className="h-[min(600px,64vw)] overflow-y-auto overscroll-contain bg-[#e4e8ee]"
+                    className="pantalla h-[min(600px,64vw)] overflow-y-auto overscroll-contain rounded-[14px]"
                     key={`d-${v}`}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -252,75 +248,75 @@ export default function PropuestaH() {
         </div>
       </section>
 
-      <section id="precios" className="scroll-mt-14 py-20 sm:py-24">
-        <div className={wrap}>
+      <section id="precios" className="scroll-mt-20 py-20 sm:py-24">
+        <div className="e-wrap">
           <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <div>
-              <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-                Un precio fijo. Cero comisiones.
+              <span className="lab">Precios</span>
+              <h2 className="display mt-3 text-5xl sm:text-6xl">
+                <span style={{ color: "#6b7b8c" }}>Un precio fijo.</span> Cero
+                comisiones
               </h2>
-              <p className="mt-2 text-ink-soft">
+              <p className="muted mt-3">
                 Cancela cuando quieras. Anual con 2 meses gratis.
               </p>
             </div>
-            <div className="flex gap-1 self-start rounded-full border border-line p-1 text-sm md:self-auto">
+            <div className="nav glass claro self-start md:self-auto">
               {sizes.map((s) => (
                 <button
                   key={s.id}
                   type="button"
+                  aria-pressed={size === s.id}
                   onClick={() => setSize(s.id)}
-                  className={`rounded-full px-3 py-1.5 ${size === s.id ? "bg-ink text-white" : "text-ink-soft"}`}
                 >
                   {s.label}
                 </button>
               ))}
             </div>
           </div>
-          <div className="mt-8 grid gap-3 md:grid-cols-3">
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
             {plans.map((p) => (
               <div
                 key={p.id}
-                className={`flex flex-col rounded-2xl border p-6 ${p.highlight ? "border-ink bg-ink text-white" : "border-line"}`}
+                className={`flex flex-col p-6 ${p.highlight ? "oscuro" : "glass"}`}
               >
-                <p className="text-lg font-semibold">{p.name}</p>
-                <p
-                  className={`text-sm ${p.highlight ? "text-white/60" : "text-ink-soft"}`}
-                >
-                  {p.tagline}
-                </p>
-                <p className="mt-5">
-                  <span className="text-4xl font-semibold tracking-tight">
+                <div className="flex items-center justify-between">
+                  <span className="lab">Plan {p.name}</span>
+                  {p.highlight && <span className="lab">El más elegido</span>}
+                </div>
+                <p className="mt-4 flex items-baseline gap-2">
+                  <span className="cifra text-[64px]">
                     {mxn(p.prices[size].monthly)}
                   </span>
-                  <span
-                    className={`text-sm ${p.highlight ? "text-white/60" : "text-ink-faint"}`}
-                  >
-                    {" "}
-                    al mes, más IVA
-                  </span>
+                  <span className="faint text-sm">al mes, más IVA</span>
                 </p>
-                <ul
-                  className={`mt-5 flex-1 space-y-2 text-sm ${p.highlight ? "text-white/80" : "text-ink-soft"}`}
-                >
+                <p className="muted mt-1 text-sm">{p.tagline}</p>
+                <ul className="mt-5 grid flex-1 content-start">
                   {p.features.slice(0, 4).map((f) => (
-                    <li key={f}>{f}</li>
+                    <li
+                      key={f}
+                      className={`py-2.5 text-[14px] ${p.highlight ? "border-t border-white/10" : "linea"}`}
+                    >
+                      {f}
+                    </li>
                   ))}
                 </ul>
                 <a
                   href={site.signupUrl}
-                  className={`mt-6 rounded-full py-2.5 text-center text-sm font-medium ${p.highlight ? "bg-white text-ink" : "border border-line"}`}
+                  className={`bt grande mt-5 ${p.highlight ? "sec" : ""}`}
                 >
-                  Probar {site.trialDays} días
+                  Probar {site.trialDays} días <Flecha />
                 </a>
               </div>
             ))}
           </div>
-          <p className="mt-5 text-sm text-ink-faint">
+          <p className="faint mt-5 text-sm">
             Plan de por vida con pago único para los primeros{" "}
             {site.foundersSpots} negocios.{" "}
             <Link
               href="/#precios"
-              className="text-accent-strong hover:underline"
+              className="font-semibold"
+              style={{ color: "#4b6274" }}
             >
               Ver comparación completa
             </Link>
@@ -328,18 +324,15 @@ export default function PropuestaH() {
         </div>
       </section>
 
-      <footer className="border-t border-line py-8">
-        <div
-          className={`${wrap} flex flex-col items-center justify-between gap-4 sm:flex-row`}
-        >
-          <Logotipo className="h-3.5 w-auto" />
-          <a
-            href={site.signupUrl}
-            className="text-sm font-medium text-accent-strong"
-          >
-            Empieza gratis, sin tarjeta →
-          </a>
-          <span className="text-sm text-ink-faint">Hecho en México</span>
+      <footer className="pb-10">
+        <div className="e-wrap">
+          <div className="glass flex flex-col items-center justify-between gap-4 px-6 py-5 sm:flex-row">
+            <Logotipo className="h-3.5 w-auto" />
+            <a href={site.signupUrl} className="bt">
+              Empieza gratis, sin tarjeta <Flecha />
+            </a>
+            <span className="lab">Hecho en México</span>
+          </div>
         </div>
       </footer>
     </main>
