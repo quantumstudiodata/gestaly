@@ -19,14 +19,22 @@ export function AppFrame({
         <span className="size-2 rounded-full bg-ink/10" />
         <span className="size-2 rounded-full bg-ink/10" />
         <span className="size-2 rounded-full bg-ink/10" />
-        <span className="ml-2 truncate rounded bg-white px-2 py-0.5 font-mono text-[10px] text-ink-faint">{url}</span>
+        <span className="ml-2 truncate rounded bg-white px-2 py-0.5 font-mono text-[10px] text-ink-faint">
+          {url}
+        </span>
       </div>
       {children}
     </div>
   );
 }
 
-export function PhoneFrame({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+export function PhoneFrame({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
   return (
     <div
       className={`relative mx-auto w-[280px] rounded-[44px] border border-line-strong bg-white p-2.5 shadow-[0_50px_100px_-40px_rgba(30,20,80,0.45),0_20px_30px_-20px_rgba(11,12,13,0.25)] ${className}`}
@@ -48,7 +56,15 @@ function Ring({ pct, size = 72 }: { pct: number; size?: number }) {
   const c = 2 * Math.PI * r;
   return (
     <svg viewBox="0 0 72 72" width={size} height={size} aria-hidden="true">
-      <circle cx="36" cy="36" r={r} fill="none" stroke="currentColor" strokeOpacity="0.08" strokeWidth="7" />
+      <circle
+        cx="36"
+        cy="36"
+        r={r}
+        fill="none"
+        stroke="currentColor"
+        strokeOpacity="0.08"
+        strokeWidth="7"
+      />
       <circle
         cx="36"
         cy="36"
@@ -60,7 +76,12 @@ function Ring({ pct, size = 72 }: { pct: number; size?: number }) {
         strokeDasharray={`${(pct / 100) * c} ${c}`}
         transform="rotate(-90 36 36)"
       />
-      <text x="36" y="40" textAnchor="middle" className="fill-ink font-mono text-[13px] font-semibold">
+      <text
+        x="36"
+        y="40"
+        textAnchor="middle"
+        className="fill-ink font-mono text-[13px] font-semibold"
+      >
         {pct}%
       </text>
     </svg>
@@ -113,15 +134,22 @@ export function AgendaMock() {
     <div className="p-4 text-left">
       <div className="flex items-center justify-between">
         <p className={mono}>Citas y agenda</p>
-        <span className="rounded-full bg-ink px-2.5 py-1 text-[10px] font-medium text-white">Agregar cita</span>
+        <span className="rounded-full bg-ink px-2.5 py-1 text-[10px] font-medium text-white">
+          Agregar cita
+        </span>
       </div>
       <div className="relative mt-3 space-y-2">
-        <div className="absolute left-12 right-0 top-[54px] h-px bg-accent" aria-hidden="true">
+        <div
+          className="absolute left-12 right-0 top-[54px] h-px bg-accent"
+          aria-hidden="true"
+        >
           <span className="absolute -left-1 -top-1 size-2 rounded-full bg-accent" />
         </div>
         {rows.map(([t, n, s, p, e]) => (
           <div key={t} className="flex items-center gap-3">
-            <span className="w-10 font-mono text-[11px] text-ink-faint">{t}</span>
+            <span className="w-10 font-mono text-[11px] text-ink-faint">
+              {t}
+            </span>
             <div className="flex flex-1 items-center justify-between rounded-xl border border-line bg-white px-3 py-2">
               <span>
                 <span className="block text-sm font-medium">{n}</span>
@@ -144,7 +172,10 @@ export function CobroMock() {
       <p className={mono}>Cobrar</p>
       <div className="mt-3 grid grid-cols-3 gap-1.5 text-center text-[11px]">
         {["Qué se hizo", "Quién atendió", "Cómo pagó"].map((x, i) => (
-          <span key={x} className={`rounded-lg py-1.5 ${i === 2 ? "bg-ink text-white" : "bg-surface text-ink-soft"}`}>
+          <span
+            key={x}
+            className={`rounded-lg py-1.5 ${i === 2 ? "bg-ink text-white" : "bg-surface text-ink-soft"}`}
+          >
             {x}
           </span>
         ))}
@@ -171,7 +202,9 @@ export function CobroMock() {
       </div>
       <div className="mt-3 rounded-xl bg-surface p-3">
         <p className="text-3xl font-semibold tracking-tight">$451</p>
-        <p className="text-[11px] text-ink-soft">$410 de servicios y productos + $41 de propina</p>
+        <p className="text-[11px] text-ink-soft">
+          $410 de servicios y productos + $41 de propina
+        </p>
       </div>
     </div>
   );
@@ -245,7 +278,9 @@ export function FinanzasMock() {
           />
         ))}
       </div>
-      <p className="mt-2 text-[11px] text-ink-faint">Ventas menos comisiones, sueldos y gastos.</p>
+      <p className="mt-2 text-[11px] text-ink-faint">
+        Ventas menos comisiones, sueldos y gastos.
+      </p>
     </div>
   );
 }
@@ -285,7 +320,9 @@ export function ReservaPhone() {
       <span className="mt-4 block rounded-xl bg-ink py-2.5 text-center text-sm font-medium text-white">
         Reservar a las 12:15
       </span>
-      <p className="mt-2 text-center text-[10px] text-ink-faint">Sin crear cuenta</p>
+      <p className="mt-2 text-center text-[10px] text-ink-faint">
+        Sin crear cuenta
+      </p>
     </div>
   );
 }

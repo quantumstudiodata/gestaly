@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { Logotipo } from "@/components/brand";
 
-export const metadata = { title: "Propuestas de landing | Gestaly", robots: { index: false } };
+export const metadata = {
+  title: "Propuestas de landing | Gestaly",
+  robots: { index: false },
+};
 
 const items = [
   [
@@ -24,14 +27,35 @@ const items = [
     "D. Bloque",
     "Estilo suizo con retícula visible, logotipo gigante, números enormes y cinta de actividad en vivo.",
   ],
-  ["", "Actual", "La versión publicada en la rama: recorrido con 4 pestañas, módulos, calculadora y precios."],
+  [
+    "e",
+    "E. Recorrido",
+    "Un capítulo por pantalla: Agenda, Cobro, Movimientos y Analítica, cada una grande y usable.",
+  ],
+  [
+    "f",
+    "F. Un día",
+    "Al bajar avanza el reloj de 9:00 a 21:00 y la pantalla cambia según el momento del día.",
+  ],
+  [
+    "g",
+    "G. Demo en vivo",
+    "El inicio es la app: el visitante agenda, cobra, revisa movimientos y analítica sin registrarse.",
+  ],
+  [
+    "",
+    "Actual",
+    "La versión publicada en la rama: recorrido con 4 pestañas, módulos, calculadora y precios.",
+  ],
 ];
 
 export default function Propuestas() {
   return (
     <main className="mx-auto max-w-3xl px-5 py-16">
       <Logotipo className="h-5 w-auto" />
-      <h1 className="mt-10 text-4xl font-semibold tracking-tight">Propuestas de landing</h1>
+      <h1 className="mt-10 text-4xl font-semibold tracking-tight">
+        Propuestas de landing
+      </h1>
       <ul className="mt-8 divide-y divide-line border-y border-line">
         {items.map(([id, t, d]) => (
           <li key={t}>
