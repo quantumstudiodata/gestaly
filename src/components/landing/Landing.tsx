@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { preguntas } from "@/lib/oferta";
 import { site } from "@/lib/site";
 import { Logotipo } from "../brand";
@@ -68,9 +68,18 @@ const PARA: { t: string; d: string; puntos: string[]; icono: string }[] = [
   },
 ];
 
-type Vista = { id: string; nombre: string; titulo: string; puntos: string[]; d?: [string, number]; d2?: [string, number]; m: string[]; nota?: string };
+type Pantalla = [src: string, alto: number, nombre: string];
+type Vista = { id: string; nombre: string; titulo: string; puntos: string[]; d?: Pantalla[]; m: [src: string, nombre: string][] };
 
 const VISTAS: Vista[] = [
+  {
+    id: "inicio",
+    nombre: "Inicio",
+    titulo: "Cómo va el día, en cuanto abres.",
+    puntos: ["Lo que llevan hoy contra tu meta", "Quién llegó a su cita y a quién falta cobrar", "Atajos al corte, egresos y pagos al equipo"],
+    d: [["/app/d-inicio.webp", 2143, "Inicio"]],
+    m: [["/app/m-inicio.webp", "Inicio"]],
+  },
   {
     id: "reservas",
     nombre: "Reservas",
@@ -79,85 +88,210 @@ const VISTAS: Vista[] = [
       "Con tu logo y tu enlace, sin que el cliente cree cuenta",
       "Elige servicio, persona, día y hora",
       "Anticipo con tarjeta, todo con tarjeta o anticipo por transferencia",
-      "Conecta tu cuenta de Stripe y cobra en línea, con Apple Pay y Google Pay",
-      "Tú decides anticipación, horarios, anticipo y hasta cuándo cambian su cita",
+      "Puede cambiar o cancelar su cita desde el mismo enlace",
     ],
-    d: ["/app/d-reservas.webp", 3225],
-    d2: ["/app/d-pagos.webp", 1801],
+    d: [
+      ["/app/d-reserva1.webp", 1125, "Tu página"],
+      ["/app/d-reserva2.webp", 1125, "Servicio"],
+      ["/app/d-reserva3.webp", 1125, "Quién atiende"],
+      ["/app/d-reserva4.webp", 1125, "Día y hora"],
+      ["/app/d-reserva5.webp", 1125, "Confirmar y pagar"],
+    ],
     m: [
-      "/app/m-reserva1.webp",
-      "/app/m-reserva2.webp",
-      "/app/m-reserva3.webp",
-      "/app/m-reserva4.webp",
-      "/app/m-reserva5.webp",
-      "/app/m-reserva6.webp",
-      "/app/m-reserva7.webp",
-      "/app/m-config-citas.webp",
-      "/app/m-config-pagos.webp",
+      ["/app/m-reserva1.webp", "Tu página"],
+      ["/app/m-reserva2.webp", "Servicio"],
+      ["/app/m-reserva3.webp", "Quién atiende"],
+      ["/app/m-reserva4.webp", "Día"],
+      ["/app/m-reserva5.webp", "Hora"],
+      ["/app/m-reserva6.webp", "Confirmar y pagar"],
+      ["/app/m-reserva7.webp", "Transferencia"],
     ],
-    nota: "En computadora ves cómo configuras tus reservaciones y tus pagos en línea. Cambia a Celular para ver lo que ve tu cliente.",
-  },
-  {
-    id: "inicio",
-    nombre: "Inicio",
-    titulo: "Cómo va el día, en cuanto abres.",
-    puntos: ["Lo que llevan hoy contra tu meta", "Quién llegó a su cita y a quién falta cobrar", "Pendientes que necesitan tu decisión"],
-    d: ["/app/d-inicio.webp", 2143],
-    m: ["/app/m-inicio.webp"],
   },
   {
     id: "agenda",
     nombre: "Agenda",
     titulo: "Las citas de todo el equipo, día por persona.",
-    puntos: ["Por persona, semana, lista o línea del tiempo", "Nueva cita en un toque", "Bloquea horarios y descansos"],
-    d: ["/app/d-agenda.webp", 1576],
-    m: ["/app/m-agenda.webp"],
+    puntos: ["Por persona, semana, lista o línea del tiempo", "Nueva cita en un toque", "Comparte tu enlace de reservas con QR o por WhatsApp"],
+    d: [
+      ["/app/d-agenda.webp", 1125, "Agenda"],
+      ["/app/d-agenda-compartir.webp", 1125, "Compartir reservaciones"],
+    ],
+    m: [
+      ["/app/m-agenda.webp", "Agenda"],
+      ["/app/m-agenda-compartir.webp", "Compartir reservaciones"],
+    ],
   },
   {
     id: "cobro",
     nombre: "Cobro",
     titulo: "Servicios, quién atendió y cómo pagó.",
     puntos: ["Efectivo, tarjeta, transferencia o pago con QR", "Con QR el cliente paga en su teléfono y la venta se registra sola", "Descuento, propina y pago dividido", "Cada venta con folio, ligada a la caja"],
-    d: ["/app/d-cobro-qr.webp", 1125],
-    m: ["/app/m-cobro-sel.webp", "/app/m-cobro-qr.webp"],
+    d: [
+      ["/app/d-cobro.webp", 1125, "Cobro"],
+      ["/app/d-cobro-qr.webp", 1125, "Pago con QR"],
+    ],
+    m: [
+      ["/app/m-cobro-sel.webp", "Servicios"],
+      ["/app/m-cobro-detalle.webp", "Detalle de la venta"],
+      ["/app/m-cobro-qr.webp", "Pago con QR"],
+    ],
+  },
+  {
+    id: "corte",
+    nombre: "Corte de caja",
+    titulo: "El corte en dos pasos, sin calculadora.",
+    puntos: ["Te dice cuánto debe haber en la caja", "Cuentas el efectivo y la app compara", "Si falta dinero, te pide decidir qué pasó", "Cada corte con folio, ticket y PDF"],
+    d: [
+      ["/app/d-corte1.webp", 1125, "Lo que hay en la caja"],
+      ["/app/d-corte2.webp", 1125, "Cuenta lo que quedó"],
+    ],
+    m: [
+      ["/app/m-corte1.webp", "Lo que hay en la caja"],
+      ["/app/m-corte2.webp", "Cuenta lo que quedó"],
+    ],
   },
   {
     id: "movimientos",
     nombre: "Movimientos",
     titulo: "Cada venta, corte y gasto, con folio y hora.",
-    puntos: ["Lo que entró, lo que salió y la ganancia", "Ventas, pagos con QR, anticipos en línea y gastos", "Los faltantes te piden decidir qué pasó", "Busca, filtra y descarga a Excel"],
-    d: ["/app/d-movimientos.webp", 2575],
-    m: ["/app/m-movimientos.webp"],
+    puntos: ["Ventas, pagos con QR, anticipos en línea y gastos", "Agrupados por día, con cada corte de caja", "Busca, filtra y descarga a Excel"],
+    d: [["/app/d-movimientos.webp", 1125, "Movimientos"]],
+    m: [["/app/m-movimientos.webp", "Movimientos"]],
   },
   {
     id: "analitica",
     nombre: "Reportes",
     titulo: "Lo vendido, lo que quedó y cómo va cada quien.",
     puntos: ["El mes contra el mes anterior", "Resultado después de pagos y gastos", "Ventas y rendimiento por persona"],
-    d: ["/app/d-analitica.webp", 1649],
-    m: ["/app/m-analitica.webp"],
+    d: [["/app/d-analitica.webp", 1649, "Reportes"]],
+    m: [["/app/m-analitica.webp", "Reportes"]],
   },
   {
     id: "resenas",
     nombre: "Reseñas",
     titulo: "Qué opinan tus clientes, por persona.",
     puntos: ["Tu cliente califica con estrellas al terminar", "Promedio, reseñas y las que faltan por responder", "Calificación por persona del equipo", "Responde desde la app"],
-    d: ["/app/d-resenas.webp", 1125],
-    m: ["/app/m-encuesta.webp", "/app/m-resenas.webp"],
+    d: [["/app/d-resenas.webp", 1125, "Reseñas"]],
+    m: [
+      ["/app/m-encuesta.webp", "Encuesta del cliente"],
+      ["/app/m-resenas.webp", "Reseñas"],
+    ],
   },
   {
     id: "equipo",
     nombre: "Usuarios y permisos",
     titulo: "Cada quien ve solo lo que le toca.",
     puntos: ["Crea usuarios con su forma de pago", "Puestos listos o hechos a tu medida", "Prende y apaga cada permiso"],
-    d: ["/app/d-usuarios.webp", 1200],
-    m: ["/app/m-usuarios.webp", "/app/m-puesto.webp"],
+    d: [["/app/d-usuarios.webp", 1200, "Usuarios"]],
+    m: [
+      ["/app/m-usuarios.webp", "Usuarios"],
+      ["/app/m-puesto.webp", "Permisos del puesto"],
+    ],
+  },
+  {
+    id: "configuracion",
+    nombre: "Configuración",
+    titulo: "Tus reglas de reservación y tus pagos en línea.",
+    puntos: [
+      "Horarios, anticipación y hasta cuándo pueden cambiar su cita",
+      "Anticipo fijo o por porcentaje, o todo con tarjeta",
+      "Conecta tu cuenta de Stripe: Apple Pay, Google Pay y QR",
+      "Tu enlace de reservas y tus redes sociales",
+    ],
+    d: [
+      ["/app/d-reservas.webp", 3225, "Citas y agenda"],
+      ["/app/d-pagos.webp", 1801, "Pagos en línea"],
+    ],
+    m: [
+      ["/app/m-config-citas.webp", "Citas y agenda"],
+      ["/app/m-config-pagos.webp", "Pagos en línea"],
+    ],
   },
 ];
 
+/** Pantallas de una pestaña, de lado a lado: se deslizan con el dedo o con las flechas. */
+function Carrusel({ cel, info }: { cel: boolean; info: Vista }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [i, setI] = useState(0);
+  const n = cel ? info.m.length : info.d!.length;
+  const ir = (k: number) => {
+    const el = ref.current;
+    if (!el) return;
+    const hijos = [...el.children] as HTMLElement[];
+    const hijo = hijos[Math.max(0, Math.min(n - 1, k))];
+    if (hijo) el.scrollTo({ left: hijo.offsetLeft - hijos[0].offsetLeft, behavior: "smooth" });
+  };
+  const alMover = () => {
+    const el = ref.current;
+    if (!el) return;
+    const hijos = [...el.children] as HTMLElement[];
+    const x = el.scrollLeft + 8;
+    let k = 0;
+    hijos.forEach((h, j) => { if (h.offsetLeft - hijos[0].offsetLeft <= x) k = j; });
+    if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 8) k = n - 1;
+    setI(k);
+  };
+  const nombre = cel ? info.m[i]?.[1] : info.d![i]?.[2];
+  return (
+    <div className="min-w-0">
+      <div
+        ref={ref}
+        onScroll={alMover}
+        className={`flex snap-x snap-mandatory overflow-x-auto ${cel ? "gap-4 px-1 pb-4 [&>*:first-child]:ml-auto [&>*:last-child]:mr-auto" : "-mx-3 -my-3 gap-6 px-3 py-4"}`}
+        style={{ scrollbarWidth: "none" }}
+      >
+        {cel
+          ? info.m.map(([src, t], k) => (
+              <div key={src} className="glass entra w-[250px] shrink-0 snap-start p-2 sm:w-[260px]" style={{ borderRadius: 40, boxShadow: "var(--e-pop), var(--e-hi)", animationDelay: `${k * 90}ms` }}>
+                <div className="pantalla overflow-hidden" style={{ borderRadius: 32 }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={src} alt={`${info.nombre}: ${t}, en el celular`} width={390} height={844} className="block h-auto w-full" loading="lazy" />
+                </div>
+              </div>
+            ))
+          : info.d!.map(([src, alto, t]) => (
+              <div key={src} className="glass entra w-full shrink-0 snap-start overflow-hidden p-2" style={{ boxShadow: "0 14px 30px -22px rgba(20,35,50,.45), var(--e-hi)" }}>
+                <div className="pantalla max-h-[min(600px,64vw)] overflow-y-auto overscroll-contain rounded-[14px]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={src} alt={`${info.nombre}: ${t}, en la computadora`} width={1600} height={alto} className="block h-auto w-full" loading="lazy" />
+                </div>
+              </div>
+            ))}
+      </div>
+      {n > 1 && (
+        <div className="mt-3 flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="flex gap-1.5">
+              {Array.from({ length: n }, (_, k) => (
+                <button key={k} type="button" onClick={() => ir(k)} aria-label={`Pantalla ${k + 1}`} className={`h-1.5 rounded-full transition-all ${k === i ? "w-6 bg-[#13171c]" : "w-1.5 bg-[#13171c]/25"}`} />
+              ))}
+            </div>
+            <span className="muted truncate text-[13.5px]">{nombre}</span>
+          </div>
+          <div className="flex shrink-0 gap-2">
+            {[-1, 1].map((dir) => (
+              <button
+                key={dir}
+                type="button"
+                onClick={() => ir(i + dir)}
+                disabled={dir < 0 ? i === 0 : i === n - 1}
+                aria-label={dir < 0 ? "Pantalla anterior" : "Pantalla siguiente"}
+                className="glass grid size-10 place-items-center rounded-full transition disabled:opacity-35"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                  <path d={dir < 0 ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6"} />
+                </svg>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function Landing() {
-  const [v, setV] = useState("reservas");
+  const [v, setV] = useState("inicio");
   const [cel, setCel] = useState(false);
   useEffect(() => {
     if (window.matchMedia("(max-width: 767px)").matches) setCel(true);
@@ -257,37 +391,14 @@ export default function Landing() {
                 ))}
               </ul>
               {soloCel && !cel && <p className="faint mt-5 text-xs">Tus clientes la abren en su celular.</p>}
-              {info.nota && !verCel && <p className="faint mt-5 text-xs">{info.nota}</p>}
-              {!verCel && <p className="faint mt-5 text-xs">Desliza dentro de la pantalla para ver más.</p>}
+              {(verCel ? info.m.length : info.d!.length) > 1 ? (
+                <p className="faint mt-5 text-xs">Desliza de lado para ver cada pantalla.</p>
+              ) : (
+                !verCel && <p className="faint mt-5 text-xs">Desliza dentro de la pantalla para ver más.</p>
+              )}
             </div>
 
-            {verCel ? (
-              <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 pb-4 [&>*:first-child]:ml-auto [&>*:last-child]:mr-auto" style={{ scrollbarWidth: "none" }}>
-                {info.m.map((src, k) => (
-                  <div
-                    key={src}
-                    className={`glass entra tilt w-[250px] shrink-0 snap-center p-2 ${info.m.length > 2 ? "sm:w-[230px] xl:w-[190px]" : "sm:w-[270px]"}`}
-                    style={{ borderRadius: 40, boxShadow: "var(--e-pop), var(--e-hi)", animationDelay: `${k * 90}ms` }}
-                  >
-                    <div className="pantalla overflow-hidden" style={{ borderRadius: 32 }}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={src} alt={`${info.nombre} en el celular`} width={390} height={844} className="block h-auto w-full" loading="lazy" />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div className="glass entra overflow-hidden p-2" style={{ boxShadow: "var(--e-pop), var(--e-hi)" }}>
-                <div className="pantalla max-h-[min(600px,64vw)] overflow-y-auto overscroll-contain rounded-[14px]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={info.d![0]} alt={`${info.nombre} en la computadora`} width={1600} height={info.d![1]} className="block h-auto w-full" loading="lazy" />
-                  {info.d2 && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={info.d2[0]} alt={`${info.nombre}, más ajustes`} width={1600} height={info.d2[1]} className="block h-auto w-full border-t border-black/5" loading="lazy" />
-                  )}
-                </div>
-              </div>
-            )}
+            <Carrusel cel={verCel} info={info} />
           </div>
         </div>
       </section>
