@@ -34,6 +34,65 @@ export const planes2: Plan2[] = [
   },
 ];
 
+// Lo que trae cada plan, en grupos. El de Negocio suma lo del Independiente.
+export const detalle: Record<Plan2["id"], { previo?: string; grupos: { t: string; items: string[] }[] }> = {
+  independiente: {
+    grupos: [
+      {
+        t: "Agenda y reservas",
+        items: [
+          "Tu página de reservas con tu propio enlace",
+          "Tus clientes reservan sin crear cuenta",
+          "Anticipo o pago en línea, o por transferencia",
+          "Avisos por WhatsApp sin costo por mensaje",
+          "Bloquea horarios, días y descansos",
+        ],
+      },
+      {
+        t: "Cobro y caja",
+        items: [
+          "Efectivo, tarjeta o transferencia, con cambio",
+          "Descuentos, propinas, promociones y pago dividido",
+          "Corte de caja en 3 pasos con ticket y PDF",
+        ],
+      },
+      {
+        t: "Tus números",
+        items: [
+          "Ganancia real después de gastos",
+          "Meta del mes convertida en meta diaria",
+          "Ideas para llenar tus horarios flojos",
+          "Historial de cambios y descargas a Excel",
+        ],
+      },
+    ],
+  },
+  negocio: {
+    previo: "Todo lo del plan Independiente, más:",
+    grupos: [
+      {
+        t: "Tu equipo",
+        items: [
+          "Usuarios sin límite, al mismo precio",
+          "Agenda por persona, por día, semana o lista",
+          "Comisión, monto por servicio, sueldo, sueldo más porcentaje o renta de silla",
+          "Libreta semanal de comisiones que se llena sola",
+          "Pagos al equipo y faltantes con su motivo",
+        ],
+      },
+      {
+        t: "Control",
+        items: [
+          "Puestos listos o hechos a tu medida",
+          "Prende y apaga cada permiso por puesto",
+          "Ventas y metas por persona",
+          "Reseñas por especialista",
+        ],
+      },
+    ],
+  },
+};
+
 // Lo mismo en los dos planes.
 export const incluye: string[] = [
   "Agenda y página de reservas con tu enlace",

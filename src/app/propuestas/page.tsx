@@ -50,7 +50,12 @@ const items = [
   [
     "precios",
     "Precios: 3 diseños",
-    "Interruptor, dos tarjetas o deslizador de personas, más el comparador contra otras marcas.",
+    "Interruptor, dos tarjetas o deslizador de personas.",
+  ],
+  [
+    "portada",
+    "Portada: 4 opciones",
+    "Abanico de celulares, ventana con pestañas, del cliente a tu agenda o columnas en movimiento.",
   ],
   [
     "anterior",

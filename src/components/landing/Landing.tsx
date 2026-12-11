@@ -4,13 +4,11 @@ import { useEffect, useState } from "react";
 import { preguntas } from "@/lib/oferta";
 import { site } from "@/lib/site";
 import { Logotipo } from "../brand";
-import { Demo, type Tipo } from "./Demo";
 import { Efectos } from "./Efectos";
 import { Flecha, Hero } from "./Hero";
-import { Comparador, PreciosB } from "./Precios";
+import { PreciosB } from "./Precios";
 
 const NAV = [
-  ["/#prueba", "Pruébalo"],
   ["/#sistema", "El sistema"],
   ["/#precios", "Precios"],
   ["/#preguntas", "Preguntas"],
@@ -42,31 +40,27 @@ export function Barra() {
   );
 }
 
-const PARA: { t: string; d: string; tipo: Tipo; puntos: string[]; icono: string }[] = [
+const PARA: { t: string; d: string; puntos: string[]; icono: string }[] = [
   {
     t: "Barberías",
-    tipo: "barberia",
     icono: "M6 6a2 2 0 1 0 0-.01M6 18a2 2 0 1 0 0-.01M8 7l10 10M8 17L18 7",
     d: "Varias sillas, mucho movimiento y comisiones cada semana.",
     puntos: ["Agenda por barbero", "Comisión, sueldo o renta de silla", "Corte de caja sin pleitos"],
   },
   {
     t: "Estéticas y salones",
-    tipo: "salon",
     icono: "M12 3c3 3 4 6 4 9a4 4 0 1 1-8 0c0-3 1-6 4-9z",
     d: "Servicios largos, varias especialistas y clientas frecuentes.",
     puntos: ["Duración por servicio", "Promociones y paquetes", "Reseñas por especialista"],
   },
   {
     t: "Uñas, pestañas y spa",
-    tipo: "salon",
     icono: "M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.5-7 10-7 10z",
     d: "Todo con cita y anticipo para que nadie te deje plantada.",
     puntos: ["Pago anticipado en línea", "Recordatorio por WhatsApp", "Reagendar desde un enlace"],
   },
   {
     t: "Independientes",
-    tipo: "independiente",
     icono: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0",
     d: "Barbero o estilista por tu cuenta, en local o a domicilio.",
     puntos: ["Tu enlace para reservar", "Cobro y caja en el celular", "Cuánto ganaste hoy"],
@@ -133,20 +127,48 @@ const VISTAS: Vista[] = [
   },
 ];
 
-const DISTINTO = [
-  { t: "Tu equipo crece, tu precio no", d: "Agrega a todas las personas que quieras al mismo precio. En otras apps pagas por cada una.", grande: true },
-  { t: "Corte de caja en 3 pasos", d: "Repartir, contar y cerrar. Si falta dinero, te pide decidir qué pasó. Sale con ticket y PDF.", grande: true },
-  { t: "Comisiones como tú pagas", d: "Porcentaje, monto por servicio, sueldo, sueldo más porcentaje o renta de silla." },
-  { t: "Lo que de verdad te queda", d: "Tu ganancia después de comisiones, sueldos y gastos, no solo lo vendido." },
-  { t: "Meta del mes, en meta diaria", d: "Te dice cuánto vender hoy, y cuánto cada persona, para llegar." },
-  { t: "Ideas con tus propias ventas", d: "Detecta tus horarios flojos y llenos, y te avisa de fechas que vienen." },
+type Rasgo = { t: string; d: string; img?: string; alt?: string };
+
+const CON_IMAGEN: Rasgo[] = [
+  { t: "Corte de caja en 3 pasos", d: "Te dice cuánto debe haber en la caja, repartes, cuentas y cierras. Si falta dinero, te pide decidir qué pasó. Sale con ticket y PDF.", img: "/app/f-corte.webp", alt: "Corte de caja, paso 1 de 3" },
+  { t: "Lo que de verdad te queda", d: "Tu ganancia del mes después de comisiones, sueldos y gastos, no solo lo vendido.", img: "/app/f-ganancia.webp", alt: "Ganancia del mes" },
+  { t: "Comisiones como tú pagas", d: "Porcentaje, monto por servicio, sueldo, sueldo más porcentaje o renta de silla. La libreta de la semana se llena sola.", img: "/app/f-libreta.webp", alt: "Libreta de comisiones de la semana" },
+  { t: "Meta del mes, en meta diaria", d: "Al abrir ves lo que llevan hoy y cuánto falta para la meta, más lo que necesita tu decisión.", img: "/app/f-meta.webp", alt: "Inicio con la meta del día" },
+  { t: "Ideas con tus propias ventas", d: "Detecta tus horarios flojos y te propone qué hacer para llenarlos.", img: "/app/f-ideas.webp", alt: "Sugerencias para vender más" },
+];
+
+const SIN_IMAGEN: Rasgo[] = [
+  { t: "Tu equipo crece, tu precio no", d: "Agrega a todas las personas que quieras al mismo precio." },
   { t: "WhatsApp sin costo por mensaje", d: "Los avisos salen listos y los mandas desde tu número con un toque." },
-  { t: "Nada se borra", d: "Cada cambio queda en el historial con quién y por qué. Nadie lo puede alterar." },
+  { t: "Nada se borra", d: "Cada cambio queda en el historial con quién y por qué." },
   { t: "Cero comisiones", d: "Ni por cita, ni por cliente nuevo. Tus clientes son tuyos." },
 ];
 
+function TarjetaImagen({ x, i, ancha }: { x: Rasgo; i: number; ancha?: boolean }) {
+  return (
+    <div
+      className={`glass luz foco group flex flex-col overflow-hidden p-0 ${ancha ? "md:col-span-2 md:grid md:grid-cols-[1fr_1.05fr]" : ""}`}
+      data-r
+      style={{ ["--d" as string]: `${(i % 3) * 90}ms` }}
+    >
+      <div className={`p-6 ${ancha ? "md:self-center md:p-9" : ""}`}>
+        <b className={`block leading-tight ${ancha ? "text-[26px]" : "text-[19px]"}`}>{x.t}</b>
+        <p className="muted mt-2 text-[14.5px]">{x.d}</p>
+      </div>
+      <div className={`relative mt-auto px-6 ${ancha ? "md:pt-8" : ""}`}>
+        <div
+          className={`pantalla overflow-hidden rounded-t-[22px] border border-b-0 border-black/[0.06] transition-transform duration-700 group-hover:-translate-y-2 ${ancha ? "h-[320px] md:h-[380px]" : "h-[280px]"}`}
+          style={{ boxShadow: "var(--e-pop)", maskImage: "linear-gradient(#000 78%, transparent)", WebkitMaskImage: "linear-gradient(#000 78%, transparent)" }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={x.img} alt={x.alt} width={780} height={1030} className="block h-auto w-full" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function Landing() {
-  const [tipo, setTipo] = useState<Tipo>("barberia");
   const [v, setV] = useState("reservas");
   const [cel, setCel] = useState(false);
   useEffect(() => {
@@ -176,10 +198,8 @@ export default function Landing() {
           </div>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {PARA.map((p, i) => (
-              <a
+              <div
                 key={p.t}
-                href="#prueba"
-                onClick={() => setTipo(p.tipo)}
                 className="glass tilt luz foco group flex flex-col p-5"
                 data-r
                 style={{ ["--d" as string]: `${i * 90}ms` }}
@@ -199,28 +219,8 @@ export default function Landing() {
                     </li>
                   ))}
                 </ul>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#4b6274]">
-                  Pruébalo como {p.t.toLowerCase()}
-                  <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-                </span>
-              </a>
+              </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Demo */}
-      <section id="prueba" className="scroll-mt-20 pt-20 sm:pt-28">
-        <div className="e-wrap">
-          <div className="mx-auto max-w-2xl text-center" data-r>
-            <span className="lab">Pruébalo aquí</span>
-            <h2 className="display mt-3 text-[44px] sm:text-[64px]">
-              Un día en tu negocio, <span className="text-[#6b7b8c]">en un minuto</span>
-            </h2>
-            <p className="muted mt-4 text-[16px]">Pícale a los botones: reserva una cita, márcala como que llegó, cóbrala y cierra la caja.</p>
-          </div>
-          <div className="mt-10">
-            <Demo tipo={tipo} setTipo={setTipo} />
           </div>
         </div>
       </section>
@@ -234,7 +234,7 @@ export default function Landing() {
               <h2 className="display mt-3 text-[44px] sm:text-[60px]">
                 Así se ve <span className="text-[#6b7b8c]">por dentro</span>
               </h2>
-              <p className="muted mt-3">Pantallas reales de la app, con datos de ejemplo.</p>
+              <p className="muted mt-3">Pantallas reales de la app, con datos de ejemplo. Cambia de pestaña y desliza dentro de cada pantalla.</p>
             </div>
             <div className="nav glass claro self-start md:self-auto">
               {[
@@ -308,17 +308,18 @@ export default function Landing() {
               Más que una agenda. <span className="text-[#6b7b8c]">Tu negocio con números.</span>
             </h2>
           </div>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {DISTINTO.map((x, i) => (
-              <div
-                key={x.t}
-                className={`luz tilt foco p-6 ${x.grande ? "oscuro sm:col-span-2" : "glass"} ${i === DISTINTO.length - 1 ? "sm:col-span-2" : ""}`}
-                data-r
-                style={{ ["--d" as string]: `${(i % 4) * 80}ms` }}
-              >
-                <span className={`cifra text-[15px] ${x.grande ? "text-white/40" : "text-[#9aa6b1]"}`}>{String(i + 1).padStart(2, "0")}</span>
-                <b className={`mt-3 block ${x.grande ? "text-[24px] leading-tight" : "text-[17px]"}`}>{x.t}</b>
-                <p className={`mt-2 text-[14px] ${x.grande ? "text-white/70" : "muted"}`}>{x.d}</p>
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            <TarjetaImagen x={CON_IMAGEN[0]} i={0} ancha />
+            <TarjetaImagen x={CON_IMAGEN[1]} i={1} />
+            {CON_IMAGEN.slice(2).map((x, k) => (
+              <TarjetaImagen key={x.t} x={x} i={k} />
+            ))}
+          </div>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {SIN_IMAGEN.map((x, i) => (
+              <div key={x.t} className="oscuro luz tilt foco p-6" data-r style={{ ["--d" as string]: `${i * 80}ms` }}>
+                <b className="block text-[17px]">{x.t}</b>
+                <p className="mt-2 text-[14px] text-white/70">{x.d}</p>
               </div>
             ))}
           </div>
@@ -337,9 +338,6 @@ export default function Landing() {
           </div>
           <div className="mt-10">
             <PreciosB />
-          </div>
-          <div className="mt-4">
-            <Comparador />
           </div>
         </div>
       </section>
@@ -402,15 +400,11 @@ export function Pie() {
         <div className="glass grid gap-8 p-6 sm:p-8 md:grid-cols-[1.2fr_1fr_1fr]">
           <div>
             <Logotipo className="h-4 w-auto" />
-            <p className="muted mt-3 max-w-xs text-[14px]">Agenda, cobro, caja y reportes para barberías, estéticas, salones e independientes.</p>
-            <p className="lab mt-5">Hecho en {site.ubicacion}</p>
+            <p className="muted mt-3 max-w-xs text-[14px]">Gestaly es un sistema en línea para agendar, cobrar, llevar la caja y ver reportes de negocios de belleza y cuidado personal.</p>
           </div>
           <div>
             <p className="lab">Gestaly</p>
             <ul className="mt-3 grid gap-2 text-[14px]">
-              <li>
-                <a href="/#prueba" className="muted hover:text-[#13171c]">Pruébalo</a>
-              </li>
               <li>
                 <a href="/#sistema" className="muted hover:text-[#13171c]">El sistema</a>
               </li>

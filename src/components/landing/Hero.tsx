@@ -48,7 +48,7 @@ function Palabras({ texto, desde = 0, className = "" }: { texto: string; desde?:
   );
 }
 
-export function Hero() {
+export function Hero({ visual }: { visual?: React.ReactNode } = {}) {
   const [i, setI] = useState(0);
   const escena = useRef<HTMLDivElement>(null);
 
@@ -107,8 +107,8 @@ export function Hero() {
           <a href={site.signupUrl} className="bt iman brilla">
             Empezar {site.trialDays} días gratis <Flecha />
           </a>
-          <a href="#prueba" className="bt sec iman">
-            Pruébalo aquí <Flecha />
+          <a href="#sistema" className="bt sec iman">
+            Ver el sistema <Flecha />
           </a>
         </div>
         <p className="faint mt-5 text-sm" data-r style={{ ["--d" as string]: "950ms" }}>
@@ -116,6 +116,7 @@ export function Hero() {
         </p>
       </div>
 
+      {visual ?? (
       <div ref={escena} className="escena relative mx-auto h-[440px] w-full max-w-[620px] sm:h-[540px]">
         {/* Computadora */}
         <div className="capa absolute right-0 top-[12%] w-[90%] sm:top-[10%]" style={{ ["--k" as string]: "-8px" }}>
@@ -196,6 +197,7 @@ export function Hero() {
           </div>
         ))}
       </div>
+      )}
     </div>
   );
 }

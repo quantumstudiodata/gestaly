@@ -1,9 +1,9 @@
 "use client";
 
-// Tres maneras de presentar los mismos dos planes, y un comparador contra otras marcas.
+// Tres maneras de presentar los mismos dos planes.
 
 import { useState } from "react";
-import { anualDe, competencia, incluye, planes2, precioGestaly, type Periodo } from "@/lib/oferta";
+import { anualDe, detalle, incluye, planes2, type Periodo } from "@/lib/oferta";
 import { mxn, site } from "@/lib/site";
 import { useCuenta } from "./Efectos";
 import { Flecha } from "./Hero";
@@ -137,19 +137,27 @@ export function PreciosB() {
               <a href={site.signupUrl} className={`bt grande iman mt-6 ${os ? "sec brilla" : ""}`}>
                 Probar {site.trialDays} días gratis <Flecha />
               </a>
+              <div className={`mt-7 border-t pt-6 ${os ? "border-white/10" : "border-black/[0.07]"}`}>
+                {detalle[p.id].previo && <p className="text-[14.5px] font-semibold">{detalle[p.id].previo}</p>}
+                {detalle[p.id].grupos.map((g, k) => (
+                  <div key={g.t} className={k === 0 && !detalle[p.id].previo ? "" : "mt-5"}>
+                    <p className="lab">{g.t}</p>
+                    <ul className={`mt-2.5 grid gap-2 ${os ? "text-white/85" : ""}`}>
+                      {g.items.map((f) => (
+                        <li key={f} className="flex gap-2.5 text-[14px]">
+                          <Palomita />
+                          {f}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
             </div>
           );
         })}
       </div>
-      <div className="glass luz mt-4 p-6 sm:p-8" data-r>
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <p className="lab">Todo incluido en los dos. Solo cambia cuántas personas lo usan</p>
-          <p className="faint text-[13px]">{nota(per)}</p>
-        </div>
-        <div className="mt-5">
-          <Incluye />
-        </div>
-      </div>
+      <p className="faint mt-5 text-center text-[13px]">{nota(per)}</p>
     </div>
   );
 }
@@ -204,71 +212,6 @@ export function PreciosC() {
           ))}
         </ul>
       </div>
-    </div>
-  );
-}
-
-/* ---------- Comparador ---------- */
-
-export function Comparador() {
-  const [n, setN] = useState(4);
-  const g = precioGestaly(n);
-  const filas = competencia.marcas.map((m) => ({ ...m, v: m.precio(n) }));
-  const maxMxn = Math.max(g, ...filas.filter((f) => f.moneda === "MXN").map((f) => f.v));
-  return (
-    <div className="glass p-6 sm:p-8" data-r>
-      <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-        <div>
-          <span className="lab">Compara con lo que ya existe</span>
-          <p className="titulo mt-2">
-            Con {n} {n === 1 ? "persona" : "personas"} pagas {mxn(g)} al mes.
-          </p>
-        </div>
-        <label className="flex items-center gap-3 md:w-[300px]">
-          <span className="muted shrink-0 text-[13px]">Personas</span>
-          <input type="range" min={1} max={12} value={n} onChange={(e) => setN(+e.target.value)} className="h-2 flex-1 cursor-pointer" style={{ accentColor: "#13171c" }} />
-          <span className="cifra w-8 text-right text-[26px]">{n}</span>
-        </label>
-      </div>
-
-      <div className="mt-6 grid gap-3">
-        <Barra nombre="Gestaly" valor={mxn(g)} k={g / maxMxn} fuerte nota="Todo incluido. Equipo sin límite." />
-        {filas.map((f) =>
-          f.moneda === "MXN" ? (
-            <Barra key={f.nombre} nombre={f.nombre} valor={`${f.desde ? "desde " : ""}${mxn(f.v)}`} k={f.v / maxMxn} nota={f.nota} />
-          ) : (
-            <Barra key={f.nombre} nombre={f.nombre} valor={`US$${f.v.toFixed(2)}`} k={null} nota={f.nota} />
-          ),
-        )}
-      </div>
-      <p className="faint mt-5 text-[12px]">
-        Precios mensuales publicados en sus páginas al {competencia.fecha}, antes de impuestos. Pueden cambiar. Fuentes:{" "}
-        {competencia.fuentes.map((f, i) => (
-          <span key={f.url}>
-            <a href={f.url} target="_blank" rel="noopener noreferrer nofollow" className="underline underline-offset-2">
-              {f.nombre}
-            </a>
-            {i < competencia.fuentes.length - 1 ? ", " : "."}
-          </span>
-        ))}
-      </p>
-    </div>
-  );
-}
-
-function Barra({ nombre, valor, k, nota, fuerte = false }: { nombre: string; valor: string; k: number | null; nota: string; fuerte?: boolean }) {
-  return (
-    <div className={`rounded-2xl p-3 sm:p-4 ${fuerte ? "bg-white shadow-md" : "bg-white/40"}`}>
-      <div className="flex items-baseline justify-between gap-3">
-        <b className="text-[15px]">{nombre}</b>
-        <span className={`cifra text-[24px] ${fuerte ? "" : "text-[#56616c]"}`}>{valor}</span>
-      </div>
-      {k !== null && (
-        <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#13171c]/[0.06]">
-          <div className="h-full rounded-full transition-[width] duration-700 ease-out" style={{ width: `${Math.max(6, k * 100)}%`, background: fuerte ? "#13171c" : "#9aa6b1" }} />
-        </div>
-      )}
-      <p className="faint mt-1.5 text-[12.5px]">{nota}</p>
     </div>
   );
 }

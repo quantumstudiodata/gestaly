@@ -10,7 +10,8 @@ export function Legal({ titulo, fecha, intro, secciones }: { titulo: string; fec
       <main className="espejo">
         <Efectos />
         <Barra />
-        <article className="e-wrap pt-12 sm:pt-16">
+        <div className="pt-20 sm:pt-28">
+        <article className="e-wrap">
           <div className="mx-auto max-w-3xl">
             <span className="lab" data-r>
               Última actualización: {fecha}
@@ -62,6 +63,7 @@ export function Legal({ titulo, fecha, intro, secciones }: { titulo: string; fec
             </div>
           </div>
         </article>
+        </div>
         <Pie />
       </main>
     </div>

@@ -598,3 +598,15 @@
   background: #fff;
   color: #13171c;
 }
+
+/* Propuestas de portada */
+.espejo .sube { animation: sube 38s linear infinite; }
+.espejo .baja { animation: sube 38s linear infinite reverse; }
+@keyframes sube { to { transform: translateY(calc(-50% - 8px)); } }
+.espejo .carga { animation: carga 3.6s linear forwards; }
+@keyframes carga { from { width: 0; } to { width: 100%; } }
+.espejo .trazo { animation: trazo 1.2s linear infinite; }
+@keyframes trazo { to { stroke-dashoffset: -18; } }
+@media (prefers-reduced-motion: reduce) {
+  .espejo .sube, .espejo .baja, .espejo .carga, .espejo .trazo { animation: none; }
+}
