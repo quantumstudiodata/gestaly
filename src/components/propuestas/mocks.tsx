@@ -3,7 +3,7 @@
 const mono = "font-mono text-[10px] uppercase tracking-[0.16em] text-ink-faint";
 
 export function AppFrame({
-  url = "app.gestaly.com",
+  url = "app.gestally.com",
   children,
   className = "",
 }: {

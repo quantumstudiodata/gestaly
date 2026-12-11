@@ -24,28 +24,28 @@ const chapters = [
     t: "Las citas llegan solas",
     d: "Tu enlace de reservas trabaja a cualquier hora. El cliente elige servicio, persona y horario, y puede pagar en línea o por transferencia.",
     mock: <AgendaMock />,
-    url: "app.gestaly.com/citas",
+    url: "app.gestally.com/citas",
   },
   {
     n: "02",
     t: "Cobras en tres toques",
     d: "Qué se hizo, quién atendió y cómo pagó. Propina aparte, descuentos con motivo y pago dividido.",
     mock: <CobroMock />,
-    url: "app.gestaly.com/cobrar",
+    url: "app.gestally.com/cobrar",
   },
   {
     n: "03",
     t: "La caja cuadra sola",
     d: "Al cerrar, Gestaly reparte comisiones, te pide contar y te dice si cuadra. Cada corte sale con folio y ticket.",
     mock: <CorteMock />,
-    url: "app.gestaly.com/caja",
+    url: "app.gestally.com/caja",
   },
   {
     n: "04",
     t: "Sabes cuánto te queda",
     d: "Ventas menos comisiones, sueldos y gastos. Tu meta del mes se vuelve meta diaria por persona.",
     mock: <FinanzasMock />,
-    url: "app.gestaly.com/finanzas",
+    url: "app.gestally.com/finanzas",
   },
 ];
 
@@ -251,7 +251,7 @@ export default function PropuestaA() {
             </a>
           </div>
         </div>
-        <AppFrame url="app.gestaly.com" className="lg:translate-y-10">
+        <AppFrame url="app.gestally.com" className="lg:translate-y-10">
           <InicioMock />
         </AppFrame>
       </section>

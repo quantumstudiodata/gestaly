@@ -8,14 +8,14 @@ import { useState } from "react";
 export type Pantalla = "agenda" | "cobro" | "movimientos" | "analitica";
 
 export const PANTALLAS: { id: Pantalla; nombre: string; url: string }[] = [
-  { id: "agenda", nombre: "Agenda", url: "app.gestaly.com/citas" },
-  { id: "cobro", nombre: "Cobrar", url: "app.gestaly.com/cobrar" },
+  { id: "agenda", nombre: "Agenda", url: "app.gestally.com/citas" },
+  { id: "cobro", nombre: "Cobrar", url: "app.gestally.com/cobrar" },
   {
     id: "movimientos",
     nombre: "Movimientos",
-    url: "app.gestaly.com/movimientos",
+    url: "app.gestally.com/movimientos",
   },
-  { id: "analitica", nombre: "Analítica", url: "app.gestaly.com/analitica" },
+  { id: "analitica", nombre: "Analítica", url: "app.gestally.com/analitica" },
 ];
 
 const mono = "font-mono text-[10px] uppercase tracking-[0.16em] text-ink-faint";
@@ -337,7 +337,7 @@ function Agenda() {
           <div className="rounded-xl border border-line p-3">
             <p className={mono}>Tu página de reservas</p>
             <p className="mt-2 truncate font-mono text-[11px] text-accent-strong">
-              gestaly.com/r/tu-negocio
+              gestally.com/r/tu-negocio
             </p>
             <p className="mt-1 text-[11px] text-ink-soft">
               Tus clientes reservan sin crear cuenta.

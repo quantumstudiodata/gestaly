@@ -5,7 +5,15 @@ import { useEffect, useState } from "react";
 import { site } from "@/lib/site";
 import { Isotipo, Logotipo } from "./brand";
 import { ProductTour } from "./ProductTour";
-import { Arrow, Button, Eyebrow, Reveal, SectionHead, SpotCard, useInView } from "./ui";
+import {
+  Arrow,
+  Button,
+  Eyebrow,
+  Reveal,
+  SectionHead,
+  SpotCard,
+  useInView,
+} from "./ui";
 
 const wrap = "mx-auto w-full max-w-6xl px-5 sm:px-8";
 
@@ -28,14 +36,19 @@ export function Header() {
   return (
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
-        scrolled ? "border-b border-line bg-white/80 backdrop-blur-xl" : "border-b border-transparent"
+        scrolled
+          ? "border-b border-line bg-white/80 backdrop-blur-xl"
+          : "border-b border-transparent"
       }`}
     >
       <div className={`${wrap} flex h-16 items-center justify-between`}>
         <Link href="/" aria-label="Gestaly, inicio">
           <Brand />
         </Link>
-        <nav className="hidden items-center gap-1 text-sm text-ink-soft md:flex" aria-label="Principal">
+        <nav
+          className="hidden items-center gap-1 text-sm text-ink-soft md:flex"
+          aria-label="Principal"
+        >
           {[
             ["#producto", "Producto"],
             ["#modulos", "Módulos"],
@@ -43,7 +56,11 @@ export function Header() {
             ["#precios", "Precios"],
             ["#preguntas", "Preguntas"],
           ].map(([h, l]) => (
-            <a key={h} href={h} className="rounded-full px-3.5 py-2 transition-colors hover:bg-surface hover:text-ink">
+            <a
+              key={h}
+              href={h}
+              className="rounded-full px-3.5 py-2 transition-colors hover:bg-surface hover:text-ink"
+            >
               {l}
             </a>
           ))}
@@ -90,13 +107,15 @@ export function Hero() {
         </Reveal>
         <Reveal delay={80}>
           <h1 className="mx-auto mt-8 max-w-4xl text-[44px] font-semibold leading-[0.98] sm:text-7xl">
-            Todo tu negocio, en <span className="text-gradient">un solo sistema</span>.
+            Todo tu negocio, en{" "}
+            <span className="text-gradient">un solo sistema</span>.
           </h1>
         </Reveal>
         <Reveal delay={160}>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-ink-soft sm:text-xl">
-            Agenda, cobro, corte de caja, comisiones y finanzas para barberías, salones y profesionales independientes.
-            Hecho y probado todos los días en una barbería real.
+            Agenda, cobro, corte de caja, comisiones y finanzas para barberías,
+            salones y profesionales independientes. Hecho y probado todos los
+            días en una barbería real.
           </p>
         </Reveal>
         <Reveal delay={240}>
@@ -108,7 +127,9 @@ export function Hero() {
               Pruébalo aquí abajo
             </Button>
           </div>
-          <p className="mt-4 font-mono text-xs text-ink-faint">Sin tarjeta. Cancela cuando quieras.</p>
+          <p className="mt-4 font-mono text-xs text-ink-faint">
+            Sin tarjeta. Cancela cuando quieras.
+          </p>
         </Reveal>
 
         <Reveal delay={320} className="mt-16 text-left">
@@ -135,11 +156,18 @@ const audience = [
 export function Marquee() {
   const row = [...audience, ...audience];
   return (
-    <section className="border-y border-line bg-surface/60 py-6" aria-label="Para quién es">
+    <section
+      className="border-y border-line bg-surface/60 py-6"
+      aria-label="Para quién es"
+    >
       <div className="relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
         <ul className="flex w-max animate-marquee gap-12 whitespace-nowrap">
           {row.map((a, i) => (
-            <li key={i} className="flex items-center gap-12 text-lg text-ink-soft" aria-hidden={i >= audience.length}>
+            <li
+              key={i}
+              className="flex items-center gap-12 text-lg text-ink-soft"
+              aria-hidden={i >= audience.length}
+            >
               {a}
               <Isotipo className="h-3.5 w-auto text-ink/20" />
             </li>
@@ -157,16 +185,26 @@ function BarsVisual() {
   return (
     <div ref={ref} className="mt-6 flex h-28 items-end gap-2">
       {bars.map((h, i) => (
-        <div key={i} className="flex h-full flex-1 flex-col items-center gap-1.5">
+        <div
+          key={i}
+          className="flex h-full flex-1 flex-col items-center gap-1.5"
+        >
           <div className="flex w-full flex-1 items-end">
             <div
               className={`w-full rounded-md transition-[height] duration-700 ease-out ${
-                i === 5 ? "bg-gradient-to-t from-accent-strong to-accent" : "bg-ink/10"
+                i === 5
+                  ? "bg-gradient-to-t from-accent-strong to-accent"
+                  : "bg-ink/10"
               }`}
-              style={{ height: inView ? `${h}%` : "4%", transitionDelay: `${i * 70}ms` }}
+              style={{
+                height: inView ? `${h}%` : "4%",
+                transitionDelay: `${i * 70}ms`,
+              }}
             />
           </div>
-          <span className="font-mono text-[10px] text-ink-faint">{days[i]}</span>
+          <span className="font-mono text-[10px] text-ink-faint">
+            {days[i]}
+          </span>
         </div>
       ))}
     </div>
@@ -216,7 +254,10 @@ function Bullets({ items }: { items: string[] }) {
     <ul className="mt-5 space-y-2 text-sm text-ink-soft">
       {items.map((t) => (
         <li key={t} className="flex gap-2.5">
-          <span className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+          <span
+            className="mt-2 size-1.5 shrink-0 rounded-full bg-accent"
+            aria-hidden="true"
+          />
           {t}
         </li>
       ))}
@@ -231,7 +272,8 @@ export function Modules() {
         eyebrow="Módulos"
         title={
           <>
-            Un sistema completo. <span className="text-ink-faint">Usa solo lo que necesitas.</span>
+            Un sistema completo.{" "}
+            <span className="text-ink-faint">Usa solo lo que necesitas.</span>
           </>
         }
         lead="Empieza con la agenda y suma la caja o el plan completo cuando tu negocio lo pida. Todo vive en el mismo lugar y se conecta solo."
@@ -241,7 +283,9 @@ export function Modules() {
         <Reveal className="md:col-span-3">
           <SpotCard className="h-full p-7">
             <CardHead eyebrow="Agenda y reservas" tag="Todos los planes" />
-            <h3 className="mt-3 text-2xl font-semibold">Tu enlace reserva por ti, a cualquier hora</h3>
+            <h3 className="mt-3 text-2xl font-semibold">
+              Tu enlace reserva por ti, a cualquier hora
+            </h3>
             <Bullets
               items={[
                 "Agenda por día, semana y lista, con bloqueo de horarios.",
@@ -256,7 +300,9 @@ export function Modules() {
         <Reveal className="md:col-span-3" delay={80}>
           <SpotCard className="h-full p-7">
             <CardHead eyebrow="Cobro" tag="Caja y Completo" />
-            <h3 className="mt-3 text-2xl font-semibold">Cobra en tres toques</h3>
+            <h3 className="mt-3 text-2xl font-semibold">
+              Cobra en tres toques
+            </h3>
             <Bullets
               items={[
                 "Qué se hizo, quién atendió y cómo pagó. Folio automático.",
@@ -271,15 +317,23 @@ export function Modules() {
         <Reveal className="md:col-span-4">
           <SpotCard className="h-full p-7">
             <CardHead eyebrow="Caja y cortes" tag="Caja y Completo" />
-            <h3 className="mt-3 text-2xl font-semibold">El corte de caja que cuadra solo</h3>
+            <h3 className="mt-3 text-2xl font-semibold">
+              El corte de caja que cuadra solo
+            </h3>
             <p className="mt-2 max-w-lg text-ink-soft">
-              Abres con fondo, registras gastos y depósitos, y al cerrar el sistema reparte, te pide contar y te dice si
-              cuadra. Si falta o sobra, pide una explicación. Cada corte sale con folio y ticket.
+              Abres con fondo, registras gastos y depósitos, y al cerrar el
+              sistema reparte, te pide contar y te dice si cuadra. Si falta o
+              sobra, pide una explicación. Cada corte sale con folio y ticket.
             </p>
             <div className="mt-6 grid grid-cols-3 gap-2 text-center">
               {["Repartir", "Contar", "Cerrar"].map((x, i) => (
-                <div key={x} className="rounded-xl border border-line bg-white px-3 py-3">
-                  <p className="font-mono text-xs text-accent-strong">0{i + 1}</p>
+                <div
+                  key={x}
+                  className="rounded-xl border border-line bg-white px-3 py-3"
+                >
+                  <p className="font-mono text-xs text-accent-strong">
+                    0{i + 1}
+                  </p>
                   <p className="mt-1 text-sm font-medium">{x}</p>
                 </div>
               ))}
@@ -292,19 +346,26 @@ export function Modules() {
             <div>
               <Eyebrow>Sin comisiones</Eyebrow>
               <h3 className="mt-3 text-2xl font-semibold">$0 por cita</h3>
-              <p className="mt-2 text-ink-soft">Pagas tu plan. No cobramos por reserva ni por cliente nuevo.</p>
+              <p className="mt-2 text-ink-soft">
+                Pagas tu plan. No cobramos por reserva ni por cliente nuevo.
+              </p>
             </div>
-            <p className="text-gradient mt-6 font-mono text-6xl font-semibold">0%</p>
+            <p className="text-gradient mt-6 font-mono text-6xl font-semibold">
+              0%
+            </p>
           </SpotCard>
         </Reveal>
 
         <Reveal className="md:col-span-3">
           <SpotCard className="h-full p-7">
             <CardHead eyebrow="Equipo" tag="Completo" />
-            <h3 className="mt-3 text-2xl font-semibold">Comisiones que se calculan solas</h3>
+            <h3 className="mt-3 text-2xl font-semibold">
+              Comisiones que se calculan solas
+            </h3>
             <p className="mt-2 text-ink-soft">
-              Porcentaje, monto fijo por servicio, renta de silla, sueldo o sueldo más porcentaje. Lo pagado, lo
-              pendiente y los faltantes, por persona.
+              Porcentaje, monto fijo por servicio, renta de silla, sueldo o
+              sueldo más porcentaje. Lo pagado, lo pendiente y los faltantes,
+              por persona.
             </p>
             <ComisionesVisual />
           </SpotCard>
@@ -313,9 +374,12 @@ export function Modules() {
         <Reveal className="md:col-span-3" delay={80}>
           <SpotCard className="h-full p-7">
             <CardHead eyebrow="Finanzas" tag="Completo" />
-            <h3 className="mt-3 text-2xl font-semibold">Lo que de verdad te queda</h3>
+            <h3 className="mt-3 text-2xl font-semibold">
+              Lo que de verdad te queda
+            </h3>
             <p className="mt-2 text-ink-soft">
-              Ventas menos comisiones, sueldos y gastos. Tu meta del mes se vuelve meta diaria por persona.
+              Ventas menos comisiones, sueldos y gastos. Tu meta del mes se
+              vuelve meta diaria por persona.
             </p>
             <BarsVisual />
           </SpotCard>
@@ -330,7 +394,10 @@ const diferencias = [
     t: "Nada se borra",
     d: "Las ventas se cancelan con motivo y los cortes se corrigen con un ajuste. Todo queda en el historial.",
   },
-  { t: "Cada quien ve lo suyo", d: "Titular, encargada, profesional, recepción o contador, con permisos por persona." },
+  {
+    t: "Cada quien ve lo suyo",
+    d: "Titular, encargada, profesional, recepción o contador, con permisos por persona.",
+  },
   {
     t: "Tu contador entra sin tocar nada",
     d: "Ve reportes y descarga a Excel ventas, gastos, cortes y pagos al equipo.",
@@ -362,9 +429,13 @@ export function Different() {
           {diferencias.map((x, i) => (
             <li key={x.t}>
               <Reveal delay={i * 40} className="flex gap-6 py-5">
-                <span className="font-mono text-sm text-accent-strong">0{i + 1}</span>
+                <span className="font-mono text-sm text-accent-strong">
+                  0{i + 1}
+                </span>
                 <div>
-                  <h3 className="text-lg font-semibold tracking-tight">{x.t}</h3>
+                  <h3 className="text-lg font-semibold tracking-tight">
+                    {x.t}
+                  </h3>
                   <p className="mt-1 text-ink-soft">{x.d}</p>
                 </div>
               </Reveal>
@@ -418,7 +489,11 @@ export function Calculator() {
   const [noShow, setNoShow] = useState(10);
   const lost = Math.round(perWeek * 4.33 * (noShow / 100) * ticket);
   const fmt = (n: number) =>
-    new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 }).format(n);
+    new Intl.NumberFormat("es-MX", {
+      style: "currency",
+      currency: "MXN",
+      maximumFractionDigits: 0,
+    }).format(n);
 
   return (
     <section id="calculadora" className="border-y border-line bg-surface py-28">
@@ -461,9 +536,12 @@ export function Calculator() {
             </div>
             <div className="mt-8 rounded-2xl bg-ink p-5 text-white">
               <p className="text-sm text-white/60">Dinero que se va al mes</p>
-              <p className="mt-1 font-mono text-5xl font-semibold tabular-nums text-lime">{fmt(lost)}</p>
+              <p className="mt-1 font-mono text-5xl font-semibold tabular-nums text-lime">
+                {fmt(lost)}
+              </p>
               <p className="mt-2 text-xs text-white/50">
-                Citas por semana por 4.33 semanas, por el porcentaje que no llega, por el precio promedio.
+                Citas por semana por 4.33 semanas, por el porcentaje que no
+                llega, por el precio promedio.
               </p>
             </div>
           </div>
@@ -478,7 +556,10 @@ const steps = [
     title: "Crea tu cuenta",
     text: "Agrega tus servicios, precios, horarios y a tu equipo, con el puesto y los permisos de cada quien.",
   },
-  { title: "Comparte tu enlace", text: "Ponlo en tu Instagram, tu perfil de Google y tu estado de WhatsApp." },
+  {
+    title: "Comparte tu enlace",
+    text: "Ponlo en tu Instagram, tu perfil de Google y tu estado de WhatsApp.",
+  },
   {
     title: "Cobra y corta caja",
     text: "Cobras desde el mismo sistema, cierras el día en 3 pasos y ves cómo va tu negocio.",
@@ -489,9 +570,15 @@ export function Steps() {
   const { ref, inView } = useInView<HTMLOListElement>(0.3);
   return (
     <section className={`${wrap} py-28`}>
-      <SectionHead eyebrow="Cómo funciona" title="Listo en una tarde, sin instalar nada" />
+      <SectionHead
+        eyebrow="Cómo funciona"
+        title="Listo en una tarde, sin instalar nada"
+      />
       <ol ref={ref} className="relative mt-14 grid gap-10 md:grid-cols-3">
-        <div className="absolute left-0 right-0 top-[19px] hidden h-px bg-line md:block" aria-hidden="true">
+        <div
+          className="absolute left-0 right-0 top-[19px] hidden h-px bg-line md:block"
+          aria-hidden="true"
+        >
           <div
             className="h-full bg-gradient-to-r from-accent-strong to-accent transition-[width] duration-[1400ms] ease-out"
             style={{ width: inView ? "100%" : "0%" }}
@@ -501,7 +588,9 @@ export function Steps() {
           <li key={s.title} className="relative">
             <span
               className={`relative grid size-10 place-items-center rounded-full border font-mono text-sm transition-all duration-500 ${
-                inView ? "border-ink bg-ink text-white" : "border-line-strong bg-white text-ink-faint"
+                inView
+                  ? "border-ink bg-ink text-white"
+                  : "border-line-strong bg-white text-ink-faint"
               }`}
               style={{ transitionDelay: `${i * 450}ms` }}
             >
@@ -528,12 +617,14 @@ export function Story() {
           </h2>
           <div className="mt-8 grid max-w-4xl gap-6 text-lg text-ink-soft md:grid-cols-2">
             <p>
-              Gestaly empezó como el sistema interno de Crabs Barbershop. La agenda vivía en el celular, los cobros en
-              una libreta y nadie sabía bien cómo iba el mes.
+              Gestaly empezó como el sistema interno de Crabs Barbershop. La
+              agenda vivía en el celular, los cobros en una libreta y nadie
+              sabía bien cómo iba el mes.
             </p>
             <p>
-              Lo construimos para que los clientes reservaran solos, cada cobro quedara registrado y los números
-              estuvieran siempre a la vista. Funcionó tan bien que decidimos abrirlo para cualquier negocio.
+              Lo construimos para que los clientes reservaran solos, cada cobro
+              quedara registrado y los números estuvieran siempre a la vista.
+              Funcionó tan bien que decidimos abrirlo para cualquier negocio.
             </p>
           </div>
         </div>
@@ -561,7 +652,8 @@ export function FinalCta() {
               Tu negocio en orden, desde hoy.
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-lg text-ink-soft">
-              Pruébalo {site.trialDays} días gratis. Sin tarjeta y sin compromiso.
+              Pruébalo {site.trialDays} días gratis. Sin tarjeta y sin
+              compromiso.
             </p>
             <div className="mt-9 flex justify-center">
               <Button href={site.signupUrl} className="h-12 px-7">
@@ -580,11 +672,14 @@ export function Footer() {
   const col = "font-mono text-xs uppercase tracking-[0.16em] text-ink-faint";
   return (
     <footer className="border-t border-line">
-      <div className={`${wrap} flex flex-col gap-10 py-14 md:flex-row md:justify-between`}>
+      <div
+        className={`${wrap} flex flex-col gap-10 py-14 md:flex-row md:justify-between`}
+      >
         <div className="max-w-xs">
           <Brand />
           <p className="mt-4 text-sm text-ink-soft">
-            Agenda, cobro, caja, comisiones y finanzas para barberías, salones y profesionales independientes.
+            Agenda, cobro, caja, comisiones y finanzas para barberías, salones y
+            profesionales independientes.
           </p>
         </div>
         <div className="grid grid-cols-2 gap-10 text-sm sm:grid-cols-3">
@@ -611,14 +706,19 @@ export function Footer() {
           <div>
             <p className={col}>Contacto</p>
             <ul className="mt-4 space-y-2.5 text-ink-soft">
-              <li>
-                <a href={`mailto:${site.email}`} className="hover:text-ink">
-                  {site.email}
-                </a>
-              </li>
+              {site.email && (
+                <li>
+                  <a href={`mailto:${site.email}`} className="hover:text-ink">
+                    {site.email}
+                  </a>
+                </li>
+              )}
               {site.whatsapp && (
                 <li>
-                  <a href={`https://wa.me/${site.whatsapp}`} className="hover:text-ink">
+                  <a
+                    href={`https://wa.me/${site.whatsapp}`}
+                    className="hover:text-ink"
+                  >
                     WhatsApp
                   </a>
                 </li>
@@ -642,7 +742,9 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <div className={`${wrap} flex justify-between border-t border-line py-6 font-mono text-xs text-ink-faint`}>
+      <div
+        className={`${wrap} flex justify-between border-t border-line py-6 font-mono text-xs text-ink-faint`}
+      >
         <span>© {year} Gestaly</span>
         <span>Hecho en México</span>
       </div>

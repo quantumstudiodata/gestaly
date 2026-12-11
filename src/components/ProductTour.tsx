@@ -754,7 +754,7 @@ export function ProductTour() {
           <span className="size-2.5 rounded-full bg-ink/10" />
           <span className="size-2.5 rounded-full bg-ink/10" />
           <span className="ml-3 truncate rounded-md bg-surface px-3 py-1 font-mono text-[11px] text-ink-faint">
-            app.gestaly.com/{tab}
+            app.gestally.com/{tab}
           </span>
           <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap font-mono text-[11px] text-accent-strong">
             <span className="size-1.5 animate-pulse-dot rounded-full bg-accent" /> En vivo

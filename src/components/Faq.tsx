@@ -52,15 +52,17 @@ export function Faq() {
           eyebrow="Preguntas frecuentes"
           title="Lo que nos preguntan antes de empezar"
           lead={
-            <>
-              ¿Te quedó alguna duda? Escríbenos a{" "}
-              <a
-                href={`mailto:${site.email}`}
-                className="font-medium text-accent-strong underline-offset-4 hover:underline"
-              >
-                {site.email}
-              </a>
-            </>
+            site.email ? (
+              <>
+                ¿Te quedó alguna duda? Escríbenos a{" "}
+                <a
+                  href={`mailto:${site.email}`}
+                  className="font-medium text-accent-strong underline-offset-4 hover:underline"
+                >
+                  {site.email}
+                </a>
+              </>
+            ) : undefined
           }
         />
         <div className="space-y-2">
@@ -87,7 +89,9 @@ export function Faq() {
                     <span
                       aria-hidden="true"
                       className={`grid size-7 shrink-0 place-items-center rounded-full border font-mono text-sm transition-all duration-300 ${
-                        isOpen ? "rotate-45 border-ink bg-ink text-white" : "border-line-strong text-ink-soft"
+                        isOpen
+                          ? "rotate-45 border-ink bg-ink text-white"
+                          : "border-line-strong text-ink-soft"
                       }`}
                     >
                       +
@@ -99,7 +103,9 @@ export function Faq() {
                   className={`grid transition-[grid-template-rows] duration-300 ease-out ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
                 >
                   <div className="overflow-hidden">
-                    <p className="max-w-[60ch] px-5 pb-5 text-ink-soft">{f.a}</p>
+                    <p className="max-w-[60ch] px-5 pb-5 text-ink-soft">
+                      {f.a}
+                    </p>
                   </div>
                 </div>
               </div>

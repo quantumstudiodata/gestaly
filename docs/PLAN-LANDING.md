@@ -29,5 +29,5 @@ Plan original:
 
 - **Canal de recordatorios**: WhatsApp, correo o ambos. Mientras tanto el sitio dice "recordatorios automáticos" sin nombrar canal (`site.reminders` en `src/lib/site.ts`).
 - **Crabs Barbershop**: confirmar que se puede nombrar y si hay una frase real del dueño. Hoy se nombra, sin frase.
-- **Contacto y dominio**: correo o WhatsApp del pie de página y dominio final. Hoy usa `gestaly.com` y `hola@gestaly.com` como marcadores.
+- **Contacto**: correo o WhatsApp. Todavía no hay; el sitio no muestra contacto hasta tenerlo. Dominio: `gestally.com` (con doble L).
 - **Avisos legales**: términos y privacidad aún no existen.
