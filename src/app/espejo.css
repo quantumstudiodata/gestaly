@@ -611,15 +611,128 @@
   .espejo .sube, .espejo .baja, .espejo .carga, .espejo .trazo { animation: none; }
 }
 
-/* Barra de avance de las pestañas que cambian solas */
-.espejo .progreso {
-  animation: progreso 5.2s linear forwards;
+/* ===== Lo que lo hace distinto: propuestas de solo texto ===== */
+
+/* Marquesina */
+.espejo .marq {
+  overflow: hidden;
 }
-@keyframes progreso {
+.espejo .marq-in {
+  display: flex;
+  width: max-content;
+  animation: marq 38s linear infinite;
+}
+.espejo .marq-in.rev {
+  animation-direction: reverse;
+}
+.espejo .marq:hover .marq-in {
+  animation-play-state: paused;
+}
+@keyframes marq {
+  to {
+    transform: translateX(-33.333%);
+  }
+}
+
+/* Frase grande que entra */
+.espejo .frase-in > * {
+  animation: frase 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.espejo .frase-in > *:nth-child(2) {
+  animation-delay: 80ms;
+}
+.espejo .frase-in > *:nth-child(3) {
+  animation-delay: 160ms;
+}
+@keyframes frase {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(6px);
+  }
+}
+.espejo .llenar {
+  animation: llenar 4.8s linear forwards;
+}
+@keyframes llenar {
   from {
     width: 0;
   }
   to {
     width: 100%;
+  }
+}
+
+/* Conversación */
+.espejo .chat-b {
+  opacity: 0;
+  transform: translateY(10px) scale(0.98);
+  transition:
+    opacity 0.45s,
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  display: none;
+}
+.espejo .chat-b.on {
+  display: block;
+  opacity: 1;
+  transform: none;
+  animation: frase 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.espejo .escribe {
+  animation: escribe 1s ease-in-out infinite;
+}
+@keyframes escribe {
+  50% {
+    transform: translateY(-4px);
+    opacity: 0.4;
+  }
+}
+
+/* Palabra que cambia */
+.espejo .rota-in {
+  animation: rota 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes rota {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em);
+    filter: blur(8px);
+  }
+}
+
+/* Tarjetas que se voltean */
+.espejo .voltea {
+  perspective: 1200px;
+}
+.espejo .voltea-in {
+  position: relative;
+  display: block;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.espejo .voltea-in.on {
+  transform: rotateY(180deg);
+}
+@media (hover: hover) {
+  .espejo .voltea:hover .voltea-in {
+    transform: rotateY(180deg);
+  }
+}
+.espejo .voltea-c {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 22px;
+}
+.espejo .voltea-atras {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .espejo .marq-in,
+  .espejo .llenar {
+    animation: none;
   }
 }

@@ -67,7 +67,7 @@ const PARA: { t: string; d: string; puntos: string[]; icono: string }[] = [
   },
 ];
 
-type Vista = { id: string; nombre: string; titulo: string; puntos: string[]; d?: [string, number]; m: string[]; nota?: string };
+type Vista = { id: string; nombre: string; titulo: string; puntos: string[]; d?: [string, number]; d2?: [string, number]; m: string[]; nota?: string };
 
 const VISTAS: Vista[] = [
   {
@@ -75,13 +75,14 @@ const VISTAS: Vista[] = [
     nombre: "Reservas",
     titulo: "Tu página para que reserven solos.",
     puntos: [
-      "Con tu logo, tu color y tu enlace, sin que el cliente cree cuenta",
+      "Con tu logo y tu enlace, sin que el cliente cree cuenta",
       "Elige servicio, persona, día y hora",
-      "Paga el anticipo con tarjeta, transferencia o QR",
-      "Conecta Stripe y recibe pagos en línea directo a tu banco",
-      "Tú decides qué pueden elegir, cuánto anticipo y hasta cuándo cancelan",
+      "Anticipo con tarjeta, todo con tarjeta o anticipo por transferencia",
+      "Conecta tu cuenta de Stripe y cobra en línea, con Apple Pay y Google Pay",
+      "Tú decides anticipación, horarios, anticipo y hasta cuándo cambian su cita",
     ],
-    d: ["/app/d-reservas.webp", 1425],
+    d: ["/app/d-reservas.webp", 3225],
+    d2: ["/app/d-pagos.webp", 1801],
     m: [
       "/app/m-reserva1.webp",
       "/app/m-reserva2.webp",
@@ -89,9 +90,11 @@ const VISTAS: Vista[] = [
       "/app/m-reserva4.webp",
       "/app/m-reserva5.webp",
       "/app/m-reserva6.webp",
+      "/app/m-reserva7.webp",
+      "/app/m-config-citas.webp",
       "/app/m-config-pagos.webp",
     ],
-    nota: "En computadora ves cómo configuras tu página. Cambia a Celular para ver lo que ve tu cliente.",
+    nota: "En computadora ves cómo configuras tus reservaciones y tus pagos en línea. Cambia a Celular para ver lo que ve tu cliente.",
   },
   {
     id: "inicio",
@@ -113,17 +116,17 @@ const VISTAS: Vista[] = [
     id: "cobro",
     nombre: "Cobro",
     titulo: "Servicios, quién atendió y cómo pagó.",
-    puntos: ["Efectivo, tarjeta, transferencia o QR", "Con QR el cliente paga desde su celular y se marca pagado solo", "Descuento, propina y pago dividido", "Cada venta con folio, ligada a la caja"],
-    d: ["/app/d-cobro-qr.webp", 1055],
-    m: ["/app/m-cobro.webp", "/app/m-cobro-qr.webp"],
+    puntos: ["Efectivo, tarjeta, transferencia o pago con QR", "Con QR el cliente paga en su teléfono y la venta se registra sola", "Descuento, propina y pago dividido", "Cada venta con folio, ligada a la caja"],
+    d: ["/app/d-cobro-qr.webp", 1125],
+    m: ["/app/m-cobro-sel.webp", "/app/m-cobro-qr.webp"],
   },
   {
     id: "movimientos",
     nombre: "Movimientos",
     titulo: "Cada venta, corte y gasto, con folio y hora.",
-    puntos: ["Lo que entró, lo que salió y la ganancia", "Ventas, anticipos en línea, cobros con QR, gastos y depósitos de Stripe", "Los faltantes te piden decidir qué pasó", "Busca, filtra y descarga a Excel"],
+    puntos: ["Lo que entró, lo que salió y la ganancia", "Ventas, pagos con QR, anticipos en línea y gastos", "Los faltantes te piden decidir qué pasó", "Busca, filtra y descarga a Excel"],
     d: ["/app/d-movimientos.webp", 2575],
-    m: ["/app/m-movimientos-lista.webp", "/app/m-movimientos.webp"],
+    m: ["/app/m-movimientos.webp"],
   },
   {
     id: "analitica",
@@ -136,10 +139,10 @@ const VISTAS: Vista[] = [
   {
     id: "resenas",
     nombre: "Reseñas",
-    titulo: "Reseñas reales que te traen clientes.",
-    puntos: ["Se piden solas por WhatsApp al terminar la cita", "Se publican en tu página con estrellas", "Calificación por persona y lo que más mencionan", "Responde desde la app"],
-    d: ["/app/d-resenas.webp", 1055],
-    m: ["/app/m-resena.webp", "/app/m-resenas.webp"],
+    titulo: "Qué opinan tus clientes, por persona.",
+    puntos: ["Tu cliente califica con estrellas al terminar", "Promedio, reseñas y las que faltan por responder", "Calificación por persona del equipo", "Responde desde la app"],
+    d: ["/app/d-resenas.webp", 1125],
+    m: ["/app/m-encuesta.webp", "/app/m-resenas.webp"],
   },
   {
     id: "equipo",
@@ -317,6 +320,10 @@ export default function Landing() {
                 <div className="pantalla h-[min(600px,64vw)] overflow-y-auto overscroll-contain rounded-[14px]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={info.d![0]} alt={`${info.nombre} en la computadora`} width={1600} height={info.d![1]} className="block h-auto w-full" loading="lazy" />
+                  {info.d2 && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={info.d2[0]} alt={`${info.nombre}, más ajustes`} width={1600} height={info.d2[1]} className="block h-auto w-full border-t border-black/5" loading="lazy" />
+                  )}
                 </div>
               </div>
             )}

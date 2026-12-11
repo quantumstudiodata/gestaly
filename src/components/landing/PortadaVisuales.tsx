@@ -90,7 +90,7 @@ export function VisualFlujo() {
     <div className="relative mx-auto grid h-[470px] w-full max-w-[600px] grid-cols-2 items-start gap-5 sm:h-[580px] sm:gap-8">
       <div data-r="izq" style={{ ["--d" as string]: "200ms" }}>
         <p className="lab mb-3">1. Tu cliente reserva</p>
-        <Cel src="/app/m-reserva3.webp" alt="Página de reservas, elegir día" className="flota" />
+        <Cel src="/app/m-reserva4.webp" alt="Página de reservas, elegir día" className="flota" />
       </div>
       <div className="mt-24 sm:mt-28" data-r="der" style={{ ["--d" as string]: "500ms" }}>
         <p className="lab mb-3">2. Aparece en tu agenda</p>

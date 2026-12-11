@@ -1,323 +1,523 @@
 "use client";
 
-// Propuestas para la sección "Lo que lo hace distinto". Todas usan pantallas de la app.
+// Propuestas para "Lo que lo hace distinto". Solo texto: sin capturas.
 
 import { useEffect, useRef, useState } from "react";
 
-export type Punto = {
-  id: string;
-  pregunta: string;
-  t: string;
-  d: string;
-  antes: string;
-  cifra: string;
-  cifraLab: string;
-  img: string;
-  alto: number;
-};
+type Rasgo = { id: string; corto: string; t: string; d: string; antes: string; pregunta: string };
 
-export const PUNTOS: Punto[] = [
+export const RASGOS: Rasgo[] = [
   {
-    id: "caja",
+    id: "corte",
+    corto: "Corte de caja guiado",
+    t: "La caja cuadra sola.",
+    d: "Te dice cuánto debe haber, cuentas y cierras. Si falta dinero, te pide decidir qué pasó. Cada corte con folio, ticket y PDF.",
+    antes: "Contar billetes, sumar con calculadora y discutir quién se llevó qué.",
     pregunta: "¿Cuadra la caja?",
-    t: "Corte de caja en 3 pasos",
-    d: "Te dice cuánto debe haber, repartes, cuentas y cierras. Si falta dinero, te pide decidir qué pasó. Sale con ticket y PDF.",
-    antes: "Contar billetes, sumar con la calculadora y discutir quién se llevó qué.",
-    cifra: "3",
-    cifraLab: "pasos para cerrar el día",
-    img: "/app/f-corte.webp",
-    alto: 1030,
   },
   {
     id: "ganancia",
+    corto: "Ganancia real",
+    t: "Sabes lo que te queda, no solo lo que vendes.",
+    d: "Tu ganancia del mes después de comisiones, sueldos y gastos, con la cuenta paso a paso.",
+    antes: "Ves lo que entró, pero no lo que te queda después de pagar todo.",
     pregunta: "¿Cuánto me quedó de verdad?",
-    t: "Lo que de verdad te queda",
-    d: "Tu ganancia del mes después de comisiones, sueldos y gastos, no solo lo vendido.",
-    antes: "Sabes lo que vendiste, pero no lo que te queda después de pagar todo.",
-    cifra: "$10,570",
-    cifraLab: "de ganancia, no de ventas",
-    img: "/app/f-ganancia.webp",
-    alto: 1070,
   },
   {
     id: "comisiones",
+    corto: "Comisiones automáticas",
+    t: "Cada quien cobra lo justo, sin libreta.",
+    d: "Porcentaje, monto por servicio, sueldo, sueldo más porcentaje o renta de silla. Lo pendiente queda anotado hasta que se paga.",
+    antes: "La cuenta del sábado a mano, con rayones y reclamos.",
     pregunta: "¿Cuánto le pago a cada quién?",
-    t: "Comisiones como tú pagas",
-    d: "Porcentaje, monto por servicio, sueldo, sueldo más porcentaje o renta de silla. La libreta de la semana se llena sola.",
-    antes: "Una libreta con rayones y la cuenta del sábado a mano.",
-    cifra: "5",
-    cifraLab: "formas de pagarle a tu equipo",
-    img: "/app/f-libreta.webp",
-    alto: 860,
   },
   {
     id: "linea",
-    pregunta: "¿Me pagan antes de venir?",
-    t: "Anticipos en línea y cobro con QR",
-    d: "Conecta tu cuenta de Stripe: cobra el anticipo al reservar y, en el local, muestra un QR para que paguen desde su celular. Todo cae solo en tus movimientos.",
-    antes: "Te dejan plantado, pierdes la hora y nadie paga el hueco.",
-    cifra: "$0",
-    cifraLab: "de comisión de Gestaly por pago",
-    img: "/app/m-cobro-qr.webp",
-    alto: 1688,
-  },
-  {
-    id: "resenas",
-    pregunta: "¿Cómo consigo más clientes?",
-    t: "Reseñas que se piden solas",
-    d: "Al terminar la cita le llega a tu cliente un mensaje para calificar. Las estrellas se ven en tu página y por persona.",
-    antes: "Pedir reseñas de palabra y que nadie las deje.",
-    cifra: "4.9",
-    cifraLab: "estrellas, visibles en tu página",
-    img: "/app/m-resenas.webp",
-    alto: 1688,
+    corto: "Cobro con QR y anticipos",
+    t: "Te pagan antes de llegar.",
+    d: "Conecta tu cuenta de Stripe: anticipo al reservar y, en el local, un QR para que paguen desde su teléfono. La venta se registra sola.",
+    antes: "Te dejan plantado y nadie paga la hora perdida.",
+    pregunta: "¿Me pagan si no vienen?",
   },
   {
     id: "meta",
-    pregunta: "¿Voy bien este mes?",
-    t: "Meta del mes, en meta diaria",
-    d: "Al abrir ves lo que llevan hoy y cuánto falta para la meta, más lo que necesita tu decisión.",
+    corto: "Meta diaria por persona",
+    t: "La meta del mes, partida en días.",
+    d: "Escribes cuánto quieres que te quede y la app calcula cuánto debe vender cada quien hoy.",
     antes: "Te enteras a fin de mes, cuando ya no hay nada que hacer.",
-    cifra: "1",
-    cifraLab: "vistazo al abrir la app",
-    img: "/app/f-meta.webp",
-    alto: 1020,
+    pregunta: "¿Voy bien este mes?",
+  },
+  {
+    id: "resenas",
+    corto: "Reseñas por persona",
+    t: "Sabes qué opinan de cada quien.",
+    d: "Tu cliente califica al terminar. Ves el promedio, las que faltan por responder y la calificación de cada persona.",
+    antes: "Te enteras de una queja cuando el cliente ya no regresó.",
+    pregunta: "¿Qué opinan mis clientes?",
   },
   {
     id: "ideas",
-    pregunta: "¿Cómo lleno los días flojos?",
-    t: "Ideas con tus propias ventas",
-    d: "Detecta tus horarios flojos y te propone qué hacer para llenarlos.",
-    antes: "Adivinar y publicar promociones al azar.",
-    cifra: "Mar",
-    cifraLab: "tu día más flojo, con propuesta",
-    img: "/app/f-ideas.webp",
-    alto: 1060,
+    corto: "Ideas con tus ventas",
+    t: "Llena tus horas flojas.",
+    d: "Detecta los días y horarios con menos movimiento y te propone qué hacer. Tú decides si la aplicas.",
+    antes: "Adivinar y lanzar promociones al azar.",
+    pregunta: "¿Cómo lleno los martes?",
+  },
+  {
+    id: "historial",
+    corto: "Nada se borra",
+    t: "Todo queda con nombre y hora.",
+    d: "Ventas canceladas, cortes corregidos y pagos modificados quedan en el historial con quién y por qué.",
+    antes: "Hojas arrancadas y versiones distintas de la misma historia.",
+    pregunta: "¿Quién movió esto?",
   },
 ];
 
-export const EXTRAS = [
-  { t: "Tu equipo crece, tu precio no", d: "Agrega a todas las personas que quieras al mismo precio." },
-  { t: "WhatsApp sin costo por mensaje", d: "Los avisos salen listos y los mandas desde tu número con un toque." },
-  { t: "Nada se borra", d: "Cada cambio queda en el historial con quién y por qué." },
-  { t: "Cero comisiones", d: "Ni por cita, ni por cliente nuevo. Tus clientes son tuyos." },
-];
+const EXTRAS = ["Sin cobro por persona", "WhatsApp sin costo por mensaje", "Permisos por puesto", "Funciona en celular y computadora", "Folio en cada venta", "Descarga a Excel", "Propinas aparte"];
 
-function Encabezado({ claro, titulo, gris }: { claro?: boolean; titulo: string; gris: string }) {
+function Titulo({ claro, a, b, centro }: { claro?: boolean; a: string; b: string; centro?: boolean }) {
   return (
-    <div className="max-w-2xl" data-r>
+    <div className={`max-w-3xl ${centro ? "mx-auto text-center" : ""}`} data-r>
       <span className="lab">Lo que lo hace distinto</span>
-      <h2 className="display mt-3 text-[44px] sm:text-[60px]">
-        {titulo} <span className={claro ? "text-white/45" : "text-[#6b7b8c]"}>{gris}</span>
+      <h2 className="display mt-3 text-[44px] sm:text-[64px]">
+        {a} <span className={claro ? "text-white/40" : "text-[#6b7b8c]"}>{b}</span>
       </h2>
     </div>
   );
 }
 
-function Pantalla({ p, alto = 420, className = "", redonda = 22 }: { p: Punto; alto?: number; className?: string; redonda?: number }) {
+/* A. Marquesinas: frases que corren en dos direcciones */
+export function DistintoMarquesina() {
+  const fila1 = RASGOS.slice(0, 4);
+  const fila2 = RASGOS.slice(4);
+  const Fila = ({ xs, rev }: { xs: Rasgo[]; rev?: boolean }) => (
+    <div className="marq group">
+      <div className={`marq-in ${rev ? "rev" : ""}`}>
+        {[...xs, ...xs, ...xs].map((x, k) => (
+          <span key={k} className="flex shrink-0 items-center gap-5 pr-5">
+            <span className="display whitespace-nowrap py-3 text-[40px] leading-[1.1] sm:text-[64px]">{x.corto}</span>
+            <span className="size-3 rounded-full bg-[#4b6274]" />
+          </span>
+        ))}
+      </div>
+    </div>
+  );
   return (
-    <div className={`pantalla overflow-hidden ${className}`} style={{ maxHeight: alto, aspectRatio: `780 / ${p.alto}`, borderRadius: redonda }}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={p.img} alt={p.t} width={780} height={p.alto} className="block h-auto w-full" loading="lazy" />
+    <div>
+      <div className="e-wrap">
+        <Titulo a="Más que una agenda." b="Tu negocio con números." />
+      </div>
+      <div className="mt-10 grid gap-2 [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
+        <Fila xs={fila1} />
+        <Fila xs={fila2} rev />
+      </div>
+      <div className="e-wrap mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+        {RASGOS.slice(0, 4).map((x, i) => (
+          <div key={x.id} className="border-t border-black/10 pt-5" data-r style={{ ["--d" as string]: `${i * 80}ms` }}>
+            <b className="block text-[18px] leading-snug">{x.t}</b>
+            <p className="muted mt-2 text-[14.5px]">{x.d}</p>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
 
-function Cel({ p, alto = 560 }: { p: Punto; alto?: number }) {
-  return (
-    <div className="glass p-2" style={{ borderRadius: 40, boxShadow: "var(--e-pop), var(--e-hi)" }}>
-      <Pantalla p={p} alto={alto} redonda={32} />
-    </div>
-  );
-}
-
-function Extras({ oscuro = true }: { oscuro?: boolean }) {
-  return (
-    <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {EXTRAS.map((x, i) => (
-        <div key={x.t} className={`${oscuro ? "oscuro" : "glass"} luz tilt foco p-6`} data-r style={{ ["--d" as string]: `${i * 80}ms` }}>
-          <b className="block text-[17px]">{x.t}</b>
-          <p className={`mt-2 text-[14px] ${oscuro ? "text-white/70" : "muted"}`}>{x.d}</p>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-/* A. Las preguntas que te haces cada semana: pestañas grandes que avanzan solas */
-export function DistintoPreguntas() {
+/* B. Carrusel de una frase grande a la vez */
+export function DistintoFrase() {
   const [i, setI] = useState(0);
   const [pausa, setPausa] = useState(false);
   useEffect(() => {
     if (pausa) return;
-    const t = setInterval(() => setI((x) => (x + 1) % PUNTOS.length), 5200);
-    return () => clearInterval(t);
-  }, [pausa]);
-  const p = PUNTOS[i];
+    const t = setTimeout(() => setI((x) => (x + 1) % RASGOS.length), 4800);
+    return () => clearTimeout(t);
+  }, [i, pausa]);
+  const x = RASGOS[i];
   return (
     <div className="e-wrap">
-      <Encabezado titulo="Las preguntas" gris="que te haces cada semana." />
-      <div className="mt-10 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" onMouseEnter={() => setPausa(true)} onMouseLeave={() => setPausa(false)}>
-        <ol className="grid gap-1" data-r>
-          {PUNTOS.map((x, k) => (
-            <li key={x.id}>
-              <button
-                type="button"
-                onClick={() => setI(k)}
-                className={`relative w-full overflow-hidden rounded-[18px] px-5 py-4 text-left transition-colors ${k === i ? "glass" : "hover:bg-white/40"}`}
-              >
-                <span className={`block text-[20px] font-semibold leading-tight sm:text-[24px] ${k === i ? "" : "text-[#7d8893]"}`}>{x.pregunta}</span>
-                {k === i && (
-                  <>
-                    <span className="entra mt-2 block text-[14.5px] text-[#56616c]">
-                      <b className="text-[#13171c]">{x.t}.</b> {x.d}
-                    </span>
-                    {!pausa && <span key={i} className="progreso absolute bottom-0 left-0 h-[3px] bg-[#13171c]" />}
-                  </>
-                )}
+      <div className="oscuro luz relative overflow-hidden px-6 py-14 sm:px-16 sm:py-20" style={{ borderRadius: 32 }} onMouseEnter={() => setPausa(true)} onMouseLeave={() => setPausa(false)}>
+        <div className="flex items-center justify-between gap-4">
+          <span className="lab">Lo que lo hace distinto</span>
+          <span className="lab">
+            {String(i + 1).padStart(2, "0")} / {String(RASGOS.length).padStart(2, "0")}
+          </span>
+        </div>
+        <div key={x.id} className="frase-in mt-10 min-h-[260px] sm:min-h-[300px]">
+          <span className="text-[15px] text-white/50">{x.pregunta}</span>
+          <h3 className="display mt-3 max-w-4xl text-[52px] sm:text-[96px]">{x.t}</h3>
+          <p className="mt-6 max-w-xl text-[16px] text-white/70">{x.d}</p>
+        </div>
+        <div className="mt-8 flex flex-wrap items-center gap-2">
+          {RASGOS.map((r, k) => (
+            <button key={r.id} type="button" onClick={() => setI(k)} aria-label={r.corto} className="relative h-1.5 w-10 overflow-hidden rounded-full bg-white/15 sm:w-14">
+              {k < i && <span className="absolute inset-0 bg-white" />}
+              {k === i && <span key={`${i}-${pausa}`} className={`absolute inset-y-0 left-0 bg-white ${pausa ? "w-full opacity-60" : "llenar"}`} />}
+            </button>
+          ))}
+          <span className="sp flex-1" />
+          <div className="flex gap-2">
+            {[-1, 1].map((d) => (
+              <button key={d} type="button" onClick={() => setI((v) => (v + d + RASGOS.length) % RASGOS.length)} aria-label={d < 0 ? "Anterior" : "Siguiente"} className="grid size-11 place-items-center rounded-full border border-white/20 text-white transition hover:bg-white/10">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                  <path d={d < 0 ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6"} />
+                </svg>
               </button>
-            </li>
-          ))}
-        </ol>
-        <div className="relative lg:sticky lg:top-24" data-r="zoom">
-          <div className="oscuro relative overflow-hidden px-6 pt-8 sm:px-12 sm:pt-12" style={{ borderRadius: 28 }}>
-            <div className="flex items-end justify-between gap-4">
-              <div>
-                <span className="cifra block text-[56px] sm:text-[72px]">{p.cifra}</span>
-                <span className="lab">{p.cifraLab}</span>
-              </div>
-            </div>
-            <div key={p.id} className="entra mx-auto mt-8 max-w-[340px]">
-              <div className="rounded-t-[30px] bg-white/10 p-2 pb-0">
-                <Pantalla p={p} alto={400} redonda={24} className="rounded-b-none" />
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>
-      <Extras />
     </div>
   );
 }
 
-/* B. Recorrido fijo: al bajar, el celular se queda y cambia de pantalla */
-export function DistintoRecorrido() {
-  const [i, setI] = useState(0);
-  const refs = useRef<(HTMLDivElement | null)[]>([]);
-  useEffect(() => {
-    const io = new IntersectionObserver(
-      (es) => es.forEach((e) => e.isIntersecting && setI(Number((e.target as HTMLElement).dataset.k))),
-      { rootMargin: "-45% 0px -45% 0px" },
-    );
-    refs.current.forEach((el) => el && io.observe(el));
-    return () => io.disconnect();
-  }, []);
-  return (
-    <div className="e-wrap">
-      <Encabezado titulo="Más que una agenda." gris="Así se ve cada respuesta." />
-      <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <div>
-          {PUNTOS.map((p, k) => (
-            <div
-              key={p.id}
-              data-k={k}
-              ref={(el) => {
-                refs.current[k] = el;
-              }}
-              className={`flex min-h-[46vh] flex-col justify-center border-l-2 py-10 pl-6 transition-all duration-500 sm:pl-10 ${k === i ? "border-[#13171c] opacity-100" : "border-black/10 opacity-35"}`}
-            >
-              <span className="lab">
-                {String(k + 1).padStart(2, "0")} · {p.pregunta}
-              </span>
-              <b className="display mt-3 block text-[36px] sm:text-[48px]">{p.t}</b>
-              <p className="muted mt-3 max-w-lg text-[16px]">{p.d}</p>
-              <div className="mx-auto mt-6 w-[260px] lg:hidden">
-                <Cel p={p} alto={420} />
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="hidden lg:block">
-          <div className="sticky top-24">
-            <div className="relative">
-              {PUNTOS.map((p, k) => (
-                <div key={p.id} className={`transition-all duration-700 ${k === 0 ? "" : "absolute inset-0"} ${k === i ? "scale-100 opacity-100" : "pointer-events-none scale-95 opacity-0"}`}>
-                  <Cel p={p} alto={620} />
-                </div>
-              ))}
-            </div>
-            <div className="mt-4 flex justify-center gap-1.5">
-              {PUNTOS.map((p, k) => (
-                <span key={p.id} className={`h-1.5 rounded-full transition-all ${k === i ? "w-6 bg-[#13171c]" : "w-1.5 bg-black/15"}`} />
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-      <Extras />
-    </div>
-  );
-}
-
-/* C. Antes y con Gestaly: un interruptor cambia todas las tarjetas */
+/* C. Antes y ahora, en texto */
 export function DistintoAntes() {
-  const [con, setCon] = useState(true);
+  const [ahora, setAhora] = useState(true);
   return (
     <div className="e-wrap">
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-        <Encabezado titulo="Deja la libreta." gris="Mira la diferencia." />
+        <Titulo a="Deja la libreta." b="Mira la diferencia." />
         <div className="nav glass claro self-start md:self-auto" data-r>
           {[
-            [false, "Con libreta"],
+            [false, "Antes"],
             [true, "Con Gestaly"],
           ].map(([c, t]) => (
-            <button key={t as string} type="button" aria-pressed={con === c} onClick={() => setCon(c as boolean)}>
+            <button key={t as string} type="button" aria-pressed={ahora === c} onClick={() => setAhora(c as boolean)}>
               {t as string}
             </button>
           ))}
         </div>
       </div>
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {PUNTOS.slice(0, 6).map((p, k) => (
-          <div key={p.id} className="glass luz foco group relative flex h-[440px] flex-col overflow-hidden p-0" data-r style={{ ["--d" as string]: `${(k % 3) * 90}ms` }}>
-            <div className="p-6 pb-4">
-              <span className="lab">{p.pregunta}</span>
-              <b className="mt-2 block text-[19px] leading-tight">{con ? p.t : "Hoy, sin sistema"}</b>
-            </div>
-            <div className="relative flex-1">
-              <div className={`absolute inset-0 px-6 transition-all duration-700 ${con ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"}`}>
-                <div className="h-full overflow-hidden rounded-t-[22px] border border-b-0 border-black/[0.06]" style={{ boxShadow: "var(--e-pop)" }}>
-                  <Pantalla p={p} alto={600} redonda={0} />
-                </div>
-              </div>
-              <div
-                className={`absolute inset-x-6 bottom-6 top-0 rounded-[18px] p-5 transition-all duration-700 ${con ? "-translate-y-6 opacity-0" : "translate-y-0 opacity-100"}`}
-                style={{
-                  background: "repeating-linear-gradient(#fbf8ef 0 27px, #d9e2ea 27px 28px)",
-                  boxShadow: "inset 3px 0 0 #e4a6a6, 0 12px 30px -18px rgba(0,0,0,.35)",
-                }}
-              >
-                <p className="text-[20px] leading-[28px] text-[#3c4650]" style={{ fontFamily: "'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive" }}>
-                  {p.antes}
-                </p>
+      <div className="glass mt-8 divide-y divide-black/[0.06] overflow-hidden p-0">
+        {RASGOS.slice(0, 6).map((x, i) => (
+          <div key={x.id} className="grid gap-2 px-6 py-6 sm:grid-cols-[220px_minmax(0,1fr)] sm:items-center sm:gap-8 sm:px-8" data-r style={{ ["--d" as string]: `${i * 60}ms` }}>
+            <span className="lab">{x.pregunta}</span>
+            <div className="relative min-h-[64px]">
+              <p className={`absolute inset-0 text-[20px] leading-snug text-[#8a949e] line-through decoration-[#c95c5c]/60 decoration-2 transition-all duration-500 sm:text-[24px] ${ahora ? "translate-y-2 opacity-0" : "opacity-100"}`}>{x.antes}</p>
+              <div className={`transition-all duration-500 ${ahora ? "opacity-100" : "-translate-y-2 opacity-0"}`}>
+                <b className="block text-[20px] leading-snug sm:text-[24px]">{x.t}</b>
+                <span className="muted text-[14.5px]">{x.d}</span>
               </div>
             </div>
           </div>
         ))}
       </div>
-      <Extras />
     </div>
   );
 }
 
-/* D. Carrusel horizontal de pantallas grandes */
+/* D. Números que cuentan */
+function Cuenta({ hasta, prefijo = "", sufijo = "" }: { hasta: number; prefijo?: string; sufijo?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [v, setV] = useState(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now();
+      const paso = (t: number) => {
+        const k = Math.min((t - t0) / 1400, 1);
+        setV(Math.round(hasta * (1 - (1 - k) ** 3)));
+        if (k < 1) requestAnimationFrame(paso);
+      };
+      requestAnimationFrame(paso);
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [hasta]);
+  return (
+    <span ref={ref}>
+      {prefijo}
+      {v}
+      {sufijo}
+    </span>
+  );
+}
+
+export function DistintoNumeros() {
+  const nums = [
+    { n: 0, pre: "$", t: "de comisión por cita o por cliente nuevo", d: "Tus clientes son tuyos." },
+    { n: 5, t: "formas de pagarle a tu equipo", d: "Porcentaje, monto, sueldo, sueldo más porcentaje o renta de silla." },
+    { n: 4, t: "formas de cobrar", d: "Efectivo, transferencia, tarjeta o QR, con propina y pago dividido." },
+    { n: 7, t: "puestos listos", d: "Titular, Administrador, Encargada, Barbero, Contador, Recepcionista y Soporte, o los tuyos." },
+  ];
+  return (
+    <div className="e-wrap">
+      <Titulo a="Más que una agenda." b="En números." />
+      <div className="mt-10 grid gap-px overflow-hidden rounded-[24px] bg-black/[0.07] sm:grid-cols-2">
+        {nums.map((x, i) => (
+          <div key={x.t} className="bg-[#eef2f5] p-7 sm:p-10" data-r style={{ ["--d" as string]: `${i * 80}ms` }}>
+            <span className="cifra block text-[96px] sm:text-[140px]">
+              <Cuenta hasta={x.n} prefijo={x.pre} />
+            </span>
+            <b className="mt-2 block text-[19px]">{x.t}</b>
+            <p className="muted mt-1 max-w-sm text-[14.5px]">{x.d}</p>
+          </div>
+        ))}
+      </div>
+      <div className="mt-6 flex flex-wrap gap-2" data-r>
+        {EXTRAS.map((t) => (
+          <span key={t} className="glass rounded-full px-4 py-2 text-[13.5px] font-semibold">
+            {t}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* E. Índice editorial: filas grandes que se abren */
+export function DistintoIndice() {
+  const [abierto, setAbierto] = useState<string | null>(RASGOS[0].id);
+  return (
+    <div className="e-wrap grid gap-10 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]">
+      <div className="lg:sticky lg:top-24 lg:self-start">
+        <Titulo a="Más que una agenda." b="Ocho razones." />
+        <p className="muted mt-5 max-w-sm text-[16px]" data-r>
+          Lo que una agenda no te dice: cuánto te queda, a quién le debes y si la caja cuadra.
+        </p>
+      </div>
+      <ol className="border-t border-black/10">
+        {RASGOS.map((x, k) => {
+          const on = abierto === x.id;
+          return (
+            <li key={x.id} className="border-b border-black/10">
+              <button type="button" onClick={() => setAbierto(on ? null : x.id)} onMouseEnter={() => setAbierto(x.id)} className="group flex w-full items-baseline gap-5 py-5 text-left">
+                <span className="lab w-8 shrink-0">{String(k + 1).padStart(2, "0")}</span>
+                <span className={`display flex-1 text-[30px] transition-colors sm:text-[44px] ${on ? "text-[#13171c]" : "text-[#13171c]/30 group-hover:text-[#13171c]/60"}`}>{x.corto}</span>
+                <span className={`text-[22px] transition-transform duration-300 ${on ? "rotate-45" : ""}`}>+</span>
+              </button>
+              <div className={`grid transition-all duration-500 ${on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+                <div className="overflow-hidden">
+                  <div className="pb-6 pl-[52px]">
+                    <b className="block text-[18px]">{x.t}</b>
+                    <p className="muted mt-1 max-w-lg text-[15px]">{x.d}</p>
+                  </div>
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+}
+
+/* F. Conversación: preguntas que contesta la app */
+export function DistintoChat() {
+  const pares = RASGOS.slice(0, 5);
+  const ref = useRef<HTMLDivElement>(null);
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let t: ReturnType<typeof setInterval> | undefined;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting || t) return;
+      t = setInterval(() => setN((v) => (v >= pares.length * 2 ? v : v + 1)), 900);
+    }, { threshold: 0.3 });
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      if (t) clearInterval(t);
+    };
+  }, [pares.length]);
+  return (
+    <div className="e-wrap grid items-start gap-10 lg:grid-cols-2">
+      <div className="lg:sticky lg:top-24">
+        <Titulo a="Pregúntale" b="a tu negocio." />
+        <p className="muted mt-5 max-w-md text-[16px]" data-r>
+          Las preguntas que te haces cada semana ya tienen respuesta, sin hacer cuentas.
+        </p>
+        <button type="button" onClick={() => setN(0)} className="glass mt-6 rounded-full px-4 py-2 text-[13.5px] font-semibold" data-r>
+          Ver de nuevo
+        </button>
+      </div>
+      <div ref={ref} className="glass grid gap-3 p-5 sm:p-7" style={{ borderRadius: 28 }}>
+        {pares.flatMap((x, k) => [
+          <div key={`${x.id}-p`} className={`chat-b max-w-[80%] justify-self-end rounded-[20px] rounded-br-md bg-[#13171c] px-4 py-3 text-[15px] text-white ${n > k * 2 ? "on" : ""}`}>
+            {x.pregunta}
+          </div>,
+          <div key={`${x.id}-r`} className={`chat-b max-w-[88%] rounded-[20px] rounded-bl-md bg-white px-4 py-3 text-[15px] shadow-sm ${n > k * 2 + 1 ? "on" : ""}`}>
+            <b className="block">{x.t}</b>
+            <span className="muted text-[14px]">{x.d}</span>
+          </div>,
+        ])}
+        {n < pares.length * 2 && (
+          <div className="flex gap-1 px-2 py-1">
+            {[0, 1, 2].map((k) => (
+              <span key={k} className="escribe size-2 rounded-full bg-[#7d8893]" style={{ animationDelay: `${k * 150}ms` }} />
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* G. Encabezado con palabra que cambia */
+export function DistintoRotativo() {
+  const palabras = ["cuánto te quedó.", "a quién le debes.", "si la caja cuadra.", "quién te dejó plantado.", "qué día está flojo.", "qué opinan de ti."];
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setI((x) => (x + 1) % palabras.length), 2200);
+    return () => clearInterval(t);
+  }, [palabras.length]);
+  return (
+    <div className="e-wrap">
+      <span className="lab" data-r>
+        Lo que lo hace distinto
+      </span>
+      <h2 className="display mt-4 text-[48px] sm:text-[88px]" data-r>
+        Una agenda te dice quién viene.
+        <br />
+        <span className="text-[#6b7b8c]">Gestaly te dice </span>
+        <span className="rota relative inline-block align-bottom">
+          <span key={i} className="rota-in inline-block">
+            {palabras[i]}
+          </span>
+        </span>
+      </h2>
+      <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {RASGOS.slice(0, 8).map((x, k) => (
+          <div key={x.id} className="glass luz tilt foco p-5" data-r style={{ ["--d" as string]: `${(k % 4) * 70}ms` }}>
+            <span className="lab">{x.corto}</span>
+            <p className="mt-3 text-[15px] font-semibold leading-snug">{x.t}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* H. Bento solo con tipografía */
+export function DistintoBento() {
+  const r = Object.fromEntries(RASGOS.map((x) => [x.id, x]));
+  const Tile = ({ id, className = "", oscuro, grande }: { id: string; className?: string; oscuro?: boolean; grande?: boolean }) => (
+    <div className={`${oscuro ? "oscuro" : "glass"} luz flex flex-col justify-between p-7 ${className}`} data-r>
+      <span className="lab">{r[id].corto}</span>
+      <div className="mt-10">
+        <b className={`display block ${grande ? "text-[48px] sm:text-[72px]" : "text-[32px] sm:text-[40px]"}`}>{r[id].t}</b>
+        <p className={`mt-3 max-w-md text-[14.5px] ${oscuro ? "text-white/70" : "muted"}`}>{r[id].d}</p>
+      </div>
+    </div>
+  );
+  return (
+    <div className="e-wrap">
+      <Titulo a="Más que una agenda." b="Tu negocio con números." />
+      <div className="mt-10 grid gap-4 md:grid-cols-6">
+        <Tile id="ganancia" grande oscuro className="md:col-span-4 md:row-span-2" />
+        <Tile id="corte" className="md:col-span-2" />
+        <Tile id="comisiones" className="md:col-span-2" />
+        <Tile id="linea" className="md:col-span-3" />
+        <Tile id="meta" className="md:col-span-3" />
+        <Tile id="resenas" className="md:col-span-2" />
+        <Tile id="ideas" className="md:col-span-2" />
+        <Tile id="historial" className="md:col-span-2" />
+      </div>
+    </div>
+  );
+}
+
+/* I. Tarjetas que se voltean: problema al frente, respuesta atrás */
+export function DistintoVoltear() {
+  const [vueltas, setVueltas] = useState<Set<string>>(new Set());
+  const voltear = (id: string) =>
+    setVueltas((s) => {
+      const n = new Set(s);
+      if (n.has(id)) n.delete(id);
+      else n.add(id);
+      return n;
+    });
+  return (
+    <div className="e-wrap">
+      <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <Titulo a="¿Te suena?" b="Toca cada una." />
+        <p className="muted max-w-xs text-[14.5px]" data-r>
+          Al frente, lo de todos los días. Atrás, cómo se resuelve.
+        </p>
+      </div>
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {RASGOS.map((x, k) => {
+          const v = vueltas.has(x.id);
+          return (
+            <button key={x.id} type="button" onClick={() => voltear(x.id)} aria-pressed={v} className="voltea h-[260px] text-left" data-r style={{ ["--d" as string]: `${(k % 4) * 70}ms` }}>
+              <span className={`voltea-in ${v ? "on" : ""}`}>
+                <span className="voltea-c glass flex flex-col justify-between p-6">
+                  <span className="lab">{x.pregunta}</span>
+                  <span className="text-[21px] font-semibold leading-snug text-[#3c4650]">“{x.antes}”</span>
+                  <span className="faint text-[12.5px]">Toca o pasa el cursor</span>
+                </span>
+                <span className="voltea-c voltea-atras oscuro flex flex-col justify-between p-6">
+                  <span className="lab">{x.corto}</span>
+                  <span>
+                    <b className="display block text-[30px]">{x.t}</b>
+                    <span className="mt-2 block text-[13.5px] text-white/70">{x.d}</span>
+                  </span>
+                </span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/* J. Texto que se ilumina al bajar */
+export function DistintoIlumina() {
+  const texto =
+    "Una agenda te dice quién viene. Gestaly además te dice cuánto te quedó después de pagar a todos, cuánto le toca a cada quien, si la caja cuadra, quién pagó por adelantado y qué opinan de cada persona de tu equipo.";
+  const palabras = texto.split(" ");
+  const ref = useRef<HTMLDivElement>(null);
+  const [p, setP] = useState(0);
+  useEffect(() => {
+    const f = () => {
+      const el = ref.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      setP(Math.min(Math.max((vh * 0.85 - r.top) / (r.height + vh * 0.35), 0), 1));
+    };
+    f();
+    window.addEventListener("scroll", f, { passive: true });
+    return () => window.removeEventListener("scroll", f);
+  }, []);
+  const hasta = Math.round(p * palabras.length);
+  return (
+    <div className="e-wrap">
+      <span className="lab">Lo que lo hace distinto</span>
+      <div ref={ref} className="mt-6">
+        <p className="max-w-5xl text-[34px] font-semibold leading-[1.18] tracking-[-0.02em] sm:text-[56px]">
+          {palabras.map((w, k) => (
+            <span key={k} className="transition-colors duration-300" style={{ color: k < hasta ? "#13171c" : "rgba(19,23,28,.16)" }}>
+              {w}{" "}
+            </span>
+          ))}
+        </p>
+      </div>
+      <div className="mt-14 flex flex-wrap gap-2">
+        {RASGOS.map((x) => (
+          <span key={x.id} className="glass rounded-full px-4 py-2 text-[13.5px] font-semibold">
+            {x.corto}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* K. Carrusel horizontal de tarjetas de texto, arrastrable */
 export function DistintoCarrusel() {
   const ref = useRef<HTMLDivElement>(null);
-  const mover = (dir: number) => ref.current?.scrollBy({ left: dir * (ref.current.clientWidth * 0.8), behavior: "smooth" });
+  const mover = (dir: number) => ref.current?.scrollBy({ left: dir * 340, behavior: "smooth" });
+  const pad = "max(18px, calc((100vw - 1160px) / 2 + 3vw))";
   return (
     <div>
       <div className="e-wrap flex items-end justify-between gap-6">
-        <Encabezado titulo="Más que una agenda." gris="Tu negocio con números." />
+        <Titulo a="Más que una agenda." b="Desliza." />
         <div className="hidden gap-2 md:flex" data-r>
           {[-1, 1].map((d) => (
             <button key={d} type="button" onClick={() => mover(d)} aria-label={d < 0 ? "Anterior" : "Siguiente"} className="glass grid size-12 place-items-center rounded-full">
@@ -328,85 +528,35 @@ export function DistintoCarrusel() {
           ))}
         </div>
       </div>
-      <div
-        ref={ref}
-        className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-6"
-        style={{ scrollbarWidth: "none", paddingInline: "max(18px, calc((100vw - 1160px) / 2 + 3vw))", scrollPaddingInline: "max(18px, calc((100vw - 1160px) / 2 + 3vw))" }}
-      >
-        {PUNTOS.map((p, k) => (
-          <div key={p.id} className="oscuro luz group relative flex w-[300px] shrink-0 snap-start flex-col overflow-hidden sm:w-[380px]" style={{ borderRadius: 28 }}>
-            <div className="p-7">
-              <span className="lab">
-                {String(k + 1).padStart(2, "0")} / {String(PUNTOS.length).padStart(2, "0")}
-              </span>
-              <b className="display mt-3 block text-[34px]">{p.t}</b>
-              <p className="mt-3 text-[14.5px] text-white/70">{p.d}</p>
+      <div ref={ref} className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-6" style={{ scrollbarWidth: "none", paddingInline: pad, scrollPaddingInline: pad }}>
+        {RASGOS.map((x, k) => (
+          <div key={x.id} className={`${k % 3 === 0 ? "oscuro" : "glass"} luz flex h-[360px] w-[290px] shrink-0 snap-start flex-col justify-between p-7 sm:w-[320px]`} style={{ borderRadius: 26 }}>
+            <div className="flex items-center justify-between">
+              <span className="lab">{String(k + 1).padStart(2, "0")}</span>
+              <span className="lab">{x.corto}</span>
             </div>
-            <div className="mt-auto px-7">
-              <div className="rounded-t-[26px] bg-white/10 p-2 pb-0 transition-transform duration-700 group-hover:-translate-y-3">
-                <Pantalla p={p} alto={330} redonda={20} className="rounded-b-none" />
-              </div>
+            <div>
+              <span className={`text-[14px] ${k % 3 === 0 ? "text-white/50" : "faint"}`}>{x.pregunta}</span>
+              <b className="display mt-2 block text-[38px]">{x.t}</b>
+              <p className={`mt-3 text-[14px] ${k % 3 === 0 ? "text-white/70" : "muted"}`}>{x.d}</p>
             </div>
           </div>
         ))}
-      </div>
-      <div className="e-wrap">
-        <Extras oscuro={false} />
-      </div>
-    </div>
-  );
-}
-
-/* E. Números grandes y filas alternadas */
-export function DistintoNumeros() {
-  const filas = PUNTOS.slice(0, 5);
-  return (
-    <div className="e-wrap">
-      <div className="oscuro luz relative overflow-hidden px-6 py-12 sm:px-12 sm:py-16" style={{ borderRadius: 32 }} data-r="zoom">
-        <Encabezado claro titulo="Más que una agenda." gris="Tu negocio con números." />
-        <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
-          {[
-            ["$0", "comisión por cita o por pago"],
-            ["3", "pasos para cerrar la caja"],
-            ["∞", "personas al mismo precio"],
-            ["4.9", "estrellas que se piden solas"],
-          ].map(([c, t]) => (
-            <div key={t} className="border-t border-white/15 pt-4">
-              <span className="cifra block text-[64px] sm:text-[88px]">{c}</span>
-              <span className="text-[14px] text-white/65">{t}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="mt-16 grid gap-16 sm:gap-24">
-        {filas.map((p, k) => (
-          <div key={p.id} className={`grid items-center gap-8 md:grid-cols-2 ${k % 2 ? "md:[&>*:first-child]:order-2" : ""}`}>
-            <div data-r={k % 2 ? "der" : "izq"}>
-              <span className="lab">{p.pregunta}</span>
-              <b className="display mt-3 block text-[40px] sm:text-[52px]">{p.t}</b>
-              <p className="muted mt-4 max-w-md text-[16px]">{p.d}</p>
-              <p className="faint mt-5 max-w-md border-l-2 border-black/10 pl-4 text-[14px] line-through decoration-black/25">{p.antes}</p>
-            </div>
-            <div className="relative" data-r="zoom">
-              <div className="absolute inset-x-[8%] inset-y-[10%] rounded-full bg-white/70 blur-3xl" />
-              <div className="relative mx-auto w-[min(330px,80vw)] tilt">
-                <Cel p={p} alto={460} />
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-      <div className="mt-16">
-        <Extras />
       </div>
     </div>
   );
 }
 
 export const OPCIONES_DISTINTO = [
-  { id: "a", t: "Opción A. Las preguntas que te haces (pestañas que avanzan solas)", C: DistintoPreguntas },
-  { id: "b", t: "Opción B. Recorrido: el celular se queda fijo y cambia al bajar", C: DistintoRecorrido },
-  { id: "c", t: "Opción C. Con libreta contra con Gestaly (interruptor)", C: DistintoAntes },
-  { id: "d", t: "Opción D. Carrusel de tarjetas oscuras", C: DistintoCarrusel },
-  { id: "e", t: "Opción E. Números grandes y filas alternadas", C: DistintoNumeros },
+  { id: "a", t: "A. Marquesinas que corren", C: DistintoMarquesina },
+  { id: "b", t: "B. Una frase grande a la vez (carrusel)", C: DistintoFrase },
+  { id: "c", t: "C. Antes y con Gestaly (interruptor)", C: DistintoAntes },
+  { id: "d", t: "D. Números que cuentan", C: DistintoNumeros },
+  { id: "e", t: "E. Índice que se abre", C: DistintoIndice },
+  { id: "f", t: "F. Conversación con tu negocio", C: DistintoChat },
+  { id: "g", t: "G. Palabra que cambia", C: DistintoRotativo },
+  { id: "h", t: "H. Bento de texto", C: DistintoBento },
+  { id: "i", t: "I. Tarjetas que se voltean", C: DistintoVoltear },
+  { id: "j", t: "J. Texto que se ilumina al bajar", C: DistintoIlumina },
+  { id: "k", t: "K. Carrusel de tarjetas de texto", C: DistintoCarrusel },
 ];

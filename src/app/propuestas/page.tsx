@@ -59,8 +59,8 @@ const items = [
   ],
   [
     "distinto",
-    "Lo que lo hace distinto: 5 opciones",
-    "Preguntas que avanzan solas, recorrido con celular fijo, libreta contra Gestaly, carrusel o números grandes.",
+    "Lo que lo hace distinto: 11 opciones sin imágenes",
+    "Marquesinas, frase gigante, antes y después, números, índice, chat, palabra que cambia, bento, tarjetas que se voltean, texto que se ilumina y carrusel.",
   ],
   [
     "anterior",
