@@ -35,10 +35,10 @@ export function VisualAbanico() {
 
 /* B. Una ventana grande con pestañas que cambian solas */
 const PESTANAS = [
-  { t: "Inicio", src: "/app/d-inicio.webp" },
-  { t: "Agenda", src: "/app/d-agenda.webp" },
-  { t: "Cobro", src: "/app/d-cobro.webp" },
-  { t: "Reportes", src: "/app/d-analitica.webp" },
+  { t: "Inicio", src: "/app/d-inicio.webp", m: "/app/m-inicio.webp" },
+  { t: "Agenda", src: "/app/d-agenda.webp", m: "/app/m-agenda.webp" },
+  { t: "Cobro", src: "/app/d-cobro.webp", m: "/app/m-cobro.webp" },
+  { t: "Reportes", src: "/app/d-analitica.webp", m: "/app/m-analitica.webp" },
 ];
 
 export function VisualVentana() {
@@ -64,17 +64,19 @@ export function VisualVentana() {
           ))}
           <span className="faint ml-auto hidden pr-2 text-[11px] sm:block">gestally.com</span>
         </div>
-        <div className="pantalla relative h-[300px] overflow-hidden rounded-[12px] sm:h-[440px]">
+        <div className="pantalla relative h-[420px] overflow-hidden rounded-[12px] sm:h-[440px]">
           {PESTANAS.map((p, k) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              key={p.src}
-              src={p.src}
-              alt={k === i ? `${p.t}, pantalla real` : ""}
-              width={1600}
-              height={1600}
-              className={`cel-img absolute inset-0 block h-full w-full object-cover object-top ${k === i ? "ver" : ""}`}
-            />
+            <picture key={p.src}>
+              <source media="(max-width: 639px)" srcSet={p.m} />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={p.src}
+                alt={k === i ? `${p.t}, pantalla real` : ""}
+                width={1600}
+                height={1600}
+                className={`cel-img absolute inset-0 block h-full w-full object-cover object-top ${k === i ? "ver" : ""}`}
+              />
+            </picture>
           ))}
         </div>
       </div>
