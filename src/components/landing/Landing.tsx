@@ -67,15 +67,31 @@ const PARA: { t: string; d: string; puntos: string[]; icono: string }[] = [
   },
 ];
 
-type Vista = { id: string; nombre: string; titulo: string; puntos: string[]; d?: [string, number]; m: string[] };
+type Vista = { id: string; nombre: string; titulo: string; puntos: string[]; d?: [string, number]; m: string[]; nota?: string };
 
 const VISTAS: Vista[] = [
   {
     id: "reservas",
     nombre: "Reservas",
     titulo: "Tu página para que reserven solos.",
-    puntos: ["Con tu enlace, sin que el cliente cree cuenta", "Elige servicio, persona, día y hora", "Paga en línea o por transferencia, si tú quieres"],
-    m: ["/app/m-reserva1.webp", "/app/m-reserva2.webp", "/app/m-reserva3.webp", "/app/m-reserva4.webp"],
+    puntos: [
+      "Con tu logo, tu color y tu enlace, sin que el cliente cree cuenta",
+      "Elige servicio, persona, día y hora",
+      "Paga el anticipo con tarjeta, transferencia o QR",
+      "Conecta Stripe y recibe pagos en línea directo a tu banco",
+      "Tú decides qué pueden elegir, cuánto anticipo y hasta cuándo cancelan",
+    ],
+    d: ["/app/d-reservas.webp", 1425],
+    m: [
+      "/app/m-reserva1.webp",
+      "/app/m-reserva2.webp",
+      "/app/m-reserva3.webp",
+      "/app/m-reserva4.webp",
+      "/app/m-reserva5.webp",
+      "/app/m-reserva6.webp",
+      "/app/m-config-pagos.webp",
+    ],
+    nota: "En computadora ves cómo configuras tu página. Cambia a Celular para ver lo que ve tu cliente.",
   },
   {
     id: "inicio",
@@ -97,17 +113,17 @@ const VISTAS: Vista[] = [
     id: "cobro",
     nombre: "Cobro",
     titulo: "Servicios, quién atendió y cómo pagó.",
-    puntos: ["Efectivo, tarjeta o transferencia, con cambio", "Descuento, propina y pago dividido", "Cada venta con folio, ligada a la caja"],
-    d: ["/app/d-cobro.webp", 1364],
-    m: ["/app/m-cobro.webp"],
+    puntos: ["Efectivo, tarjeta, transferencia o QR", "Con QR el cliente paga desde su celular y se marca pagado solo", "Descuento, propina y pago dividido", "Cada venta con folio, ligada a la caja"],
+    d: ["/app/d-cobro-qr.webp", 1055],
+    m: ["/app/m-cobro.webp", "/app/m-cobro-qr.webp"],
   },
   {
     id: "movimientos",
     nombre: "Movimientos",
     titulo: "Cada venta, corte y gasto, con folio y hora.",
-    puntos: ["Lo que entró, lo que salió y la ganancia", "Los faltantes te piden decidir qué pasó", "Busca, filtra y descarga a Excel"],
+    puntos: ["Lo que entró, lo que salió y la ganancia", "Ventas, anticipos en línea, cobros con QR, gastos y depósitos de Stripe", "Los faltantes te piden decidir qué pasó", "Busca, filtra y descarga a Excel"],
     d: ["/app/d-movimientos.webp", 2575],
-    m: ["/app/m-movimientos.webp"],
+    m: ["/app/m-movimientos-lista.webp", "/app/m-movimientos.webp"],
   },
   {
     id: "analitica",
@@ -116,6 +132,14 @@ const VISTAS: Vista[] = [
     puntos: ["El mes contra el mes anterior", "Resultado después de pagos y gastos", "Ventas y rendimiento por persona"],
     d: ["/app/d-analitica.webp", 1649],
     m: ["/app/m-analitica.webp"],
+  },
+  {
+    id: "resenas",
+    nombre: "Reseñas",
+    titulo: "Reseñas reales que te traen clientes.",
+    puntos: ["Se piden solas por WhatsApp al terminar la cita", "Se publican en tu página con estrellas", "Calificación por persona y lo que más mencionan", "Responde desde la app"],
+    d: ["/app/d-resenas.webp", 1055],
+    m: ["/app/m-resena.webp", "/app/m-resenas.webp"],
   },
   {
     id: "equipo",
@@ -269,6 +293,7 @@ export default function Landing() {
                 ))}
               </ul>
               {soloCel && !cel && <p className="faint mt-5 text-xs">Tus clientes la abren en su celular.</p>}
+              {info.nota && !verCel && <p className="faint mt-5 text-xs">{info.nota}</p>}
               {!verCel && <p className="faint mt-5 text-xs">Desliza dentro de la pantalla para ver más.</p>}
             </div>
 

@@ -610,3 +610,16 @@
 @media (prefers-reduced-motion: reduce) {
   .espejo .sube, .espejo .baja, .espejo .carga, .espejo .trazo { animation: none; }
 }
+
+/* Barra de avance de las pestañas que cambian solas */
+.espejo .progreso {
+  animation: progreso 5.2s linear forwards;
+}
+@keyframes progreso {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}

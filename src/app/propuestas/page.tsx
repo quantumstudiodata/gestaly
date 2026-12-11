@@ -58,6 +58,11 @@ const items = [
     "Abanico de celulares, ventana con pestañas, del cliente a tu agenda o columnas en movimiento.",
   ],
   [
+    "distinto",
+    "Lo que lo hace distinto: 5 opciones",
+    "Preguntas que avanzan solas, recorrido con celular fijo, libreta contra Gestaly, carrusel o números grandes.",
+  ],
+  [
     "anterior",
     "Anterior",
     "La primera versión: recorrido con 4 pestañas, módulos, calculadora y precios.",
