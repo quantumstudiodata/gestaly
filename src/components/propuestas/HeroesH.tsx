@@ -1,9 +1,5 @@
-"use client";
+// Inicio de la landing: el texto a la izquierda y dos pantallas reales de la app (celular) a la derecha.
 
-// Tres opciones de inicio para la propuesta H, con el estilo Espejo de la app.
-// Las cifras son de ejemplo y lo dicen.
-
-import { useEffect, useState } from "react";
 import { site } from "@/lib/site";
 
 export const Flecha = () => (
@@ -23,52 +19,43 @@ export const Flecha = () => (
   </span>
 );
 
-function Botones({ centro = false }: { centro?: boolean }) {
+function Celular({
+  src,
+  alt,
+  className = "",
+  style,
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+  style?: React.CSSProperties;
+}) {
   return (
     <div
-      className={`mt-7 flex flex-wrap gap-3 ${centro ? "justify-center" : ""}`}
+      className={`glass p-2 ${className}`}
+      style={{
+        borderRadius: 40,
+        boxShadow: "var(--e-pop), var(--e-hi)",
+        ...style,
+      }}
     >
-      <a href={site.signupUrl} className="bt">
-        Empezar {site.trialDays} días gratis <Flecha />
-      </a>
-      <a href="#precios" className="bt sec solo">
-        Ver precios
-      </a>
+      <div className="pantalla overflow-hidden" style={{ borderRadius: 32 }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={src}
+          alt={alt}
+          width={390}
+          height={844}
+          className="block h-auto w-full"
+        />
+      </div>
     </div>
   );
 }
 
-function useCuenta(meta: number, ms = 1400) {
-  const [n, setN] = useState(0);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-      return setN(meta);
-    let raf = 0;
-    const t0 = performance.now();
-    const paso = (t: number) => {
-      const k = Math.min(1, (t - t0) / ms);
-      setN(Math.round(meta * (1 - Math.pow(1 - k, 3))));
-      if (k < 1) raf = requestAnimationFrame(paso);
-    };
-    raf = requestAnimationFrame(paso);
-    return () => cancelAnimationFrame(raf);
-  }, [meta, ms]);
-  return n;
-}
-
-const EQUIPO = [
-  { n: "Karla", v: 1240, s: 6, c: "#6b5a4a" },
-  { n: "Luz", v: 980, s: 5, c: "#4f4a63" },
-  { n: "Ana", v: 620, s: 3, c: "#4b6274" },
-];
-const peso = (n: number) => `$${n.toLocaleString("es-MX")}`;
-
-/* 1. Como la pantalla de Inicio: saludo a la izquierda y la tarjeta "Hoy llevan" a la derecha. */
 export function HeroInicio() {
-  const total = useCuenta(2840);
-  const pct = Math.round((total / 3500) * 100);
   return (
-    <div className="e-wrap grid items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+    <div className="e-wrap grid items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
       <div>
         <span className="lab">Gestaly para barberías y salones</span>
         <h1 className="mt-4 text-[2.6rem] font-semibold leading-[1.06] tracking-[-0.02em] sm:text-[3.6rem]">
@@ -78,87 +65,28 @@ export function HeroInicio() {
         <p className="muted mt-5 max-w-md text-[17px]">
           Mira abajo la app real, pantalla por pantalla.
         </p>
-        <Botones />
+        <div className="mt-7 flex flex-wrap gap-3">
+          <a href={site.signupUrl} className="bt">
+            Empezar {site.trialDays} días gratis <Flecha />
+          </a>
+          <a href="#precios" className="bt sec solo">
+            Ver precios
+          </a>
+        </div>
       </div>
 
-      <div className="relative">
-        <div
-          className="glass p-6 sm:pb-12"
-          style={{ boxShadow: "var(--e-pop), var(--e-hi)" }}
-        >
-          <div className="flex items-start justify-between">
-            <span className="lab">Hoy llevan</span>
-            <span className="lab">Datos de ejemplo</span>
-          </div>
-          <div className="mt-2 flex items-end justify-between gap-4">
-            <p className="cifra text-[76px]">{peso(total)}</p>
-            <p className="muted pb-2 text-right text-sm">
-              <b className="text-[#13171c]">14</b> servicios
-              <br />
-              <b className="text-[#13171c]">$203</b> por cliente
-            </p>
-          </div>
-          <div className="mt-3 flex justify-between text-sm">
-            <span className="muted">Meta de hoy $3,500</span>
-            <b>{pct}%</b>
-          </div>
-          <div
-            className="mt-2 h-2 rounded-full"
-            style={{ background: "rgba(19,23,28,.08)" }}
-          >
-            <div
-              className="h-2 rounded-full"
-              style={{
-                width: `${pct}%`,
-                background: "linear-gradient(90deg,#4b6274,#2b3138)",
-              }}
-            />
-          </div>
-          <div className="linea mt-5 pt-4">
-            <span className="lab">Equipo hoy</span>
-            <ul className="mt-3 grid gap-3">
-              {EQUIPO.map((e) => (
-                <li key={e.n} className="flex items-center gap-3 text-[14.5px]">
-                  <span
-                    className="grid size-7 place-items-center rounded-full text-[11px] font-semibold text-white"
-                    style={{ background: e.c }}
-                  >
-                    {e.n[0]}
-                  </span>
-                  <span className="flex-1">{e.n}</span>
-                  <span className="text-right">
-                    <b>{peso(e.v)}</b>
-                    <span className="faint block text-[11px]">
-                      {e.s} servicios
-                    </span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-        <div
-          className="glass absolute -bottom-5 -left-4 hidden items-center gap-3 px-4 py-3 sm:flex"
-          style={{ borderRadius: 16 }}
-        >
-          <span className="grid size-8 place-items-center rounded-full bg-[#13171c] text-white">
-            <svg
-              viewBox="0 0 16 16"
-              width="14"
-              height="14"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-            >
-              <path d="M3 8.5 6.5 12 13 4.5" />
-            </svg>
-          </span>
-          <span className="text-sm">
-            <b>Corte de caja</b>
-            <span className="faint block text-xs">Cuadró exacto</span>
-          </span>
-        </div>
+      <div className="relative mx-auto h-[560px] w-full max-w-[460px] sm:h-[610px]">
+        <Celular
+          src="/app/m-agenda.webp"
+          alt="Agenda de la app en el celular"
+          className="absolute left-0 top-10 hidden w-[240px] sm:block"
+          style={{ transform: "rotate(-6deg)", opacity: 0.92 }}
+        />
+        <Celular
+          src="/app/m-cobro.webp"
+          alt="Cobro de la app en el celular"
+          className="absolute left-1/2 top-0 w-[250px] -translate-x-1/2 sm:left-auto sm:right-0 sm:w-[270px] sm:translate-x-0"
+        />
       </div>
     </div>
   );
