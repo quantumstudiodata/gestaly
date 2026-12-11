@@ -6,6 +6,7 @@ import { site } from "@/lib/site";
 import { Logotipo } from "../brand";
 import { Efectos } from "./Efectos";
 import { Flecha, Hero } from "./Hero";
+import { DistintoCarrusel } from "./Distinto";
 import { PreciosB } from "./Precios";
 
 const NAV = [
@@ -154,46 +155,6 @@ const VISTAS: Vista[] = [
   },
 ];
 
-type Rasgo = { t: string; d: string; img?: string; alt?: string };
-
-const CON_IMAGEN: Rasgo[] = [
-  { t: "Corte de caja en 3 pasos", d: "Te dice cuánto debe haber en la caja, repartes, cuentas y cierras. Si falta dinero, te pide decidir qué pasó. Sale con ticket y PDF.", img: "/app/f-corte.webp", alt: "Corte de caja, paso 1 de 3" },
-  { t: "Lo que de verdad te queda", d: "Tu ganancia del mes después de comisiones, sueldos y gastos, no solo lo vendido.", img: "/app/f-ganancia.webp", alt: "Ganancia del mes" },
-  { t: "Comisiones como tú pagas", d: "Porcentaje, monto por servicio, sueldo, sueldo más porcentaje o renta de silla. La libreta de la semana se llena sola.", img: "/app/f-libreta.webp", alt: "Libreta de comisiones de la semana" },
-  { t: "Meta del mes, en meta diaria", d: "Al abrir ves lo que llevan hoy y cuánto falta para la meta, más lo que necesita tu decisión.", img: "/app/f-meta.webp", alt: "Inicio con la meta del día" },
-  { t: "Ideas con tus propias ventas", d: "Detecta tus horarios flojos y te propone qué hacer para llenarlos.", img: "/app/f-ideas.webp", alt: "Sugerencias para vender más" },
-];
-
-const SIN_IMAGEN: Rasgo[] = [
-  { t: "Tu equipo crece, tu precio no", d: "Agrega a todas las personas que quieras al mismo precio." },
-  { t: "WhatsApp sin costo por mensaje", d: "Los avisos salen listos y los mandas desde tu número con un toque." },
-  { t: "Nada se borra", d: "Cada cambio queda en el historial con quién y por qué." },
-  { t: "Cero comisiones", d: "Ni por cita, ni por cliente nuevo. Tus clientes son tuyos." },
-];
-
-function TarjetaImagen({ x, i, ancha }: { x: Rasgo; i: number; ancha?: boolean }) {
-  return (
-    <div
-      className={`glass luz foco group flex flex-col overflow-hidden p-0 ${ancha ? "md:col-span-2 md:grid md:grid-cols-[1fr_1.05fr]" : ""}`}
-      data-r
-      style={{ ["--d" as string]: `${(i % 3) * 90}ms` }}
-    >
-      <div className={`p-6 ${ancha ? "md:self-center md:p-9" : ""}`}>
-        <b className={`block leading-tight ${ancha ? "text-[26px]" : "text-[19px]"}`}>{x.t}</b>
-        <p className="muted mt-2 text-[14.5px]">{x.d}</p>
-      </div>
-      <div className={`relative mt-auto px-6 ${ancha ? "md:pt-8" : ""}`}>
-        <div
-          className={`pantalla overflow-hidden rounded-t-[22px] border border-b-0 border-black/[0.06] transition-transform duration-700 group-hover:-translate-y-2 ${ancha ? "h-[320px] md:h-[380px]" : "h-[280px]"}`}
-          style={{ boxShadow: "var(--e-pop)", maskImage: "linear-gradient(#000 78%, transparent)", WebkitMaskImage: "linear-gradient(#000 78%, transparent)" }}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={x.img} alt={x.alt} width={780} height={1030} className="block h-auto w-full" loading="lazy" />
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export default function Landing() {
   const [v, setV] = useState("reservas");
@@ -333,29 +294,7 @@ export default function Landing() {
 
       {/* Lo que lo hace distinto */}
       <section className="pt-20 sm:pt-28">
-        <div className="e-wrap">
-          <div className="max-w-2xl" data-r>
-            <span className="lab">Lo que lo hace distinto</span>
-            <h2 className="display mt-3 text-[44px] sm:text-[60px]">
-              Más que una agenda. <span className="text-[#6b7b8c]">Tu negocio con números.</span>
-            </h2>
-          </div>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            <TarjetaImagen x={CON_IMAGEN[0]} i={0} ancha />
-            <TarjetaImagen x={CON_IMAGEN[1]} i={1} />
-            {CON_IMAGEN.slice(2).map((x, k) => (
-              <TarjetaImagen key={x.t} x={x} i={k} />
-            ))}
-          </div>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {SIN_IMAGEN.map((x, i) => (
-              <div key={x.t} className="oscuro luz tilt foco p-6" data-r style={{ ["--d" as string]: `${i * 80}ms` }}>
-                <b className="block text-[17px]">{x.t}</b>
-                <p className="mt-2 text-[14px] text-white/70">{x.d}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+        <DistintoCarrusel titulo />
       </section>
 
       {/* Precios */}

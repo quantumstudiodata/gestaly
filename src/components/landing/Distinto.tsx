@@ -510,15 +510,35 @@ export function DistintoIlumina() {
 }
 
 /* K. Carrusel horizontal de tarjetas de texto, arrastrable */
-export function DistintoCarrusel() {
+const CORTOS: [string, string][] = [
+  ["La caja cuadra sola.", "Te dice cuánto debe haber y cierras con ticket."],
+  ["Sabes cuánto te queda.", "Después de comisiones, sueldos y gastos."],
+  ["Comisiones sin libreta.", "Cada quien cobra lo justo, como tú pagas."],
+  ["Te pagan antes de llegar.", "Anticipos y cobro con QR, con tu cuenta de Stripe."],
+  ["Tu meta, día por día.", "Cuánto debe vender cada quien hoy."],
+  ["Reseñas por persona.", "Sabes qué opinan de cada quien."],
+  ["Llena tus horas flojas.", "Ideas sacadas de tus propias ventas."],
+  ["Nada se borra.", "Cada cambio queda con nombre y hora."],
+];
+
+export function DistintoCarrusel({ titulo }: { titulo?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
-  const mover = (dir: number) => ref.current?.scrollBy({ left: dir * 340, behavior: "smooth" });
+  const mover = (dir: number) => ref.current?.scrollBy({ left: dir * 300, behavior: "smooth" });
   const pad = "max(18px, calc((100vw - 1160px) / 2 + 3vw))";
   return (
     <div>
       <div className="e-wrap flex items-end justify-between gap-6">
-        <Titulo a="Más que una agenda." b="Desliza." />
-        <div className="hidden gap-2 md:flex" data-r>
+        {titulo ? (
+          <div className="max-w-2xl" data-r>
+            <span className="lab">Lo que lo hace distinto</span>
+            <h2 className="display mt-3 text-[44px] sm:text-[60px]">
+              Más que una agenda. <span className="text-[#6b7b8c]">Tu negocio con números.</span>
+            </h2>
+          </div>
+        ) : (
+          <Titulo a="Más que una agenda." b="Tu negocio con números." />
+        )}
+        <div className="hidden shrink-0 gap-2 md:flex" data-r>
           {[-1, 1].map((d) => (
             <button key={d} type="button" onClick={() => mover(d)} aria-label={d < 0 ? "Anterior" : "Siguiente"} className="glass grid size-12 place-items-center rounded-full">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -529,19 +549,18 @@ export function DistintoCarrusel() {
         </div>
       </div>
       <div ref={ref} className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-6" style={{ scrollbarWidth: "none", paddingInline: pad, scrollPaddingInline: pad }}>
-        {RASGOS.map((x, k) => (
-          <div key={x.id} className={`${k % 3 === 0 ? "oscuro" : "glass"} luz flex h-[360px] w-[290px] shrink-0 snap-start flex-col justify-between p-7 sm:w-[320px]`} style={{ borderRadius: 26 }}>
-            <div className="flex items-center justify-between">
-              <span className="lab">{String(k + 1).padStart(2, "0")}</span>
-              <span className="lab">{x.corto}</span>
+        {CORTOS.map(([t, d], k) => {
+          const os = k % 3 === 0;
+          return (
+            <div key={t} className={`${os ? "oscuro" : "glass"} luz flex h-[250px] w-[260px] shrink-0 snap-start flex-col justify-between p-7 sm:w-[280px]`} style={{ borderRadius: 26 }}>
+              <span className={`cifra text-[15px] ${os ? "text-white/40" : "faint"}`}>{String(k + 1).padStart(2, "0")}</span>
+              <div>
+                <b className="block text-[27px] font-semibold leading-[1.08] tracking-[-0.02em]">{t}</b>
+                <p className={`mt-3 text-[15px] leading-snug ${os ? "text-white/65" : "muted"}`}>{d}</p>
+              </div>
             </div>
-            <div>
-              <span className={`text-[14px] ${k % 3 === 0 ? "text-white/50" : "faint"}`}>{x.pregunta}</span>
-              <b className="display mt-2 block text-[38px]">{x.t}</b>
-              <p className={`mt-3 text-[14px] ${k % 3 === 0 ? "text-white/70" : "muted"}`}>{x.d}</p>
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
