@@ -44,8 +44,13 @@ const items = [
   ],
   [
     "h",
-    "H. Pantallas reales (la principal)",
-    "Corta, con el estilo de la app y sus pantallas reales en computadora y celular.",
+    "H. Pantallas reales",
+    "Corta, con el estilo de la app y sus pantallas reales en computadora y celular. Base de la página actual.",
+  ],
+  [
+    "precios",
+    "Precios: 3 diseños",
+    "Interruptor, dos tarjetas o deslizador de personas, más el comparador contra otras marcas.",
   ],
   [
     "anterior",

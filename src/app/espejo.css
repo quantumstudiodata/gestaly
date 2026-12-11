@@ -250,3 +250,351 @@
     grid-template-columns: auto 1fr auto;
   }
 }
+
+/* ===== Movimiento y respuesta al cursor o al dedo ===== */
+
+/* Barra superior: al bajar se pone blanca para no encimarse con lo de abajo */
+.espejo .barra {
+  padding: 10px 0;
+  transition:
+    background 0.35s,
+    box-shadow 0.35s,
+    padding 0.35s;
+}
+.espejo .barra.llena {
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow:
+    0 1px 0 rgba(30, 45, 60, 0.08),
+    0 12px 30px -22px rgba(20, 35, 50, 0.45);
+  padding: 7px 0;
+}
+.espejo .barra.llena .nav.glass {
+  background: rgba(228, 233, 238, 0.7);
+  box-shadow: none;
+}
+
+/* Entrada al aparecer en pantalla */
+.js .espejo [data-r] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.8s;
+  transition-delay: var(--d, 0ms);
+}
+.js .espejo [data-r="izq"] {
+  transform: translateX(-34px);
+}
+.js .espejo [data-r="der"] {
+  transform: translateX(34px);
+}
+.js .espejo [data-r="zoom"] {
+  transform: scale(0.92) translateY(18px);
+}
+.js .espejo [data-r="blur"] {
+  filter: blur(10px);
+  transform: translateY(12px);
+}
+.js .espejo [data-r].in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Palabras del título, una por una */
+.espejo .palabra {
+  display: inline-block;
+  white-space: pre;
+}
+
+/* Brillo que sigue al cursor o al dedo */
+.espejo .luz {
+  position: relative;
+  --mx: 50%;
+  --my: -200px;
+}
+.espejo .luz::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    340px circle at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.75),
+    rgba(255, 255, 255, 0) 60%
+  );
+  opacity: 0;
+  transition: opacity 0.35s;
+  mix-blend-mode: soft-light;
+}
+.espejo .luz:hover::after,
+.espejo .luz.toque::after,
+.espejo .luz.centro::after {
+  opacity: 1;
+}
+.espejo .oscuro.luz::after {
+  background: radial-gradient(
+    300px circle at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.16),
+    rgba(255, 255, 255, 0) 60%
+  );
+  mix-blend-mode: normal;
+}
+
+/* Inclinación 3D */
+.espejo .tilt {
+  transform: perspective(900px) rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px));
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.45s;
+  will-change: transform;
+}
+.espejo .tilt:hover,
+.espejo .tilt.toque,
+.espejo .tilt.centro {
+  --ty: -6px;
+  box-shadow: var(--e-pop), var(--e-hi);
+}
+
+/* Botones */
+.espejo .bt {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s;
+}
+.espejo .bt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.8s;
+  pointer-events: none;
+}
+.espejo .bt:hover::before,
+.espejo .bt:focus-visible::before {
+  transform: translateX(120%);
+}
+.espejo .bt:active {
+  transform: scale(0.97);
+}
+.espejo .iman {
+  transform: translate(var(--ix, 0px), var(--iy, 0px));
+}
+.espejo .iman:hover {
+  box-shadow: 0 14px 28px -14px rgba(10, 15, 20, 0.7);
+}
+.espejo .bt.brilla::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 rgba(19, 23, 28, 0.35);
+  animation: e-latido 2.4s infinite;
+  pointer-events: none;
+}
+
+/* Botón tocable dentro de la demo */
+.espejo .pick {
+  transition:
+    transform 0.2s,
+    background 0.2s,
+    box-shadow 0.2s,
+    color 0.2s;
+  cursor: pointer;
+}
+.espejo .pick:hover {
+  transform: translateY(-1px);
+}
+.espejo .pick:active {
+  transform: scale(0.96);
+}
+
+@keyframes e-latido {
+  0% {
+    box-shadow: 0 0 0 0 rgba(19, 23, 28, 0.35);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(19, 23, 28, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(19, 23, 28, 0);
+  }
+}
+@keyframes e-flotar {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes e-recorrer {
+  0%,
+  12% {
+    transform: translateY(0);
+  }
+  88%,
+  100% {
+    transform: translateY(var(--fin));
+  }
+}
+@keyframes e-entra {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes e-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes e-punto {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+@keyframes e-girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes e-onda {
+  from {
+    transform: scale(0.4);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+.espejo .entra {
+  animation: e-entra 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.espejo .pop {
+  animation: e-pop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.espejo .flota {
+  animation: e-flotar 6s ease-in-out infinite;
+}
+.espejo .punto-vivo {
+  animation: e-punto 1.6s ease-in-out infinite;
+}
+
+/* Señal de "pícale aquí" en la demo */
+.espejo .aqui {
+  position: relative;
+}
+.espejo .aqui::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid rgba(75, 98, 116, 0.55);
+  animation: e-onda-borde 1.8s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes e-onda-borde {
+  from {
+    opacity: 0.9;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+
+/* Inicio: escena con computadora y celular */
+.espejo .escena {
+  --px: 0;
+  --py: 0;
+  perspective: 1400px;
+}
+.espejo .capa {
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: translate3d(
+    calc(var(--px) * var(--k, 10px)),
+    calc(var(--py) * var(--k, 10px)),
+    0
+  );
+}
+.espejo .compu {
+  transform: rotateX(calc(var(--py) * -4deg)) rotateY(calc(var(--px) * 6deg));
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform-style: preserve-3d;
+}
+.espejo .recorre {
+  animation: e-recorrer 16s ease-in-out infinite alternate;
+}
+.espejo .cel-img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity 0.7s,
+    transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.espejo .cel-img.ver {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .espejo *,
+  .espejo *::before,
+  .espejo *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .js .espejo [data-r] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+.espejo .oscuro .bt.sec {
+  background: #fff;
+}
+.espejo .oscuro .nav button {
+  color: rgba(255, 255, 255, 0.62);
+}
+.espejo .oscuro .nav button[aria-pressed="true"] {
+  background: #fff;
+  color: #13171c;
+}

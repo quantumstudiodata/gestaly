@@ -69,3 +69,31 @@ Reemplaza las tablas de arriba. Detalle y justificación en `OFERTA.md`.
 | Completo | Caja + comisiones, finanzas, metas, Ideas, puestos | $399 | $849 | $1,290 |
 
 De por vida: Agenda $4,990 / $10,990, Caja $7,490 / $15,990, Completo $9,990 / $20,990 (Solo yo / Mi equipo). Equipo grande no.
+
+## Actualización 11 de diciembre de 2026: dos planes con todo incluido (vigente)
+
+Reemplaza los planes por módulo. Motivo: tres planes por tres tamaños eran 9 precios; confundía. Ahora la única diferencia es cuántas personas usan el sistema.
+
+| Plan | Para quién | Mensual | Anual (10 meses) | De por vida (primeros 100) |
+|---|---|---|---|---|
+| Independiente | 1 persona | $199 | $1,990 | $3,990 |
+| Negocio | Equipo sin límite, 1 sucursal | $499 | $4,990 | $9,990 |
+
+Precios en MXN más IVA. De por vida = 2 años del plan anual.
+
+### Competencia (precios publicados, 11 de diciembre de 2026, antes de impuestos)
+
+| Marca | Precio | Cómo escala | Lo que cobra aparte |
+|---|---|---|---|
+| Booksy (biz.booksy.com/es-mx/precios) | $499 al mes | $100 por persona extra | Procesamiento de pagos |
+| AgendaPro (agendapro.com/mx/planes) | Individual $299, Básico $550, Premium $1,500, Pro $4,500 + IVA | Selector de 2 a 20 profesionales; comisiones no incluidas en Individual | WhatsApp desde $100 por 50 mensajes; terminal $250 al mes |
+| Fresha (fresha.com/pricing) | US$19.95 solo | US$14.95 por persona | 20% por cliente nuevo del directorio (mínimo US$6); módulos extra |
+
+### Por qué gana
+
+- Con 1 persona: $199 contra $299 (AgendaPro) y $499 (Booksy).
+- Con 6 personas: $499 contra $999 (Booksy), desde $550 (AgendaPro Básico, sube por profesional) y unos US$90 (Fresha).
+- Todo incluido: caja, corte, comisiones y reportes que en otros están en planes caros o no existen.
+- Sin costo por mensaje de WhatsApp (se mandan desde el número del negocio) y sin comisión por cliente nuevo.
+
+Los precios de la competencia viven en `src/lib/oferta.ts` y se muestran con fecha y fuente en el comparador. Revisarlos antes de cada cambio.
