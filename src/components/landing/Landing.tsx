@@ -278,7 +278,7 @@ export default function Landing() {
               </div>
             ) : (
               <div className="glass entra overflow-hidden p-2" style={{ boxShadow: "var(--e-pop), var(--e-hi)" }}>
-                <div className="pantalla h-[min(600px,64vw)] overflow-y-auto overscroll-contain rounded-[14px]">
+                <div className="pantalla max-h-[min(600px,64vw)] overflow-y-auto overscroll-contain rounded-[14px]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={info.d![0]} alt={`${info.nombre} en la computadora`} width={1600} height={info.d![1]} className="block h-auto w-full" loading="lazy" />
                   {info.d2 && (

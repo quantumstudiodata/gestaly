@@ -1,0 +1,61 @@
+▲ Next.js 16.5.1 (Turbopack)
+- Local:         http://localhost:3005
+- Network:       http://192.0.2.2:3005
+✓ Ready in 433ms
+✓ Running next.config.ts took 155ms
+
+⚠ ./
+Warning: Failed to find font override values for font `Big Shoulders`
+Skipping generating a fallback font.
+
+
+ GET / 200 in 350ms (next.js: 172ms, application-code: 178ms)
+⚠ ./
+Warning: Failed to find font override values for font `Big Shoulders`
+Skipping generating a fallback font.
+
+
+⚠ ./
+Warning: Failed to find font override values for font `Big Shoulders`
+Skipping generating a fallback font.
+
+
+ GET / 200 in 53ms (next.js: 1.8ms, application-code: 51ms)
+⚠ ./
+Warning: Failed to find font override values for font `Big Shoulders`
+Skipping generating a fallback font.
+
+
+⚠ ./
+Warning: Failed to find font override values for font `Big Shoulders`
+Skipping generating a fallback font.
+
+
+ GET / 200 in 54ms (next.js: 1.8ms, application-code: 52ms)
+⚠ ./
+Warning: Failed to find font override values for font `Big Shoulders`
+Skipping generating a fallback font.
+
+
+⚠ ./
+Warning: Failed to find font override values for font `Big Shoulders`
+Skipping generating a fallback font.
+
+
+ GET / 200 in 51ms (next.js: 1.5ms, application-code: 49ms)
+⚠ ./
+Warning: Failed to find font override values for font `Big Shoulders`
+Skipping generating a fallback font.
+
+
+⚠ ./
+Warning: Failed to find font override values for font `Big Shoulders`
+Skipping generating a fallback font.
+
+
+ GET / 200 in 51ms (next.js: 1.8ms, application-code: 49ms)
+⚠ ./
+Warning: Failed to find font override values for font `Big Shoulders`
+Skipping generating a fallback font.
+
+

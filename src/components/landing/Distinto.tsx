@@ -523,8 +523,7 @@ const CORTOS: [string, string][] = [
 
 export function DistintoCarrusel({ titulo }: { titulo?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
-  const mover = (dir: number) => ref.current?.scrollBy({ left: dir * 300, behavior: "smooth" });
-  const pad = "max(18px, calc((100vw - 1160px) / 2 + 3vw))";
+  const mover = (dir: number) => ref.current?.scrollBy({ left: dir * 296, behavior: "smooth" });
   return (
     <div>
       <div className="e-wrap flex items-end justify-between gap-6">
@@ -548,7 +547,8 @@ export function DistintoCarrusel({ titulo }: { titulo?: boolean }) {
           ))}
         </div>
       </div>
-      <div ref={ref} className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-6" style={{ scrollbarWidth: "none", paddingInline: pad, scrollPaddingInline: pad }}>
+      <div className="e-wrap">
+      <div ref={ref} className="-mx-3 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-3 pb-8 pt-1" style={{ scrollbarWidth: "none", scrollPaddingInline: 12, maskImage: "linear-gradient(90deg, #000 calc(100% - 64px), transparent)", WebkitMaskImage: "linear-gradient(90deg, #000 calc(100% - 64px), transparent)" }}>
         {CORTOS.map(([t, d], k) => {
           const os = k % 3 === 0;
           return (
@@ -561,6 +561,7 @@ export function DistintoCarrusel({ titulo }: { titulo?: boolean }) {
             </div>
           );
         })}
+      </div>
       </div>
     </div>
   );
