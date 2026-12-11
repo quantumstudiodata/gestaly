@@ -3,7 +3,7 @@
 
 export const site = {
   name: "Gestaly",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://gestally.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.gestally.com",
   // [PENDIENTE] confirmar correo y WhatsApp de contacto
   email: null as string | null,
   whatsapp: null as string | null,
